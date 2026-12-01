@@ -2,7 +2,7 @@
 title: lv_draw_vector_private.h
 description: API reference for lv_draw_vector_private.h
 api:
-  functions: [lv_vector_for_each_destroy_tasks]
+  functions: [lv_vector_for_each_task]
   structs: [_lv_vector_path_t, _lv_vector_gradient_t, _lv_vector_fill_dsc_t, _lv_vector_stroke_dsc_t, _lv_vector_path_ctx_t, _lv_draw_vector_dsc_t, lv_draw_vector_subtask_t]
 ---
 
@@ -12,23 +12,23 @@ api:
 
 ## Functions
 
-<ApiMember kind="function" name="lv_vector_for_each_destroy_tasks" file="private/draw/lv_draw_vector_private.h" line={134} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/src/draw/lv_draw_vector_private.h#L134">
+<ApiMember kind="function" name="lv_vector_for_each_task" file="private/draw/lv_draw_vector_private.h" line={131} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/src/draw/lv_draw_vector_private.h#L131">
 
-### lv_vector_for_each_destroy_tasks
+### lv_vector_for_each_task
 
-This is the main function to draw the accumulated vector tasks by passing them to a vector renderer callback. When the callback returns the processed vector task will be destroyed.
+Call `cb` for each path in the list, in order, without changing or freeing the list.
 
 ```c
-void lv_vector_for_each_destroy_tasks(lv_ll_t *task_list, vector_draw_task_cb cb, void *user_data)
+void lv_vector_for_each_task(const lv_ll_t *task_list, vector_draw_task_cb cb, void *user_data)
 ```
 
 <span className="sr-only">Parameters</span>
 
 | Name | Type | Description |
 |------|------|-------------|
-| `task_list` | <ApiLink name="lv_ll_t" display="lv_ll_t *" /> | pointer to the linked list in `lv_draw_vector_dsc_t` that stores the path shapes and their attributes. |
-| `cb` | <ApiLink name="vector_draw_task_cb" /> | the callback used to iterate through the task |
-| `user_data` | `void *` | a custom pointer that will be passed to the callback **May** be `NULL`. |
+| `task_list` | <ApiLink name="lv_ll_t" display="const lv_ll_t *" /> | pointer to the linked list in `lv_draw_vector_dsc_t` that stores the paths |
+| `cb` | <ApiLink name="vector_draw_task_cb" /> | called with `user_data`, the path and its draw context |
+| `user_data` | `void *` | passed to `cb` |
 
 
 </ApiMember>

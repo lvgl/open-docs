@@ -2,40 +2,19 @@
 title: lv_draw_line.h
 description: API reference for lv_draw_line.h
 api:
-  functions: [lv_draw_line_dsc_init, lv_draw_task_get_line_dsc, lv_draw_dsc_get_line_dsc, lv_draw_line, lv_draw_line_iterate]
+  functions: [lv_draw_line_dsc_init, lv_draw_dsc_get_line_dsc, lv_draw_line, lv_draw_line_iterate]
   structs: [lv_draw_line_dsc_t]
   macros: [LV_DRAW_LINE_POINT_NONE]
 ---
 
-<ApiSummary functions={5} structs={1} macros={1} />
+<ApiSummary functions={4} structs={1} macros={1} />
 
 ## Functions
 
-<ApiTabs items={["Getters (2)","Other (3)"]}>
-<ApiTab value="Getters (2)">
+<ApiTabs items={["Getters (1)","Other (3)"]}>
+<ApiTab value="Getters (1)">
 
-<ApiMember kind="function" name="lv_draw_task_get_line_dsc" file="public/draw/lv_draw_line.h" line={95} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_line.h#L95">
-
-### lv_draw_task_get_line_dsc
-
-Try to get a line draw descriptor from a draw task.
-
-```c
-lv_draw_line_dsc_t * lv_draw_task_get_line_dsc(lv_draw_task_t *task)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `task` | <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> | draw task |
-
-**Returns:** <ApiLink name="lv_draw_line_dsc_t" display="lv_draw_line_dsc_t *" /> — the task's draw descriptor or NULL if the task is not of type LV_DRAW_DSC_TYPE_LINE
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_dsc_get_line_dsc" file="public/draw/lv_draw_line.h" line={103} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_line.h#L103">
+<ApiMember kind="function" name="lv_draw_dsc_get_line_dsc" file="public/draw/lv_draw_line.h" line={96} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw_line.h#L96">
 
 ### lv_draw_dsc_get_line_dsc
 
@@ -59,7 +38,7 @@ lv_draw_line_dsc_t * lv_draw_dsc_get_line_dsc(lv_draw_dsc_t *dsc)
 </ApiTab>
 <ApiTab value="Other (3)">
 
-<ApiMember kind="function" name="lv_draw_line_dsc_init" file="public/draw/lv_draw_line.h" line={88} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_line.h#L88">
+<ApiMember kind="function" name="lv_draw_line_dsc_init" file="public/draw/lv_draw_line.h" line={88} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw_line.h#L88">
 
 ### lv_draw_line_dsc_init
 
@@ -78,7 +57,7 @@ void lv_draw_line_dsc_init(lv_draw_line_dsc_t *dsc)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_line" file="public/draw/lv_draw_line.h" line={110} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_line.h#L110">
+<ApiMember kind="function" name="lv_draw_line" file="public/draw/lv_draw_line.h" line={103} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw_line.h#L103">
 
 ### lv_draw_line
 
@@ -98,7 +77,7 @@ void lv_draw_line(lv_layer_t *layer, const lv_draw_line_dsc_t *dsc)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_line_iterate" file="public/draw/lv_draw_line.h" line={122} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_line.h#L122">
+<ApiMember kind="function" name="lv_draw_line_iterate" file="public/draw/lv_draw_line.h" line={115} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw_line.h#L115">
 
 ### lv_draw_line_iterate
 
@@ -167,7 +146,7 @@ void lv_draw_line_iterate(lv_layer_t *layer, const lv_area_t *clip_area, const l
 
 ## Macros
 
-<ApiMember kind="macro" name="LV_DRAW_LINE_POINT_NONE" file="public/draw/lv_draw_line.h" line={26} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_line.h#L26">
+<ApiMember kind="macro" name="LV_DRAW_LINE_POINT_NONE" file="public/draw/lv_draw_line.h" line={26} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw_line.h#L26">
 
 ### LV_DRAW_LINE_POINT_NONE
 

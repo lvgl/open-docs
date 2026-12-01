@@ -3,19 +3,19 @@ title: lv_draw_sw_private.h
 description: API reference for lv_draw_sw_private.h
 api:
   functions: [lv_draw_sw_image_core, lv_draw_sw_get_draw_unit]
-  structs: [lv_draw_sw_thread_dsc_t, _lv_draw_sw_unit_t]
+  structs: [_lv_draw_sw_unit_t]
 ---
 
 <RelatedHeaders name="lv_draw_sw.h" isPrivate={true} />
 
-<ApiSummary functions={2} structs={2} />
+<ApiSummary functions={2} structs={1} />
 
 ## Functions
 
 <ApiTabs items={["Getters (1)","Other (1)"]}>
 <ApiTab value="Getters (1)">
 
-<ApiMember kind="function" name="lv_draw_sw_get_draw_unit" file="private/draw/sw/lv_draw_sw_private.h" line={90} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/src/draw/sw/lv_draw_sw_private.h#L90">
+<ApiMember kind="function" name="lv_draw_sw_get_draw_unit" file="private/draw/sw/lv_draw_sw_private.h" line={75} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/src/draw/sw/lv_draw_sw_private.h#L75">
 
 ### lv_draw_sw_get_draw_unit
 
@@ -33,7 +33,7 @@ lv_draw_unit_t * lv_draw_sw_get_draw_unit(void)
 </ApiTab>
 <ApiTab value="Other (1)">
 
-<ApiMember kind="function" name="lv_draw_sw_image_core" file="private/draw/sw/lv_draw_sw_private.h" line={76} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/src/draw/sw/lv_draw_sw_private.h#L76">
+<ApiMember kind="function" name="lv_draw_sw_image_core" file="private/draw/sw/lv_draw_sw_private.h" line={61} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/src/draw/sw/lv_draw_sw_private.h#L61">
 
 ### lv_draw_sw_image_core
 
@@ -62,23 +62,6 @@ void lv_draw_sw_image_core(lv_layer_t *layer, const lv_draw_image_dsc_t *draw_ds
 </ApiTabs>
 ## Structs
 
-<ApiMember kind="struct" name="lv_draw_sw_thread_dsc_t">
-
-### lv_draw_sw_thread_dsc_t
-
-| Member | Type | Description |
-|--------|------|-------------|
-| `task_act` | <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *volatile" /> |  |
-| `thread` | `lv_thread_t` |  |
-| `new_task_sync` | `lv_thread_sync_t` |  |
-| `task_done_sync` | `lv_thread_sync_t` |  |
-| `draw_unit` | <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> |  |
-| `idx` | `uint32_t` |  |
-| `exit_status` | `volatile bool` |  |
-
-
-</ApiMember>
-
 <ApiMember kind="struct" name="_lv_draw_sw_unit_t">
 
 ### _lv_draw_sw_unit_t
@@ -86,7 +69,6 @@ void lv_draw_sw_image_core(lv_layer_t *layer, const lv_draw_image_dsc_t *draw_ds
 | Member | Type | Description |
 |--------|------|-------------|
 | `base_unit` | <ApiLink name="lv_draw_unit_t" /> |  |
-| `thread_dscs` | `lv_draw_sw_thread_dsc_t[1]` |  |
 
 
 </ApiMember>

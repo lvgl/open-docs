@@ -2,39 +2,18 @@
 title: lv_draw_triangle.h
 description: API reference for lv_draw_triangle.h
 api:
-  functions: [lv_draw_triangle_dsc_init, lv_draw_task_get_triangle_dsc, lv_draw_dsc_get_triangle_dsc, lv_draw_triangle]
+  functions: [lv_draw_triangle_dsc_init, lv_draw_dsc_get_triangle_dsc, lv_draw_triangle]
   structs: [lv_draw_triangle_dsc_t]
 ---
 
-<ApiSummary functions={4} structs={1} />
+<ApiSummary functions={3} structs={1} />
 
 ## Functions
 
-<ApiTabs items={["Getters (2)","Other (2)"]}>
-<ApiTab value="Getters (2)">
+<ApiTabs items={["Getters (1)","Other (2)"]}>
+<ApiTab value="Getters (1)">
 
-<ApiMember kind="function" name="lv_draw_task_get_triangle_dsc" file="public/draw/lv_draw_triangle.h" line={59} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_triangle.h#L59">
-
-### lv_draw_task_get_triangle_dsc
-
-Try to get a triangle draw descriptor from a draw task.
-
-```c
-lv_draw_triangle_dsc_t * lv_draw_task_get_triangle_dsc(lv_draw_task_t *task)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `task` | <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> | draw task |
-
-**Returns:** <ApiLink name="lv_draw_triangle_dsc_t" display="lv_draw_triangle_dsc_t *" /> — the task's draw descriptor or NULL if the task is not of type LV_DRAW_DSC_TYPE_TRIANGLE
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_dsc_get_triangle_dsc" file="public/draw/lv_draw_triangle.h" line={67} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_triangle.h#L67">
+<ApiMember kind="function" name="lv_draw_dsc_get_triangle_dsc" file="public/draw/lv_draw_triangle.h" line={60} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw_triangle.h#L60">
 
 ### lv_draw_dsc_get_triangle_dsc
 
@@ -58,7 +37,7 @@ lv_draw_triangle_dsc_t * lv_draw_dsc_get_triangle_dsc(lv_draw_dsc_t *dsc)
 </ApiTab>
 <ApiTab value="Other (2)">
 
-<ApiMember kind="function" name="lv_draw_triangle_dsc_init" file="public/draw/lv_draw_triangle.h" line={52} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_triangle.h#L52">
+<ApiMember kind="function" name="lv_draw_triangle_dsc_init" file="public/draw/lv_draw_triangle.h" line={52} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw_triangle.h#L52">
 
 ### lv_draw_triangle_dsc_init
 
@@ -77,7 +56,7 @@ void lv_draw_triangle_dsc_init(lv_draw_triangle_dsc_t *draw_dsc)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_triangle" file="public/draw/lv_draw_triangle.h" line={74} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw_triangle.h#L74">
+<ApiMember kind="function" name="lv_draw_triangle" file="public/draw/lv_draw_triangle.h" line={67} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw_triangle.h#L67">
 
 ### lv_draw_triangle
 

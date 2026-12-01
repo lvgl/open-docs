@@ -2,22 +2,21 @@
 title: lv_draw.h
 description: API reference for lv_draw.h
 api:
-  functions: [lv_draw_init, lv_draw_deinit, lv_draw_create_unit, lv_draw_add_task, lv_draw_finalize_task_creation, lv_draw_dispatch, lv_draw_dispatch_layer, lv_draw_dispatch_wait_for_request, lv_draw_wait_for_finish, lv_draw_dispatch_request, lv_draw_get_unit_count, lv_draw_get_available_task, lv_draw_get_next_available_task, lv_draw_get_dependent_count, lv_draw_unit_send_event, lv_layer_init, lv_layer_reset, lv_draw_layer_create, lv_draw_layer_init, lv_draw_layer_alloc_buf, lv_draw_layer_go_to_xy, lv_draw_task_get_type, lv_draw_task_get_draw_dsc, lv_draw_task_get_area, lv_draw_dsc_get_type, lv_draw_layer_create_drop_shadow, lv_draw_layer_finish_drop_shadow, lv_draw_layer_dealloc_buf, lv_draw_layer_deinit, lv_draw_layer_delete]
-  enums: [lv_draw_dsc_type_t, lv_draw_task_state_t]
+  functions: [lv_draw_init, lv_draw_deinit, lv_draw_create_unit, lv_draw_wait_for_finish, lv_draw_get_unit_count, lv_draw_unit_send_event, lv_layer_init, lv_layer_reset, lv_draw_layer_create, lv_draw_layer_init, lv_draw_layer_go_to_xy, lv_draw_dsc_get_type, lv_draw_layer_create_drop_shadow, lv_draw_layer_finish_drop_shadow, lv_draw_layer_dealloc_buf, lv_draw_layer_deinit, lv_draw_layer_delete, lv_draw_unit_get_next, lv_draw_unit_get_name, lv_draw_unit_get_draw_count, lv_draw_get_dropped_count, lv_draw_reset_counters]
+  enums: [lv_draw_dsc_type_t]
   structs: [_lv_layer_t, lv_draw_dsc_t]
-  macros: [LV_DRAW_UNIT_NONE, LV_DRAW_UNIT_IDLE]
 ---
 
 <RelatedHeaders name="lv_draw_private.h" isPrivate={false} />
 
-<ApiSummary functions={30} enums={2} structs={2} macros={2} />
+<ApiSummary functions={22} enums={1} structs={2} />
 
 ## Functions
 
-<ApiTabs items={["Getters (8)","Other (22)"]}>
-<ApiTab value="Getters (8)">
+<ApiTabs items={["Getters (6)","Other (16)"]}>
+<ApiTab value="Getters (6)">
 
-<ApiMember kind="function" name="lv_draw_get_unit_count" file="public/draw/lv_draw.h" line={277} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L277">
+<ApiMember kind="function" name="lv_draw_get_unit_count" file="public/draw/lv_draw.h" line={191} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L191">
 
 ### lv_draw_get_unit_count
 
@@ -30,136 +29,7 @@ uint32_t lv_draw_get_unit_count(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_get_available_task" file="public/draw/lv_draw.h" line={287} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L287">
-
-### lv_draw_get_available_task
-
-If there is only one draw unit check the first draw task if it's available. If there are multiple draw units call `lv_draw_get_next_available_task` to find a task.
-
-```c
-lv_draw_task_t * lv_draw_get_available_task(lv_layer_t *layer, lv_draw_task_t *t_prev, uint8_t draw_unit_id)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | the draw layer to search in |
-| `t_prev` | <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> | continue searching from this task **May** be `NULL`. |
-| `draw_unit_id` | `uint8_t` | check the task where `preferred_draw_unit_id` equals this value or `LV_DRAW_UNIT_NONE` |
-
-**Returns:** <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> — an available draw task or NULL if there is not any
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_get_next_available_task" file="public/draw/lv_draw.h" line={296} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L296">
-
-### lv_draw_get_next_available_task
-
-Find and available draw task
-
-```c
-lv_draw_task_t * lv_draw_get_next_available_task(lv_layer_t *layer, lv_draw_task_t *t_prev, uint8_t draw_unit_id)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | the draw layer to search in |
-| `t_prev` | <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> | continue searching from this task **May** be `NULL`. |
-| `draw_unit_id` | `uint8_t` | check the task where `preferred_draw_unit_id` equals this value or `LV_DRAW_UNIT_NONE` |
-
-**Returns:** <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> — an available draw task or NULL if there is not any
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_get_dependent_count" file="public/draw/lv_draw.h" line={306} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L306">
-
-### lv_draw_get_dependent_count
-
-Tell how many draw task are waiting to be drawn on the area of `t_check`. It can be used to determine if a GPU shall combine many draw tasks into one or not. If a lot of tasks are waiting for the current ones it makes sense to draw them one-by-one to not block the dependent tasks' rendering
-
-```c
-uint32_t lv_draw_get_dependent_count(lv_draw_task_t *t_check)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `t_check` | <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> | the task whose dependent tasks shall be counted **May** be `NULL`. |
-
-**Returns:** `uint32_t` — number of tasks depending on `t_check`
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_task_get_type" file="public/draw/lv_draw.h" line={370} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L370">
-
-### lv_draw_task_get_type
-
-Get the type of a draw task
-
-```c
-lv_draw_dsc_type_t lv_draw_task_get_type(const lv_draw_task_t *t)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `t` | <ApiLink name="lv_draw_task_t" display="const lv_draw_task_t *" /> | the draw task to get the type of |
-
-**Returns:** <ApiLink name="lv_draw_dsc_type_t" /> — the draw task type
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_task_get_draw_dsc" file="public/draw/lv_draw.h" line={377} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L377">
-
-### lv_draw_task_get_draw_dsc
-
-Get the draw descriptor of a draw task
-
-```c
-void * lv_draw_task_get_draw_dsc(const lv_draw_task_t *t)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `t` | <ApiLink name="lv_draw_task_t" display="const lv_draw_task_t *" /> | the draw task to get the draw descriptor of |
-
-**Returns:** `void *` — a void pointer to the draw descriptor
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_task_get_area" file="public/draw/lv_draw.h" line={384} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L384">
-
-### lv_draw_task_get_area
-
-Get the draw area of a draw task
-
-```c
-void lv_draw_task_get_area(const lv_draw_task_t *t, lv_area_t *area)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `t` | <ApiLink name="lv_draw_task_t" display="const lv_draw_task_t *" /> | the draw task to get the draw area of |
-| `area` | <ApiLink name="lv_area_t" display="lv_area_t *" /> | the destination where the draw area will be stored |
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_dsc_get_type" file="public/draw/lv_draw.h" line={391} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L391">
+<ApiMember kind="function" name="lv_draw_dsc_get_type" file="public/draw/lv_draw.h" line={250} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L250">
 
 ### lv_draw_dsc_get_type
 
@@ -180,10 +50,99 @@ lv_draw_dsc_type_t lv_draw_dsc_get_type(const lv_draw_dsc_t *dsc)
 
 </ApiMember>
 
-</ApiTab>
-<ApiTab value="Other (22)">
+<ApiMember kind="function" name="lv_draw_unit_get_next" file="public/draw/lv_draw.h" line={284} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L284">
 
-<ApiMember kind="function" name="lv_draw_init" file="public/draw/lv_draw.h" line={209} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L209">
+### lv_draw_unit_get_next
+
+Get the next draw unit.
+
+```c
+lv_draw_unit_t * lv_draw_unit_get_next(lv_draw_unit_t *unit)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `unit` | <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> | a draw unit, or NULL to get the first one, which is the main unit **May** be `NULL`. |
+
+**Returns:** <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> — the draw unit after `unit`, or NULL after the last one
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_unit_get_name" file="public/draw/lv_draw.h" line={291} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L291">
+
+### lv_draw_unit_get_name
+
+Get the name of a draw unit, e.g. "SW".
+
+```c
+const char * lv_draw_unit_get_name(const lv_draw_unit_t *unit)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `unit` | <ApiLink name="lv_draw_unit_t" display="const lv_draw_unit_t *" /> | pointer to a draw unit |
+
+**Returns:** `const char *` — the name of the draw unit
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_unit_get_draw_count" file="public/draw/lv_draw.h" line={303} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L303">
+
+### lv_draw_unit_get_draw_count
+
+Get how many descriptors of a type a draw unit has drawn since the last reset, including those it drew as the fallback of another unit.
+
+Always 0 if LV_USE_DRAW_COUNTERS is disabled
+
+```c
+uint32_t lv_draw_unit_get_draw_count(const lv_draw_unit_t *unit, lv_draw_dsc_type_t type)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `unit` | <ApiLink name="lv_draw_unit_t" display="const lv_draw_unit_t *" /> | pointer to a draw unit |
+| `type` | <ApiLink name="lv_draw_dsc_type_t" /> | the draw descriptor type |
+
+**Returns:** `uint32_t` — the number of descriptors drawn
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_get_dropped_count" file="public/draw/lv_draw.h" line={313} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L313">
+
+### lv_draw_get_dropped_count
+
+Get how many descriptors of a type no draw unit could draw since the last reset.
+
+Always 0 if LV_USE_DRAW_COUNTERS is disabled
+
+```c
+uint32_t lv_draw_get_dropped_count(lv_draw_dsc_type_t type)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `type` | <ApiLink name="lv_draw_dsc_type_t" /> | the draw descriptor type |
+
+**Returns:** `uint32_t` — the number of descriptors dropped
+
+
+</ApiMember>
+
+</ApiTab>
+<ApiTab value="Other (16)">
+
+<ApiMember kind="function" name="lv_draw_init" file="public/draw/lv_draw.h" line={168} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L168">
 
 ### lv_draw_init
 
@@ -196,7 +155,7 @@ void lv_draw_init(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_deinit" file="public/draw/lv_draw.h" line={214} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L214">
+<ApiMember kind="function" name="lv_draw_deinit" file="public/draw/lv_draw.h" line={173} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L173">
 
 ### lv_draw_deinit
 
@@ -209,7 +168,7 @@ void lv_draw_deinit(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_create_unit" file="public/draw/lv_draw.h" line={222} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L222">
+<ApiMember kind="function" name="lv_draw_create_unit" file="public/draw/lv_draw.h" line={181} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L181">
 
 ### lv_draw_create_unit
 
@@ -228,102 +187,11 @@ void * lv_draw_create_unit(size_t size)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_add_task" file="public/draw/lv_draw.h" line={232} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L232">
-
-### lv_draw_add_task
-
-Add an empty draw task to the draw task list of a layer.
-
-```c
-lv_draw_task_t * lv_draw_add_task(lv_layer_t *layer, const lv_area_t *coords, lv_draw_dsc_type_t type)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | pointer to a layer |
-| `coords` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> | the coordinates of the draw task |
-| `type` | <ApiLink name="lv_draw_dsc_type_t" /> | the draw task type |
-
-**Returns:** <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> — the created draw task which needs to be further configured e.g. by added a draw descriptor
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_finalize_task_creation" file="public/draw/lv_draw.h" line={241} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L241">
-
-### lv_draw_finalize_task_creation
-
-Needs to be called when a draw task is created and configured. It will send an event about the new draw task to the widget and assign it to a draw unit.
-
-```c
-void lv_draw_finalize_task_creation(lv_layer_t *layer, lv_draw_task_t *t)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | pointer to a layer |
-| `t` | <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> | pointer to a draw task |
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_dispatch" file="public/draw/lv_draw.h" line={246} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L246">
-
-### lv_draw_dispatch
-
-Try dispatching draw tasks to draw units
-
-```c
-void lv_draw_dispatch(void)
-```
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_dispatch_layer" file="public/draw/lv_draw.h" line={254} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L254">
-
-### lv_draw_dispatch_layer
-
-Used internally to try dispatching draw tasks of a specific layer
-
-```c
-bool lv_draw_dispatch_layer(lv_display_t *disp, lv_layer_t *layer)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `disp` | <ApiLink name="lv_display_t" display="lv_display_t *" /> | pointer to a display on which the dispatching was requested **May** be `NULL`. |
-| `layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | pointer to a layer |
-
-**Returns:** `bool` — at least one draw task is being rendered (maybe it was taken earlier)
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_dispatch_wait_for_request" file="public/draw/lv_draw.h" line={260} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L260">
-
-### lv_draw_dispatch_wait_for_request
-
-Wait for a new dispatch request. It's blocking if `LV_USE_OS == 0` else it yields
-
-```c
-void lv_draw_dispatch_wait_for_request(void)
-```
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_wait_for_finish" file="public/draw/lv_draw.h" line={266} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L266">
+<ApiMember kind="function" name="lv_draw_wait_for_finish" file="public/draw/lv_draw.h" line={186} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L186">
 
 ### lv_draw_wait_for_finish
 
-Wait for draw finish in case of asynchronous task execution. If `LV_USE_OS == 0` it just return.
+Wait until every draw unit has finished the drawing it has queued.
 
 ```c
 void lv_draw_wait_for_finish(void)
@@ -332,20 +200,7 @@ void lv_draw_wait_for_finish(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_dispatch_request" file="public/draw/lv_draw.h" line={272} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L272">
-
-### lv_draw_dispatch_request
-
-When a draw unit finished a draw task it needs to request dispatching to let LVGL assign a new draw task to it
-
-```c
-void lv_draw_dispatch_request(void)
-```
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_unit_send_event" file="public/draw/lv_draw.h" line={316} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L316">
+<ApiMember kind="function" name="lv_draw_unit_send_event" file="public/draw/lv_draw.h" line={201} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L201">
 
 ### lv_draw_unit_send_event
 
@@ -366,7 +221,7 @@ void lv_draw_unit_send_event(const char *name, lv_event_code_t code, void *param
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_layer_init" file="public/draw/lv_draw.h" line={322} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L322">
+<ApiMember kind="function" name="lv_layer_init" file="public/draw/lv_draw.h" line={207} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L207">
 
 ### lv_layer_init
 
@@ -385,7 +240,7 @@ void lv_layer_init(lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_layer_reset" file="public/draw/lv_draw.h" line={328} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L328">
+<ApiMember kind="function" name="lv_layer_reset" file="public/draw/lv_draw.h" line={213} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L213">
 
 ### lv_layer_reset
 
@@ -404,7 +259,7 @@ void lv_layer_reset(lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_create" file="public/draw/lv_draw.h" line={337} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L337">
+<ApiMember kind="function" name="lv_draw_layer_create" file="public/draw/lv_draw.h" line={222} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L222">
 
 ### lv_draw_layer_create
 
@@ -427,14 +282,14 @@ lv_layer_t * lv_draw_layer_create(lv_layer_t *parent_layer, lv_color_format_t co
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_init" file="public/draw/lv_draw.h" line={346} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L346">
+<ApiMember kind="function" name="lv_draw_layer_init" file="public/draw/lv_draw.h" line={233} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L233">
 
 ### lv_draw_layer_init
 
-Initialize a layer which is allocated by the user
+Initialize a layer which is allocated by the user and allocate its buffer. Free the buffer with <ApiLink name="lv_draw_layer_deinit" display="lv_draw_layer_deinit()" />.
 
 ```c
-void lv_draw_layer_init(lv_layer_t *layer, lv_layer_t *parent_layer, lv_color_format_t color_format, const lv_area_t *area)
+lv_result_t lv_draw_layer_init(lv_layer_t *layer, lv_layer_t *parent_layer, lv_color_format_t color_format, const lv_area_t *area)
 ```
 
 <span className="sr-only">Parameters</span>
@@ -446,31 +301,12 @@ void lv_draw_layer_init(lv_layer_t *layer, lv_layer_t *parent_layer, lv_color_fo
 | `color_format` | <ApiLink name="lv_color_format_t" /> | the color format of the layer |
 | `area` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> | the areas of the layer (absolute coordinates) |
 
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_layer_alloc_buf" file="public/draw/lv_draw.h" line={354} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L354">
-
-### lv_draw_layer_alloc_buf
-
-Try to allocate a buffer for the layer.
-
-```c
-void * lv_draw_layer_alloc_buf(lv_layer_t *layer)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | pointer to a layer |
-
-**Returns:** `void *` — pointer to the allocated aligned buffer or NULL on failure
+**Returns:** <ApiLink name="lv_result_t" /> — LV_RESULT_OK or LV_RESULT_INVALID on error
 
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_go_to_xy" file="public/draw/lv_draw.h" line={363} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L363">
+<ApiMember kind="function" name="lv_draw_layer_go_to_xy" file="public/draw/lv_draw.h" line={243} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L243">
 
 ### lv_draw_layer_go_to_xy
 
@@ -493,7 +329,7 @@ void * lv_draw_layer_go_to_xy(lv_layer_t *layer, int32_t x, int32_t y)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_create_drop_shadow" file="public/draw/lv_draw.h" line={395} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L395">
+<ApiMember kind="function" name="lv_draw_layer_create_drop_shadow" file="public/draw/lv_draw.h" line={254} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L254">
 
 ### lv_draw_layer_create_drop_shadow
 
@@ -512,7 +348,7 @@ lv_layer_t * lv_draw_layer_create_drop_shadow(lv_layer_t *parent_layer, const lv
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_finish_drop_shadow" file="public/draw/lv_draw.h" line={398} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L398">
+<ApiMember kind="function" name="lv_draw_layer_finish_drop_shadow" file="public/draw/lv_draw.h" line={257} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L257">
 
 ### lv_draw_layer_finish_drop_shadow
 
@@ -530,7 +366,7 @@ void lv_draw_layer_finish_drop_shadow(lv_layer_t *drop_shadow_layer, const lv_dr
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_dealloc_buf" file="public/draw/lv_draw.h" line={406} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L406">
+<ApiMember kind="function" name="lv_draw_layer_dealloc_buf" file="public/draw/lv_draw.h" line={265} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L265">
 
 ### lv_draw_layer_dealloc_buf
 
@@ -549,7 +385,7 @@ void lv_draw_layer_dealloc_buf(lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_deinit" file="public/draw/lv_draw.h" line={412} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L412">
+<ApiMember kind="function" name="lv_draw_layer_deinit" file="public/draw/lv_draw.h" line={271} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L271">
 
 ### lv_draw_layer_deinit
 
@@ -568,7 +404,7 @@ void lv_draw_layer_deinit(lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_delete" file="public/draw/lv_draw.h" line={418} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L418">
+<ApiMember kind="function" name="lv_draw_layer_delete" file="public/draw/lv_draw.h" line={277} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L277">
 
 ### lv_draw_layer_delete
 
@@ -587,13 +423,28 @@ void lv_draw_layer_delete(lv_layer_t *layer)
 
 </ApiMember>
 
+<ApiMember kind="function" name="lv_draw_reset_counters" file="public/draw/lv_draw.h" line={318} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L318">
+
+### lv_draw_reset_counters
+
+Set the draw counts of every draw unit and the dropped counts to 0.
+
+```c
+void lv_draw_reset_counters(void)
+```
+
+
+</ApiMember>
+
 </ApiTab>
 </ApiTabs>
 ## Enums
 
-<ApiMember kind="enum" name="lv_draw_dsc_type_t" file="public/draw/lv_draw.h" line={46} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L46">
+<ApiMember kind="enum" name="lv_draw_dsc_type_t" file="public/draw/lv_draw.h" line={43} url="https://github.com/lvgl/lvgl/tree/289dc848e1016064965dc0bb64f62c5fbc1eff6a/include/lvgl/draw/lv_draw.h#L43">
 
 ### lv_draw_dsc_type_t
+
+Modified by NXP in 2024
 
 | Name | Value |
 |------|------|
@@ -612,31 +463,18 @@ void lv_draw_layer_delete(lv_layer_t *layer)
 | `LV_DRAW_DSC_TYPE_BLUR` |  |
 | `LV_DRAW_DSC_TYPE_VECTOR` |  |
 | `LV_DRAW_DSC_TYPE_3D` |  |
+| `LV_DRAW_DSC_TYPE_COUNT` |  |
 
 
 </ApiMember>
 
-<TypeUsedBy name="lv_draw_dsc_type_t" count={1}>
+<TypeUsedBy name="lv_draw_dsc_type_t" count={3}>
 
-- `lv_draw_add_task` — param `type`
+- `lv_draw_unit_get_draw_count` — param `type`
+- `lv_draw_get_dropped_count` — param `type`
+- `lv_draw_dsc_submit` — param `type`
 
 </TypeUsedBy>
-
-<ApiMember kind="enum" name="lv_draw_task_state_t" file="public/draw/lv_draw.h" line={68} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L68">
-
-### lv_draw_task_state_t
-
-| Name | Description |
-|------|------|
-| `LV_DRAW_TASK_STATE_BLOCKED` | Waiting for an other task to be finished. For example in case of `LV_DRAW_DSC_TYPE_LAYER` (used to blend a layer) is blocked until all the draw tasks of the layer is rendered. |
-| `LV_DRAW_TASK_STATE_WAITING` | The draw task is added to the layers list and waits to be rendered. |
-| `LV_DRAW_TASK_STATE_QUEUED` | The draw task is added to the command queue of the draw unit. As the queued task are executed in order it's possible to queue multiple draw task (for the same draw unit) even if they are depending on each other. Therefore `lv_draw_get_available_task` and `lv_draw_get_next_available_task` can return draw task for the same draw unit even if a dependent draw task is not finished ready yet. |
-| `LV_DRAW_TASK_STATE_IN_PROGRESS` | The draw task is being rendered. This draw task needs to be finished before `lv_draw_get_available_task` and `lv_draw_get_next_available_task` would return any depending draw tasks. |
-| `LV_DRAW_TASK_STATE_FINISHED` | The draw task is rendered. It will be removed from the draw task list of the layer and freed automatically. |
-| `LV_DRAW_TASK_STATE_FAILED` |  |
-
-
-</ApiMember>
 
 ## Structs
 
@@ -647,18 +485,16 @@ void lv_draw_layer_delete(lv_layer_t *layer)
 | Member | Type | Description |
 |--------|------|-------------|
 | `draw_buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | Target draw buffer of the layer |
-| `draw_task_head` | <ApiLink name="lv_draw_task_t" display="lv_draw_task_t *" /> | Linked list of draw tasks |
 | `display` | <ApiLink name="lv_display_t" display="lv_display_t *" /> | The display assigned to this layer |
 | `parent` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | Parent layer |
 | `next` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | Next layer |
 | `user_data` | `void *` | User data |
 | `buf_area` | <ApiLink name="lv_area_t" /> | The absolute coordinates of the buffer |
 | `phy_clip_area` | <ApiLink name="lv_area_t" /> | The physical clipping area relative to the display |
-| `_clip_area` | <ApiLink name="lv_area_t" /> | NEVER USE IT DRAW UNITS. USED INTERNALLY DURING DRAW TASK CREATION. The current clip area with absolute coordinates, always the same or smaller than `buf_area` Can be set before new draw tasks are added to indicate the clip area of the draw tasks. Therefore <ApiLink name="lv_draw_add_task" display="lv_draw_add_task()" /> always saves it in the new draw task to know the clip area when the draw task was added. During drawing the draw units also sees the saved clip_area and should use it during drawing. During drawing the layer's clip area shouldn't be used as it might be already changed for other draw tasks. |
+| `_clip_area` | <ApiLink name="lv_area_t" /> | The current clip area with absolute coordinates, always the same or smaller than `buf_area`. The draw functions read it when they're called. Draw units use the `clip_area` they get instead. |
 | `partial_y_offset` | `int32_t` | Partial y offset |
 | `recolor` | <ApiLink name="lv_color32_t" /> | Recolor of the layer |
 | `color_format` | <ApiLink name="lv_color_format_t" /> | The color format of the layer. LV_COLOR_FORMAT_... |
-| `all_tasks_added` | `bool` | Flag indicating all tasks are added |
 | `opa` | <ApiLink name="lv_opa_t" /> | Opacity of the layer |
 | `buffer_owned` | `bool` | true if LVGL is responsible for freeing `draw_buf` |
 
@@ -689,7 +525,7 @@ void lv_draw_layer_delete(lv_layer_t *layer)
 
 </ApiMember>
 
-<TypeUsedBy name="lv_draw_dsc_t" count={16}>
+<TypeUsedBy name="lv_draw_dsc_t" count={17}>
 
 - `lv_draw_dsc_get_type` — param `dsc`
 - `lv_draw_layer_create_drop_shadow` — param `base`
@@ -707,36 +543,9 @@ void lv_draw_layer_delete(lv_layer_t *layer)
 - `lv_draw_dsc_get_box_shadow_dsc` — param `dsc`
 - `lv_draw_dsc_get_triangle_dsc` — param `dsc`
 - `lv_draw_dsc_get_vector_dsc` — param `dsc`
+- `lv_draw_dsc_submit` — param `dsc`
 
 </TypeUsedBy>
-
-## Macros
-
-<ApiMember kind="macro" name="LV_DRAW_UNIT_NONE" file="public/draw/lv_draw.h" line={33} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L33">
-
-### LV_DRAW_UNIT_NONE
-
-```c
-#define LV_DRAW_UNIT_NONE 0
-```
-
-Modified by NXP in 2024
-
-
-</ApiMember>
-
-<ApiMember kind="macro" name="LV_DRAW_UNIT_IDLE" file="public/draw/lv_draw.h" line={34} url="https://github.com/lvgl/lvgl/tree/fef224e6d80ee824e6e1a59d1c94ef8280637e3a/include/lvgl/draw/lv_draw.h#L34">
-
-### LV_DRAW_UNIT_IDLE
-
-```c
-#define LV_DRAW_UNIT_IDLE -1
-```
-
-The draw unit is idle, new dispatching might be requested to try again
-
-
-</ApiMember>
 
 ## Dependencies
 

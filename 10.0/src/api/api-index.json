@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-01T14:14:25.943Z",
-    "symbolCount": 9116
+    "generatedAt": "2026-12-01T18:49:40.194Z",
+    "symbolCount": 9083
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -2841,14 +2841,9 @@
       "anchor": "LV_DRAW_LAYER_MAX_MEMORY",
       "kind": "macro"
     },
-    "LV_DRAW_THREAD_STACK_SIZE": {
+    "LV_THORVG_THREAD_COUNT": {
       "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_DRAW_THREAD_STACK_SIZE",
-      "kind": "macro"
-    },
-    "LV_DRAW_THREAD_PRIO": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_DRAW_THREAD_PRIO",
+      "anchor": "LV_THORVG_THREAD_COUNT",
       "kind": "macro"
     },
     "LV_DRAW_SW_SUPPORT_RGB565": {
@@ -2909,11 +2904,6 @@
     "LV_DRAW_SW_I1_LUM_THRESHOLD": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_DRAW_SW_I1_LUM_THRESHOLD",
-      "kind": "macro"
-    },
-    "LV_DRAW_SW_DRAW_UNIT_CNT": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_DRAW_SW_DRAW_UNIT_CNT",
       "kind": "macro"
     },
     "LV_DRAW_SW_COMPLEX": {
@@ -3081,11 +3071,6 @@
       "anchor": "LV_USE_PXP",
       "kind": "macro"
     },
-    "LV_USE_PXP_DRAW_THREAD": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_USE_PXP_DRAW_THREAD",
-      "kind": "macro"
-    },
     "LV_USE_PPA_IMG": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_USE_PPA_IMG",
@@ -3116,11 +3101,6 @@
       "anchor": "LV_USE_SIFLI_EPIC",
       "kind": "macro"
     },
-    "LV_USE_SIFLI_EPIC_DRAW_THREAD": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_USE_SIFLI_EPIC_DRAW_THREAD",
-      "kind": "macro"
-    },
     "LV_USE_SIFLI_EPIC_ASSERT": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_USE_SIFLI_EPIC_ASSERT",
@@ -3149,11 +3129,6 @@
     "LV_G2D_HASH_TABLE_SIZE": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_G2D_HASH_TABLE_SIZE",
-      "kind": "macro"
-    },
-    "LV_USE_G2D_DRAW_THREAD": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_USE_G2D_DRAW_THREAD",
       "kind": "macro"
     },
     "LV_NANOVG_BACKEND": {
@@ -4199,6 +4174,11 @@
     "LV_USE_NANOVG_TEST_HEADLESS": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_USE_NANOVG_TEST_HEADLESS",
+      "kind": "macro"
+    },
+    "LV_USE_DRAW_COUNTERS": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_USE_DRAW_COUNTERS",
       "kind": "macro"
     },
     "LV_ENABLE_GLOBAL_CUSTOM": {
@@ -15611,59 +15591,14 @@
       "anchor": "lv_draw_create_unit",
       "kind": "function"
     },
-    "lv_draw_add_task": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_add_task",
-      "kind": "function"
-    },
-    "lv_draw_finalize_task_creation": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_finalize_task_creation",
-      "kind": "function"
-    },
-    "lv_draw_dispatch": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_dispatch",
-      "kind": "function"
-    },
-    "lv_draw_dispatch_layer": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_dispatch_layer",
-      "kind": "function"
-    },
-    "lv_draw_dispatch_wait_for_request": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_dispatch_wait_for_request",
-      "kind": "function"
-    },
     "lv_draw_wait_for_finish": {
       "path": "api/public/draw/lv_draw_h",
       "anchor": "lv_draw_wait_for_finish",
       "kind": "function"
     },
-    "lv_draw_dispatch_request": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_dispatch_request",
-      "kind": "function"
-    },
     "lv_draw_get_unit_count": {
       "path": "api/public/draw/lv_draw_h",
       "anchor": "lv_draw_get_unit_count",
-      "kind": "function"
-    },
-    "lv_draw_get_available_task": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_get_available_task",
-      "kind": "function"
-    },
-    "lv_draw_get_next_available_task": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_get_next_available_task",
-      "kind": "function"
-    },
-    "lv_draw_get_dependent_count": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_get_dependent_count",
       "kind": "function"
     },
     "lv_draw_unit_send_event": {
@@ -15691,29 +15626,9 @@
       "anchor": "lv_draw_layer_init",
       "kind": "function"
     },
-    "lv_draw_layer_alloc_buf": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_layer_alloc_buf",
-      "kind": "function"
-    },
     "lv_draw_layer_go_to_xy": {
       "path": "api/public/draw/lv_draw_h",
       "anchor": "lv_draw_layer_go_to_xy",
-      "kind": "function"
-    },
-    "lv_draw_task_get_type": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_get_type",
-      "kind": "function"
-    },
-    "lv_draw_task_get_draw_dsc": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_get_draw_dsc",
-      "kind": "function"
-    },
-    "lv_draw_task_get_area": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_get_area",
       "kind": "function"
     },
     "lv_draw_dsc_get_type": {
@@ -15744,6 +15659,31 @@
     "lv_draw_layer_delete": {
       "path": "api/public/draw/lv_draw_h",
       "anchor": "lv_draw_layer_delete",
+      "kind": "function"
+    },
+    "lv_draw_unit_get_next": {
+      "path": "api/public/draw/lv_draw_h",
+      "anchor": "lv_draw_unit_get_next",
+      "kind": "function"
+    },
+    "lv_draw_unit_get_name": {
+      "path": "api/public/draw/lv_draw_h",
+      "anchor": "lv_draw_unit_get_name",
+      "kind": "function"
+    },
+    "lv_draw_unit_get_draw_count": {
+      "path": "api/public/draw/lv_draw_h",
+      "anchor": "lv_draw_unit_get_draw_count",
+      "kind": "function"
+    },
+    "lv_draw_get_dropped_count": {
+      "path": "api/public/draw/lv_draw_h",
+      "anchor": "lv_draw_get_dropped_count",
+      "kind": "function"
+    },
+    "lv_draw_reset_counters": {
+      "path": "api/public/draw/lv_draw_h",
+      "anchor": "lv_draw_reset_counters",
       "kind": "function"
     },
     "lv_draw_dsc_type_t": {
@@ -15826,39 +15766,9 @@
       "anchor": "lv_draw_dsc_type_t",
       "kind": "enumvalue"
     },
-    "lv_draw_task_state_t": {
+    "LV_DRAW_DSC_TYPE_COUNT": {
       "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_state_t",
-      "kind": "enum"
-    },
-    "LV_DRAW_TASK_STATE_BLOCKED": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_state_t",
-      "kind": "enumvalue"
-    },
-    "LV_DRAW_TASK_STATE_WAITING": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_state_t",
-      "kind": "enumvalue"
-    },
-    "LV_DRAW_TASK_STATE_QUEUED": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_state_t",
-      "kind": "enumvalue"
-    },
-    "LV_DRAW_TASK_STATE_IN_PROGRESS": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_state_t",
-      "kind": "enumvalue"
-    },
-    "LV_DRAW_TASK_STATE_FINISHED": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_state_t",
-      "kind": "enumvalue"
-    },
-    "LV_DRAW_TASK_STATE_FAILED": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_task_state_t",
+      "anchor": "lv_draw_dsc_type_t",
       "kind": "enumvalue"
     },
     "_lv_layer_t": {
@@ -15871,16 +15781,6 @@
       "anchor": "lv_draw_dsc_t",
       "kind": "struct"
     },
-    "LV_DRAW_UNIT_NONE": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "LV_DRAW_UNIT_NONE",
-      "kind": "macro"
-    },
-    "LV_DRAW_UNIT_IDLE": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "LV_DRAW_UNIT_IDLE",
-      "kind": "macro"
-    },
     "lv_draw_3d.h": {
       "path": "api/public/draw/lv_draw_3d_h",
       "anchor": "",
@@ -15889,11 +15789,6 @@
     "lv_draw_3d_dsc_init": {
       "path": "api/public/draw/lv_draw_3d_h",
       "anchor": "lv_draw_3d_dsc_init",
-      "kind": "function"
-    },
-    "lv_draw_task_get_3d_dsc": {
-      "path": "api/public/draw/lv_draw_3d_h",
-      "anchor": "lv_draw_task_get_3d_dsc",
       "kind": "function"
     },
     "lv_draw_dsc_get_3d_dsc": {
@@ -15919,11 +15814,6 @@
     "lv_draw_arc_dsc_init": {
       "path": "api/public/draw/lv_draw_arc_h",
       "anchor": "lv_draw_arc_dsc_init",
-      "kind": "function"
-    },
-    "lv_draw_task_get_arc_dsc": {
-      "path": "api/public/draw/lv_draw_arc_h",
-      "anchor": "lv_draw_task_get_arc_dsc",
       "kind": "function"
     },
     "lv_draw_dsc_get_arc_dsc": {
@@ -15954,11 +15844,6 @@
     "lv_draw_blur_dsc_init": {
       "path": "api/public/draw/lv_draw_blur_h",
       "anchor": "lv_draw_blur_dsc_init",
-      "kind": "function"
-    },
-    "lv_draw_task_get_blur_dsc": {
-      "path": "api/public/draw/lv_draw_blur_h",
-      "anchor": "lv_draw_task_get_blur_dsc",
       "kind": "function"
     },
     "lv_draw_dsc_get_blur_dsc": {
@@ -16206,11 +16091,6 @@
       "anchor": "lv_draw_image_dsc_init",
       "kind": "function"
     },
-    "lv_draw_task_get_image_dsc": {
-      "path": "api/public/draw/lv_draw_image_h",
-      "anchor": "lv_draw_task_get_image_dsc",
-      "kind": "function"
-    },
     "lv_draw_dsc_get_image_dsc": {
       "path": "api/public/draw/lv_draw_image_h",
       "anchor": "lv_draw_dsc_get_image_dsc",
@@ -16254,11 +16134,6 @@
     "lv_draw_label_dsc_init": {
       "path": "api/public/draw/lv_draw_label_h",
       "anchor": "lv_draw_label_dsc_init",
-      "kind": "function"
-    },
-    "lv_draw_task_get_label_dsc": {
-      "path": "api/public/draw/lv_draw_label_h",
-      "anchor": "lv_draw_task_get_label_dsc",
       "kind": "function"
     },
     "lv_draw_dsc_get_label_dsc": {
@@ -16331,11 +16206,6 @@
       "anchor": "lv_draw_line_dsc_init",
       "kind": "function"
     },
-    "lv_draw_task_get_line_dsc": {
-      "path": "api/public/draw/lv_draw_line_h",
-      "anchor": "lv_draw_task_get_line_dsc",
-      "kind": "function"
-    },
     "lv_draw_dsc_get_line_dsc": {
       "path": "api/public/draw/lv_draw_line_h",
       "anchor": "lv_draw_dsc_get_line_dsc",
@@ -16371,11 +16241,6 @@
       "anchor": "lv_draw_mask_rect_dsc_init",
       "kind": "function"
     },
-    "lv_draw_task_get_mask_rect_dsc": {
-      "path": "api/public/draw/lv_draw_mask_h",
-      "anchor": "lv_draw_task_get_mask_rect_dsc",
-      "kind": "function"
-    },
     "lv_draw_dsc_get_mask_rect_dsc": {
       "path": "api/public/draw/lv_draw_mask_h",
       "anchor": "lv_draw_dsc_get_mask_rect_dsc",
@@ -16406,11 +16271,6 @@
       "anchor": "lv_draw_fill_dsc_init",
       "kind": "function"
     },
-    "lv_draw_task_get_fill_dsc": {
-      "path": "api/public/draw/lv_draw_rect_h",
-      "anchor": "lv_draw_task_get_fill_dsc",
-      "kind": "function"
-    },
     "lv_draw_dsc_get_fill_dsc": {
       "path": "api/public/draw/lv_draw_rect_h",
       "anchor": "lv_draw_dsc_get_fill_dsc",
@@ -16426,11 +16286,6 @@
       "anchor": "lv_draw_border_dsc_init",
       "kind": "function"
     },
-    "lv_draw_task_get_border_dsc": {
-      "path": "api/public/draw/lv_draw_rect_h",
-      "anchor": "lv_draw_task_get_border_dsc",
-      "kind": "function"
-    },
     "lv_draw_dsc_get_border_dsc": {
       "path": "api/public/draw/lv_draw_rect_h",
       "anchor": "lv_draw_dsc_get_border_dsc",
@@ -16444,11 +16299,6 @@
     "lv_draw_box_shadow_dsc_init": {
       "path": "api/public/draw/lv_draw_rect_h",
       "anchor": "lv_draw_box_shadow_dsc_init",
-      "kind": "function"
-    },
-    "lv_draw_task_get_box_shadow_dsc": {
-      "path": "api/public/draw/lv_draw_rect_h",
-      "anchor": "lv_draw_task_get_box_shadow_dsc",
       "kind": "function"
     },
     "lv_draw_dsc_get_box_shadow_dsc": {
@@ -16499,11 +16349,6 @@
     "lv_draw_triangle_dsc_init": {
       "path": "api/public/draw/lv_draw_triangle_h",
       "anchor": "lv_draw_triangle_dsc_init",
-      "kind": "function"
-    },
-    "lv_draw_task_get_triangle_dsc": {
-      "path": "api/public/draw/lv_draw_triangle_h",
-      "anchor": "lv_draw_task_get_triangle_dsc",
       "kind": "function"
     },
     "lv_draw_dsc_get_triangle_dsc": {
@@ -16824,11 +16669,6 @@
     "lv_draw_vector": {
       "path": "api/public/draw/lv_draw_vector_h",
       "anchor": "lv_draw_vector",
-      "kind": "function"
-    },
-    "lv_draw_task_get_vector_dsc": {
-      "path": "api/public/draw/lv_draw_vector_h",
-      "anchor": "lv_draw_task_get_vector_dsc",
       "kind": "function"
     },
     "lv_draw_dsc_get_vector_dsc": {
@@ -25264,11 +25104,6 @@
     "lv_draw_unit_t": {
       "path": "api/public/lv_types_h",
       "anchor": "lv_draw_unit_t",
-      "kind": "typedef"
-    },
-    "lv_draw_task_t": {
-      "path": "api/public/lv_types_h",
-      "anchor": "lv_draw_task_t",
       "kind": "typedef"
     },
     "lv_indev_t": {
@@ -34291,20 +34126,15 @@
       "anchor": "",
       "kind": "header"
     },
-    "lv_draw_cleanup_task": {
+    "lv_draw_dsc_submit": {
       "path": "api/private/draw/lv_draw_private_h",
-      "anchor": "lv_draw_cleanup_task",
+      "anchor": "lv_draw_dsc_submit",
       "kind": "function"
     },
-    "lv_draw_unit_draw_task": {
+    "lv_draw_layer_init_with_buf": {
       "path": "api/private/draw/lv_draw_private_h",
-      "anchor": "lv_draw_unit_draw_task",
+      "anchor": "lv_draw_layer_init_with_buf",
       "kind": "function"
-    },
-    "_lv_draw_task_t": {
-      "path": "api/private/draw/lv_draw_private_h",
-      "anchor": "_lv_draw_task_t",
-      "kind": "struct"
     },
     "_lv_draw_mask_t": {
       "path": "api/private/draw/lv_draw_private_h",
@@ -34331,9 +34161,9 @@
       "anchor": "",
       "kind": "header"
     },
-    "lv_vector_for_each_destroy_tasks": {
+    "lv_vector_for_each_task": {
       "path": "api/private/draw/lv_draw_vector_private_h",
-      "anchor": "lv_vector_for_each_destroy_tasks",
+      "anchor": "lv_vector_for_each_task",
       "kind": "function"
     },
     "_lv_vector_path_t": {
@@ -34544,6 +34374,16 @@
     "lv_nanovg_fbo_cache_entry_to_fb": {
       "path": "api/private/draw/nanovg/lv_nanovg_fbo_cache_h",
       "anchor": "lv_nanovg_fbo_cache_entry_to_fb",
+      "kind": "function"
+    },
+    "lv_nanovg_fbo_cache_set_drawn": {
+      "path": "api/private/draw/nanovg/lv_nanovg_fbo_cache_h",
+      "anchor": "lv_nanovg_fbo_cache_set_drawn",
+      "kind": "function"
+    },
+    "lv_nanovg_fbo_cache_is_drawn": {
+      "path": "api/private/draw/nanovg/lv_nanovg_fbo_cache_h",
+      "anchor": "lv_nanovg_fbo_cache_is_drawn",
       "kind": "function"
     },
     "lv_nanovg_image_cache.h": {
@@ -36700,11 +36540,6 @@
       "path": "api/private/draw/sw/lv_draw_sw_private_h",
       "anchor": "lv_draw_sw_get_draw_unit",
       "kind": "function"
-    },
-    "lv_draw_sw_thread_dsc_t": {
-      "path": "api/private/draw/sw/lv_draw_sw_private_h",
-      "anchor": "lv_draw_sw_thread_dsc_t",
-      "kind": "struct"
     },
     "_lv_draw_sw_unit_t": {
       "path": "api/private/draw/sw/lv_draw_sw_private_h",
