@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-02T11:13:14.299Z",
-    "symbolCount": 9083
+    "generatedAt": "2026-12-02T18:15:53.808Z",
+    "symbolCount": 9091
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -2999,6 +2999,11 @@
     "LV_VG_LITE_THORVG_LVGL_BLEND_SUPPORT": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_VG_LITE_THORVG_LVGL_BLEND_SUPPORT",
+      "kind": "macro"
+    },
+    "LV_VG_LITE_THORVG_HW_PREMULTIPLY_SUPPORT": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_VG_LITE_THORVG_HW_PREMULTIPLY_SUPPORT",
       "kind": "macro"
     },
     "LV_VG_LITE_THORVG_YUV_SUPPORT": {
@@ -15619,6 +15624,11 @@
     "lv_draw_layer_create": {
       "path": "api/public/draw/lv_draw_h",
       "anchor": "lv_draw_layer_create",
+      "kind": "function"
+    },
+    "lv_draw_layer_get_alpha_cf": {
+      "path": "api/public/draw/lv_draw_h",
+      "anchor": "lv_draw_layer_get_alpha_cf",
       "kind": "function"
     },
     "lv_draw_layer_init": {
@@ -34966,6 +34976,16 @@
       "anchor": "lv_draw_dave2d_mask_rect",
       "kind": "function"
     },
+    "lv_draw_dave2d_render_corners": {
+      "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
+      "anchor": "lv_draw_dave2d_render_corners",
+      "kind": "function"
+    },
+    "lv_draw_dave2d_render_rounded_box": {
+      "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
+      "anchor": "lv_draw_dave2d_render_rounded_box",
+      "kind": "function"
+    },
     "lv_draw_dave2d_transform": {
       "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
       "anchor": "lv_draw_dave2d_transform",
@@ -37199,6 +37219,26 @@
     "lv_vg_lite_gpu_premultiplies_image_color": {
       "path": "api/private/draw/vg_lite/lv_vg_lite_utils_h",
       "anchor": "lv_vg_lite_gpu_premultiplies_image_color",
+      "kind": "function"
+    },
+    "lv_vg_lite_hw_premultiply": {
+      "path": "api/private/draw/vg_lite/lv_vg_lite_utils_h",
+      "anchor": "lv_vg_lite_hw_premultiply",
+      "kind": "function"
+    },
+    "lv_vg_lite_hw_blend": {
+      "path": "api/private/draw/vg_lite/lv_vg_lite_utils_h",
+      "anchor": "lv_vg_lite_hw_blend",
+      "kind": "function"
+    },
+    "lv_vg_lite_paint_color": {
+      "path": "api/private/draw/vg_lite/lv_vg_lite_utils_h",
+      "anchor": "lv_vg_lite_paint_color",
+      "kind": "function"
+    },
+    "lv_vg_lite_color_premultiply": {
+      "path": "api/private/draw/vg_lite/lv_vg_lite_utils_h",
+      "anchor": "lv_vg_lite_color_premultiply",
       "kind": "function"
     },
     "lv_vg_lite_rect": {
