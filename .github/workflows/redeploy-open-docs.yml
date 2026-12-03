@@ -1,5 +1,10 @@
 name: Redeploy docs
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  schedule:
+    # Every Monday at 04:17 UTC. Off the hour, because GitHub delays or drops
+    # scheduled runs at :00 when load is high.
+    - cron: "17 4 * * 1"
 
 jobs:
   trigger:
