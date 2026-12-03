@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-03T13:28:47.255Z",
-    "symbolCount": 9091
+    "generatedAt": "2026-12-03T19:36:40.283Z",
+    "symbolCount": 9092
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -14614,6 +14614,11 @@
     "lv_display_flush_is_last": {
       "path": "api/public/display/lv_display_h",
       "anchor": "lv_display_flush_is_last",
+      "kind": "function"
+    },
+    "lv_display_wait_flush": {
+      "path": "api/public/display/lv_display_h",
+      "anchor": "lv_display_wait_flush",
       "kind": "function"
     },
     "lv_display_sync_ready": {
