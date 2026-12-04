@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-04T13:48:14.028Z",
-    "symbolCount": 9092
+    "generatedAt": "2026-12-04T13:58:58.961Z",
+    "symbolCount": 9093
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -34400,6 +34400,11 @@
       "path": "api/private/draw/nanovg/lv_nanovg_fbo_cache_h",
       "anchor": "lv_nanovg_fbo_cache_is_drawn",
       "kind": "function"
+    },
+    "lv_nanovg_fbo_t": {
+      "path": "api/private/draw/nanovg/lv_nanovg_fbo_cache_h",
+      "anchor": "lv_nanovg_fbo_t",
+      "kind": "typedef"
     },
     "lv_nanovg_image_cache.h": {
       "path": "api/private/draw/nanovg/lv_nanovg_image_cache_h",
