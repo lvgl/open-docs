@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-04T13:58:58.961Z",
-    "symbolCount": 9093
+    "generatedAt": "2026-12-04T14:05:50.356Z",
+    "symbolCount": 9095
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -23456,6 +23456,11 @@
       "anchor": "lv_fs_is_ready",
       "kind": "function"
     },
+    "lv_fs_stat": {
+      "path": "api/public/fs/lv_fs_h",
+      "anchor": "lv_fs_stat",
+      "kind": "function"
+    },
     "lv_fs_open": {
       "path": "api/public/fs/lv_fs_h",
       "anchor": "lv_fs_open",
@@ -23670,6 +23675,11 @@
       "path": "api/public/fs/lv_fs_h",
       "anchor": "lv_fs_whence_t",
       "kind": "enumvalue"
+    },
+    "lv_fs_stat_t": {
+      "path": "api/public/fs/lv_fs_h",
+      "anchor": "lv_fs_stat_t",
+      "kind": "struct"
     },
     "_lv_fs_drv_t": {
       "path": "api/public/fs/lv_fs_h",
