@@ -1,3 +1,3 @@
-```xml title="examples/widgets/spinner/lv_example_spinner_styling.xml" source="https://github.com/lvgl/lvgl/blob/776f4c4983aeaffa9cca2895845f7b3f59ad42da/examples/widgets/spinner/lv_example_spinner_styling.xml"
+```xml title="examples/widgets/spinner/lv_example_spinner_styling.xml" source="https://github.com/lvgl/lvgl/blob/664bca9f98cfcd68a87a3a244aaddf571a341382/examples/widgets/spinner/lv_example_spinner_styling.xml"
 
 ```
