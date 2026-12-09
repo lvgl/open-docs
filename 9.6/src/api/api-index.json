@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-08T15:46:53.428Z",
-    "symbolCount": 9289
+    "generatedAt": "2026-12-09T13:31:17.281Z",
+    "symbolCount": 9291
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -35899,6 +35899,16 @@
     "lv_draw_dave2d_mask_rect": {
       "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
       "anchor": "lv_draw_dave2d_mask_rect",
+      "kind": "function"
+    },
+    "lv_draw_dave2d_render_corners": {
+      "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
+      "anchor": "lv_draw_dave2d_render_corners",
+      "kind": "function"
+    },
+    "lv_draw_dave2d_render_rounded_box": {
+      "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
+      "anchor": "lv_draw_dave2d_render_rounded_box",
       "kind": "function"
     },
     "lv_draw_dave2d_transform": {
