@@ -2,7 +2,7 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-15T14:51:10.946Z",
+    "generatedAt": "2026-12-15T16:07:25.203Z",
     "symbolCount": 9110
   },
   "symbols": {
@@ -4801,9 +4801,9 @@
       "anchor": "LV_ANIM_PAUSE_FOREVER",
       "kind": "macro"
     },
-    "_PARA": {
+    "LV_ANIM_SET_BEZIER3_PARAM": {
       "path": "api/public/core/lv_anim_h",
-      "anchor": "_PARA",
+      "anchor": "LV_ANIM_SET_BEZIER3_PARAM",
       "kind": "macro"
     },
     "LV_ANIM_SET_EASE_IN_SINE": {
@@ -25711,9 +25711,9 @@
       "anchor": "LV_UNUSED",
       "kind": "macro"
     },
-    "_LV_CONCAT": {
+    "LV_CONCAT_HELPER": {
       "path": "api/public/lv_types_h",
-      "anchor": "_LV_CONCAT",
+      "anchor": "LV_CONCAT_HELPER",
       "kind": "macro"
     },
     "LV_CONCAT": {
@@ -25721,9 +25721,9 @@
       "anchor": "LV_CONCAT",
       "kind": "macro"
     },
-    "_LV_CONCAT3": {
+    "LV_CONCAT3_HELPER": {
       "path": "api/public/lv_types_h",
-      "anchor": "_LV_CONCAT3",
+      "anchor": "LV_CONCAT3_HELPER",
       "kind": "macro"
     },
     "LV_CONCAT3": {
