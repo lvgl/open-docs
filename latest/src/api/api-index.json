@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-14T16:26:24.214Z",
-    "symbolCount": 9094
+    "generatedAt": "2026-12-15T14:02:03.557Z",
+    "symbolCount": 9110
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -1301,49 +1301,9 @@
       "anchor": "lv_button_bind_checked",
       "kind": "macro"
     },
-    "LV_DRAW_BUF_DEFINE": {
-      "path": "api/public/api_map/lv_api_map_v9_0_h",
-      "anchor": "LV_DRAW_BUF_DEFINE",
-      "kind": "macro"
-    },
     "_lv_utils_bsearch": {
       "path": "api/public/api_map/lv_api_map_v9_0_h",
       "anchor": "_lv_utils_bsearch",
-      "kind": "macro"
-    },
-    "lv_draw_buf_align_user": {
-      "path": "api/public/api_map/lv_api_map_v9_0_h",
-      "anchor": "lv_draw_buf_align_user",
-      "kind": "macro"
-    },
-    "lv_draw_buf_create_user": {
-      "path": "api/public/api_map/lv_api_map_v9_0_h",
-      "anchor": "lv_draw_buf_create_user",
-      "kind": "macro"
-    },
-    "lv_draw_buf_width_to_stride_user": {
-      "path": "api/public/api_map/lv_api_map_v9_0_h",
-      "anchor": "lv_draw_buf_width_to_stride_user",
-      "kind": "macro"
-    },
-    "lv_draw_buf_dup_user": {
-      "path": "api/public/api_map/lv_api_map_v9_0_h",
-      "anchor": "lv_draw_buf_dup_user",
-      "kind": "macro"
-    },
-    "lv_draw_buf_invalidate_cache_user": {
-      "path": "api/public/api_map/lv_api_map_v9_0_h",
-      "anchor": "lv_draw_buf_invalidate_cache_user",
-      "kind": "macro"
-    },
-    "lv_draw_buf_flush_cache_user": {
-      "path": "api/public/api_map/lv_api_map_v9_0_h",
-      "anchor": "lv_draw_buf_flush_cache_user",
-      "kind": "macro"
-    },
-    "lv_draw_buf_destroy_user": {
-      "path": "api/public/api_map/lv_api_map_v9_0_h",
-      "anchor": "lv_draw_buf_destroy_user",
       "kind": "macro"
     },
     "lv_api_map_v9_1.h": {
@@ -1750,36 +1710,6 @@
       "path": "api/public/api_map/lv_api_map_v9_3_h",
       "anchor": "",
       "kind": "header"
-    },
-    "lv_draw_buf_malloc_cb": {
-      "path": "api/public/api_map/lv_api_map_v9_3_h",
-      "anchor": "lv_draw_buf_malloc_cb",
-      "kind": "macro"
-    },
-    "lv_draw_buf_free_cb": {
-      "path": "api/public/api_map/lv_api_map_v9_3_h",
-      "anchor": "lv_draw_buf_free_cb",
-      "kind": "macro"
-    },
-    "lv_draw_buf_copy_cb": {
-      "path": "api/public/api_map/lv_api_map_v9_3_h",
-      "anchor": "lv_draw_buf_copy_cb",
-      "kind": "macro"
-    },
-    "lv_draw_buf_align_cb": {
-      "path": "api/public/api_map/lv_api_map_v9_3_h",
-      "anchor": "lv_draw_buf_align_cb",
-      "kind": "macro"
-    },
-    "lv_draw_buf_cache_operation_cb": {
-      "path": "api/public/api_map/lv_api_map_v9_3_h",
-      "anchor": "lv_draw_buf_cache_operation_cb",
-      "kind": "macro"
-    },
-    "lv_draw_buf_width_to_stride_cb": {
-      "path": "api/public/api_map/lv_api_map_v9_3_h",
-      "anchor": "lv_draw_buf_width_to_stride_cb",
-      "kind": "macro"
     },
     "lv_glfw_window_t": {
       "path": "api/public/api_map/lv_api_map_v9_3_h",
@@ -2546,6 +2476,36 @@
       "anchor": "LV_OS_CUSTOM",
       "kind": "macro"
     },
+    "LV_DCACHE_NONE": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_DCACHE_NONE",
+      "kind": "macro"
+    },
+    "LV_DCACHE_CMSIS": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_DCACHE_CMSIS",
+      "kind": "macro"
+    },
+    "LV_DCACHE_ZEPHYR": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_DCACHE_ZEPHYR",
+      "kind": "macro"
+    },
+    "LV_DCACHE_ESP_IDF": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_DCACHE_ESP_IDF",
+      "kind": "macro"
+    },
+    "LV_DCACHE_NUTTX": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_DCACHE_NUTTX",
+      "kind": "macro"
+    },
+    "LV_DCACHE_CUSTOM": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_DCACHE_CUSTOM",
+      "kind": "macro"
+    },
     "LV_DRAW_SW_ASM_NONE": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_DRAW_SW_ASM_NONE",
@@ -2711,11 +2671,6 @@
       "anchor": "LV_SDL_BACKEND_SW",
       "kind": "macro"
     },
-    "LV_SDL_BACKEND_TEXTURE": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_SDL_BACKEND_TEXTURE",
-      "kind": "macro"
-    },
     "LV_SDL_BACKEND_EGL": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_SDL_BACKEND_EGL",
@@ -2794,6 +2749,21 @@
     "LV_OS_IDLE_PERCENT_CUSTOM": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_OS_IDLE_PERCENT_CUSTOM",
+      "kind": "macro"
+    },
+    "LV_DCACHE_PROVIDER": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_DCACHE_PROVIDER",
+      "kind": "macro"
+    },
+    "LV_DCACHE_USE_CUSTOM_INCLUDE": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_DCACHE_USE_CUSTOM_INCLUDE",
+      "kind": "macro"
+    },
+    "LV_DCACHE_CUSTOM_INCLUDE": {
+      "path": "api/public/config/lv_conf_internal_h",
+      "anchor": "LV_DCACHE_CUSTOM_INCLUDE",
       "kind": "macro"
     },
     "LV_COLOR_FORMAT_DEFAULT": {
@@ -3031,16 +3001,6 @@
       "anchor": "LV_VG_LITE_THORVG_THREAD_RENDER",
       "kind": "macro"
     },
-    "LV_NEMA_USE_CACHE": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_NEMA_USE_CACHE",
-      "kind": "macro"
-    },
-    "LV_NEMA_CACHE_HAL_INCLUDE": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_NEMA_CACHE_HAL_INCLUDE",
-      "kind": "macro"
-    },
     "LV_USE_NEMA_HAL": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_USE_NEMA_HAL",
@@ -3129,11 +3089,6 @@
     "LV_USE_DRAW_G2D": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_USE_DRAW_G2D",
-      "kind": "macro"
-    },
-    "LV_G2D_HASH_TABLE_SIZE": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_G2D_HASH_TABLE_SIZE",
       "kind": "macro"
     },
     "LV_NANOVG_BACKEND": {
@@ -3824,16 +3779,6 @@
     "LV_LIBINPUT_XKB_OPTIONS": {
       "path": "api/public/config/lv_conf_internal_h",
       "anchor": "LV_LIBINPUT_XKB_OPTIONS",
-      "kind": "macro"
-    },
-    "LV_USE_NUTTX_INDEPENDENT_IMAGE_HEAP": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_USE_NUTTX_INDEPENDENT_IMAGE_HEAP",
-      "kind": "macro"
-    },
-    "LV_NUTTX_DEFAULT_DRAW_BUF_USE_INDEPENDENT_IMAGE_HEAP": {
-      "path": "api/public/config/lv_conf_internal_h",
-      "anchor": "LV_NUTTX_DEFAULT_DRAW_BUF_USE_INDEPENDENT_IMAGE_HEAP",
       "kind": "macro"
     },
     "LV_NUTTX_LCD_BUFFER_COUNT": {
@@ -13656,6 +13601,31 @@
       "anchor": "lv_translation_set_tag_translation",
       "kind": "function"
     },
+    "lv_dcache.h": {
+      "path": "api/public/dcache/lv_dcache_h",
+      "anchor": "",
+      "kind": "header"
+    },
+    "lv_dcache_clean": {
+      "path": "api/public/dcache/lv_dcache_h",
+      "anchor": "lv_dcache_clean",
+      "kind": "function"
+    },
+    "lv_dcache_invalidate": {
+      "path": "api/public/dcache/lv_dcache_h",
+      "anchor": "lv_dcache_invalidate",
+      "kind": "function"
+    },
+    "lv_dcache_clean_invalidate": {
+      "path": "api/public/dcache/lv_dcache_h",
+      "anchor": "lv_dcache_clean_invalidate",
+      "kind": "function"
+    },
+    "lv_dcache_get_line_size": {
+      "path": "api/public/dcache/lv_dcache_h",
+      "anchor": "lv_dcache_get_line_size",
+      "kind": "function"
+    },
     "lv_assert.h": {
       "path": "api/public/debugging/lv_assert_h",
       "anchor": "",
@@ -14541,9 +14511,9 @@
       "anchor": "lv_display_set_draw_buffers",
       "kind": "function"
     },
-    "lv_display_set_3rd_draw_buffer": {
+    "lv_display_create_draw_buffers": {
       "path": "api/public/display/lv_display_h",
-      "anchor": "lv_display_set_3rd_draw_buffer",
+      "anchor": "lv_display_create_draw_buffers",
       "kind": "function"
     },
     "lv_display_set_render_mode": {
@@ -14559,6 +14529,16 @@
     "lv_display_get_flush_cb": {
       "path": "api/public/display/lv_display_h",
       "anchor": "lv_display_get_flush_cb",
+      "kind": "function"
+    },
+    "lv_display_set_draw_buf_flush_cb": {
+      "path": "api/public/display/lv_display_h",
+      "anchor": "lv_display_set_draw_buf_flush_cb",
+      "kind": "function"
+    },
+    "lv_display_get_draw_buf_flush_cb": {
+      "path": "api/public/display/lv_display_h",
+      "anchor": "lv_display_get_draw_buf_flush_cb",
       "kind": "function"
     },
     "lv_display_set_flush_wait_cb": {
@@ -14974,6 +14954,11 @@
     "lv_display_flush_cb_t": {
       "path": "api/public/display/lv_display_h",
       "anchor": "lv_display_flush_cb_t",
+      "kind": "typedef"
+    },
+    "lv_display_draw_buf_flush_cb_t": {
+      "path": "api/public/display/lv_display_h",
+      "anchor": "lv_display_draw_buf_flush_cb_t",
       "kind": "typedef"
     },
     "lv_display_flush_wait_cb_t": {
@@ -15891,89 +15876,14 @@
       "anchor": "",
       "kind": "header"
     },
-    "lv_draw_buf_init_with_default_handlers": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_init_with_default_handlers",
-      "kind": "function"
-    },
-    "lv_draw_buf_handlers_init": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_handlers_init",
-      "kind": "function"
-    },
-    "lv_draw_buf_get_handlers": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_get_handlers",
-      "kind": "function"
-    },
-    "lv_draw_buf_get_font_handlers": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_get_font_handlers",
-      "kind": "function"
-    },
-    "lv_draw_buf_get_image_handlers": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_get_image_handlers",
-      "kind": "function"
-    },
-    "lv_draw_buf_align": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_align",
-      "kind": "function"
-    },
-    "lv_draw_buf_align_ex": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_align_ex",
-      "kind": "function"
-    },
-    "lv_draw_buf_invalidate_cache": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_invalidate_cache",
-      "kind": "function"
-    },
-    "lv_draw_buf_flush_cache": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_flush_cache",
-      "kind": "function"
-    },
     "lv_draw_buf_width_to_stride": {
       "path": "api/public/draw/lv_draw_buf_h",
       "anchor": "lv_draw_buf_width_to_stride",
       "kind": "function"
     },
-    "lv_draw_buf_width_to_stride_ex": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_width_to_stride_ex",
-      "kind": "function"
-    },
     "lv_draw_buf_clear": {
       "path": "api/public/draw/lv_draw_buf_h",
       "anchor": "lv_draw_buf_clear",
-      "kind": "function"
-    },
-    "lv_draw_buf_create": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_create",
-      "kind": "function"
-    },
-    "lv_draw_buf_create_ex": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_create_ex",
-      "kind": "function"
-    },
-    "lv_draw_buf_dup": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_dup",
-      "kind": "function"
-    },
-    "lv_draw_buf_dup_ex": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_dup_ex",
-      "kind": "function"
-    },
-    "lv_draw_buf_init": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_init",
       "kind": "function"
     },
     "lv_draw_buf_reshape": {
@@ -15986,19 +15896,79 @@
       "anchor": "lv_draw_buf_destroy",
       "kind": "function"
     },
+    "lv_draw_buf_get_default_interface": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_get_default_interface",
+      "kind": "function"
+    },
+    "lv_draw_buf_get_cpu_interface": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_get_cpu_interface",
+      "kind": "function"
+    },
+    "lv_draw_buf_create_image": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_create_image",
+      "kind": "function"
+    },
+    "lv_draw_buf_create_glyph": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_create_glyph",
+      "kind": "function"
+    },
+    "lv_draw_buf_create_layer": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_create_layer",
+      "kind": "function"
+    },
+    "lv_draw_buf_create_display": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_create_display",
+      "kind": "function"
+    },
+    "lv_draw_buf_get_stride": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_get_stride",
+      "kind": "function"
+    },
+    "lv_draw_buf_get_import_size": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_get_import_size",
+      "kind": "function"
+    },
+    "lv_draw_buf_get_align": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_get_align",
+      "kind": "function"
+    },
+    "lv_draw_buf_import": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_import",
+      "kind": "function"
+    },
     "lv_draw_buf_copy": {
       "path": "api/public/draw/lv_draw_buf_h",
       "anchor": "lv_draw_buf_copy",
       "kind": "function"
     },
-    "lv_draw_buf_goto_xy": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_goto_xy",
-      "kind": "function"
-    },
     "lv_draw_buf_is_position_valid": {
       "path": "api/public/draw/lv_draw_buf_h",
       "anchor": "lv_draw_buf_is_position_valid",
+      "kind": "function"
+    },
+    "lv_draw_buf_map": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_map",
+      "kind": "function"
+    },
+    "lv_draw_buf_unmap": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_unmap",
+      "kind": "function"
+    },
+    "lv_draw_buf_mapping_goto_xy": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_mapping_goto_xy",
       "kind": "function"
     },
     "lv_draw_buf_adjust_stride": {
@@ -16009,6 +15979,11 @@
     "lv_draw_buf_premultiply": {
       "path": "api/public/draw/lv_draw_buf_h",
       "anchor": "lv_draw_buf_premultiply",
+      "kind": "function"
+    },
+    "lv_draw_buf_get_header": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_get_header",
       "kind": "function"
     },
     "lv_draw_buf_has_flag": {
@@ -16026,59 +16001,54 @@
       "anchor": "lv_draw_buf_clear_flag",
       "kind": "function"
     },
-    "lv_draw_buf_from_image": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_from_image",
-      "kind": "function"
-    },
-    "lv_draw_buf_to_image": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_to_image",
-      "kind": "function"
-    },
     "lv_draw_buf_set_palette": {
       "path": "api/public/draw/lv_draw_buf_h",
       "anchor": "lv_draw_buf_set_palette",
       "kind": "function"
     },
-    "_lv_draw_buf_t": {
+    "lv_draw_buf_access_t": {
       "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "_lv_draw_buf_t",
+      "anchor": "lv_draw_buf_access_t",
+      "kind": "enum"
+    },
+    "LV_DRAW_BUF_ACCESS_READ": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_access_t",
+      "kind": "enumvalue"
+    },
+    "LV_DRAW_BUF_ACCESS_WRITE": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_access_t",
+      "kind": "enumvalue"
+    },
+    "LV_DRAW_BUF_ACCESS_RW": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_access_t",
+      "kind": "enumvalue"
+    },
+    "lv_draw_buf_import_flag_t": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_import_flag_t",
+      "kind": "enum"
+    },
+    "LV_DRAW_BUF_IMPORT_FLAG_NONE": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_import_flag_t",
+      "kind": "enumvalue"
+    },
+    "LV_DRAW_BUF_IMPORT_FLAG_READ_ONLY": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_import_flag_t",
+      "kind": "enumvalue"
+    },
+    "lv_draw_buf_mapping_t": {
+      "path": "api/public/draw/lv_draw_buf_h",
+      "anchor": "lv_draw_buf_mapping_t",
       "kind": "struct"
     },
-    "lv_draw_buf_malloc_cb_t": {
+    "lv_draw_buf_header_t": {
       "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_malloc_cb_t",
-      "kind": "typedef"
-    },
-    "lv_draw_buf_free_cb_t": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_free_cb_t",
-      "kind": "typedef"
-    },
-    "lv_draw_buf_copy_cb_t": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_copy_cb_t",
-      "kind": "typedef"
-    },
-    "lv_draw_buf_align_cb_t": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_align_cb_t",
-      "kind": "typedef"
-    },
-    "lv_draw_buf_cache_operation_cb_t": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_cache_operation_cb_t",
-      "kind": "typedef"
-    },
-    "lv_draw_buf_width_to_stride_cb_t": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_width_to_stride_cb_t",
-      "kind": "typedef"
-    },
-    "lv_draw_buf_clear_cb_t": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_clear_cb_t",
+      "anchor": "lv_draw_buf_header_t",
       "kind": "typedef"
     },
     "LV_STRIDE_AUTO": {
@@ -16094,16 +16064,6 @@
     "LV_DRAW_BUF_SIZE": {
       "path": "api/public/draw/lv_draw_buf_h",
       "anchor": "LV_DRAW_BUF_SIZE",
-      "kind": "macro"
-    },
-    "LV_DRAW_BUF_DEFINE_STATIC": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "LV_DRAW_BUF_DEFINE_STATIC",
-      "kind": "macro"
-    },
-    "LV_DRAW_BUF_INIT_STATIC": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "LV_DRAW_BUF_INIT_STATIC",
       "kind": "macro"
     },
     "lv_draw_image.h": {
@@ -17061,16 +17021,6 @@
       "anchor": "_lvimage_flags_t",
       "kind": "enumvalue"
     },
-    "LV_IMAGE_FLAGS_ALLOCATED": {
-      "path": "api/public/draw/lv_image_dsc_h",
-      "anchor": "_lvimage_flags_t",
-      "kind": "enumvalue"
-    },
-    "LV_IMAGE_FLAGS_MODIFIABLE": {
-      "path": "api/public/draw/lv_image_dsc_h",
-      "anchor": "_lvimage_flags_t",
-      "kind": "enumvalue"
-    },
     "LV_IMAGE_FLAGS_CUSTOM_DRAW": {
       "path": "api/public/draw/lv_image_dsc_h",
       "anchor": "_lvimage_flags_t",
@@ -17164,6 +17114,11 @@
     "LV_IMAGE_HEADER_MAGIC": {
       "path": "api/public/draw/lv_image_dsc_h",
       "anchor": "LV_IMAGE_HEADER_MAGIC",
+      "kind": "macro"
+    },
+    "LV_DRAW_BUF_HEADER_MAGIC": {
+      "path": "api/public/draw/lv_image_dsc_h",
+      "anchor": "LV_DRAW_BUF_HEADER_MAGIC",
       "kind": "macro"
     },
     "LV_IMAGE_HEADER_LEGACY": {
@@ -23951,6 +23906,11 @@
       "anchor": "lv_image_src_t",
       "kind": "enumvalue"
     },
+    "LV_IMAGE_SRC_DRAW_BUF": {
+      "path": "api/public/image/lv_image_decoder_h",
+      "anchor": "lv_image_src_t",
+      "kind": "enumvalue"
+    },
     "LV_IMAGE_SRC_UNKNOWN": {
       "path": "api/public/image/lv_image_decoder_h",
       "anchor": "lv_image_src_t",
@@ -25661,9 +25621,9 @@
       "anchor": "lv_draw_sw_blend_image_dsc_t",
       "kind": "typedef"
     },
-    "lv_draw_buf_handlers_t": {
+    "lv_draw_buf_interface_t": {
       "path": "api/public/lv_types_h",
-      "anchor": "lv_draw_buf_handlers_t",
+      "anchor": "lv_draw_buf_interface_t",
       "kind": "typedef"
     },
     "lv_ffmpeg_player_t": {
@@ -27991,6 +27951,11 @@
       "anchor": "lv_canvas_set_draw_buf",
       "kind": "function"
     },
+    "lv_canvas_create_draw_buf": {
+      "path": "api/public/widgets/lv_canvas_h",
+      "anchor": "lv_canvas_create_draw_buf",
+      "kind": "function"
+    },
     "lv_canvas_set_px": {
       "path": "api/public/widgets/lv_canvas_h",
       "anchor": "lv_canvas_set_px",
@@ -28009,11 +27974,6 @@
     "lv_canvas_get_px": {
       "path": "api/public/widgets/lv_canvas_h",
       "anchor": "lv_canvas_get_px",
-      "kind": "function"
-    },
-    "lv_canvas_get_image": {
-      "path": "api/public/widgets/lv_canvas_h",
-      "anchor": "lv_canvas_get_image",
       "kind": "function"
     },
     "lv_canvas_get_buf": {
@@ -30369,6 +30329,11 @@
     "lv_lottie_set_draw_buf": {
       "path": "api/public/widgets/lv_lottie_h",
       "anchor": "lv_lottie_set_draw_buf",
+      "kind": "function"
+    },
+    "lv_lottie_create_draw_buf": {
+      "path": "api/public/widgets/lv_lottie_h",
+      "anchor": "lv_lottie_create_draw_buf",
       "kind": "function"
     },
     "lv_lottie_set_src_data": {
@@ -33346,6 +33311,21 @@
       "anchor": "lv_obj_refr",
       "kind": "function"
     },
+    "lv_dcache_private.h": {
+      "path": "api/private/dcache/lv_dcache_private_h",
+      "anchor": "",
+      "kind": "header"
+    },
+    "lv_dcache_invalidate_lines": {
+      "path": "api/private/dcache/lv_dcache_private_h",
+      "anchor": "lv_dcache_invalidate_lines",
+      "kind": "function"
+    },
+    "lv_dcache_range_cb_t": {
+      "path": "api/private/dcache/lv_dcache_private_h",
+      "anchor": "lv_dcache_range_cb_t",
+      "kind": "typedef"
+    },
     "lv_profiler_builtin_private.h": {
       "path": "api/private/debugging/profiler/lv_profiler_builtin_private_h",
       "anchor": "",
@@ -33400,11 +33380,6 @@
       "path": "api/private/display/lv_display_private_h",
       "anchor": "",
       "kind": "header"
-    },
-    "lv_display_set_draw_buf_handlers": {
-      "path": "api/private/display/lv_display_private_h",
-      "anchor": "lv_display_set_draw_buf_handlers",
-      "kind": "function"
     },
     "_lv_display_t": {
       "path": "api/private/display/lv_display_private_h",
@@ -33499,6 +33474,11 @@
     "lv_draw_dma2d_configure_and_start_transfer": {
       "path": "api/private/draw/dma2d/lv_draw_dma2d_private_h",
       "anchor": "lv_draw_dma2d_configure_and_start_transfer",
+      "kind": "function"
+    },
+    "lv_draw_buf_dma2d_init_interface": {
+      "path": "api/private/draw/dma2d/lv_draw_dma2d_private_h",
+      "anchor": "lv_draw_buf_dma2d_init_interface",
       "kind": "function"
     },
     "lv_draw_dma2d_output_cf_t": {
@@ -33666,11 +33646,6 @@
       "anchor": "LV_DRAW_DMA2D_ASYNC",
       "kind": "macro"
     },
-    "LV_DRAW_DMA2D_CACHE": {
-      "path": "api/private/draw/dma2d/lv_draw_dma2d_private_h",
-      "anchor": "LV_DRAW_DMA2D_CACHE",
-      "kind": "macro"
-    },
     "lv_draw_ppa.h": {
       "path": "api/private/draw/espressif/ppa/lv_draw_ppa_h",
       "anchor": "",
@@ -33684,11 +33659,6 @@
     "lv_draw_ppa_deinit": {
       "path": "api/private/draw/espressif/ppa/lv_draw_ppa_h",
       "anchor": "lv_draw_ppa_deinit",
-      "kind": "function"
-    },
-    "lv_draw_buf_ppa_init_handlers": {
-      "path": "api/private/draw/espressif/ppa/lv_draw_ppa_h",
-      "anchor": "lv_draw_buf_ppa_init_handlers",
       "kind": "function"
     },
     "lv_draw_ppa_fill": {
@@ -33729,6 +33699,11 @@
     "lv_draw_ppa_get_handle": {
       "path": "api/private/draw/espressif/ppa/lv_draw_ppa_private_h",
       "anchor": "lv_draw_ppa_get_handle",
+      "kind": "function"
+    },
+    "lv_draw_buf_ppa_init_interface": {
+      "path": "api/private/draw/espressif/ppa/lv_draw_ppa_private_h",
+      "anchor": "lv_draw_buf_ppa_init_interface",
       "kind": "function"
     },
     "ppa_src_cf_supported": {
@@ -33869,6 +33844,11 @@
     "lv_draw_eve_triangle": {
       "path": "api/private/draw/eve/lv_draw_eve_private_h",
       "anchor": "lv_draw_eve_triangle",
+      "kind": "function"
+    },
+    "lv_draw_buf_eve_init_interface": {
+      "path": "api/private/draw/eve/lv_draw_eve_private_h",
+      "anchor": "lv_draw_buf_eve_init_interface",
       "kind": "function"
     },
     "lv_draw_eve_ramg_hash_table_cell_t": {
@@ -34091,20 +34071,110 @@
       "anchor": "",
       "kind": "header"
     },
-    "lv_draw_buf_init_handlers": {
+    "lv_draw_buf_cpu_get": {
       "path": "api/private/draw/lv_draw_buf_private_h",
-      "anchor": "lv_draw_buf_init_handlers",
+      "anchor": "lv_draw_buf_cpu_get",
       "kind": "function"
     },
-    "lv_draw_buf_clear_ex": {
+    "lv_draw_buf_cpu_init": {
       "path": "api/private/draw/lv_draw_buf_private_h",
-      "anchor": "lv_draw_buf_clear_ex",
+      "anchor": "lv_draw_buf_cpu_init",
       "kind": "function"
     },
-    "_lv_draw_buf_handlers_t": {
+    "lv_draw_buf_cpu_alloc": {
       "path": "api/private/draw/lv_draw_buf_private_h",
-      "anchor": "_lv_draw_buf_handlers_t",
+      "anchor": "lv_draw_buf_cpu_alloc",
+      "kind": "function"
+    },
+    "lv_draw_buf_cpu_free": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_cpu_free",
+      "kind": "function"
+    },
+    "lv_draw_buf_cpu_map": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_cpu_map",
+      "kind": "function"
+    },
+    "lv_draw_buf_shared_map": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_shared_map",
+      "kind": "function"
+    },
+    "lv_draw_buf_shared_unmap": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_shared_unmap",
+      "kind": "function"
+    },
+    "lv_draw_buf_cpu_import": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_cpu_import",
+      "kind": "function"
+    },
+    "lv_draw_buf_import_copy": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_import_copy",
+      "kind": "function"
+    },
+    "lv_draw_buf_calculate_size": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_calculate_size",
+      "kind": "function"
+    },
+    "lv_draw_buf_get_content_size": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_get_content_size",
+      "kind": "function"
+    },
+    "lv_draw_buf_data_goto_xy": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_data_goto_xy",
+      "kind": "function"
+    },
+    "lv_draw_buf_data_clear": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_data_clear",
+      "kind": "function"
+    },
+    "lv_draw_buf_data_copy": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_data_copy",
+      "kind": "function"
+    },
+    "lv_draw_buf_dcache_clean": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_dcache_clean",
+      "kind": "function"
+    },
+    "lv_draw_buf_dcache_invalidate": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_dcache_invalidate",
+      "kind": "function"
+    },
+    "_lv_draw_buf_t": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "_lv_draw_buf_t",
       "kind": "struct"
+    },
+    "_lv_draw_buf_interface_t": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "_lv_draw_buf_interface_t",
+      "kind": "struct"
+    },
+    "lv_draw_buf_cpu_t": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_cpu_t",
+      "kind": "struct"
+    },
+    "lv_draw_buf_interface_alloc_cb_t": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_interface_alloc_cb_t",
+      "kind": "typedef"
+    },
+    "lv_draw_buf_cpu_interface": {
+      "path": "api/private/draw/lv_draw_buf_private_h",
+      "anchor": "lv_draw_buf_cpu_interface",
+      "kind": "variable"
     },
     "lv_draw_image_private.h": {
       "path": "api/private/draw/lv_draw_image_private_h",
@@ -34246,15 +34316,20 @@
       "anchor": "lv_draw_nanovg_init",
       "kind": "function"
     },
-    "lv_draw_nanovg_get_draw_buf_handlers": {
+    "lv_draw_nanovg_buf_get_texture": {
       "path": "api/private/draw/nanovg/lv_draw_nanovg_h",
-      "anchor": "lv_draw_nanovg_get_draw_buf_handlers",
+      "anchor": "lv_draw_nanovg_buf_get_texture",
       "kind": "function"
     },
     "lv_draw_nanovg_private.h": {
       "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
       "anchor": "",
       "kind": "header"
+    },
+    "lv_draw_nanovg_init_buf_interface": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_draw_nanovg_init_buf_interface",
+      "kind": "function"
     },
     "lv_draw_nanovg_3d": {
       "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
@@ -34331,6 +34406,16 @@
       "anchor": "lv_nanovg_fb_get_image_handle",
       "kind": "function"
     },
+    "lv_nanovg_fb_get_texture": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_nanovg_fb_get_texture",
+      "kind": "function"
+    },
+    "lv_draw_nanovg_buf_get_image": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_draw_nanovg_buf_get_image",
+      "kind": "function"
+    },
     "lv_draw_nanovg_blur_init": {
       "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
       "anchor": "lv_draw_nanovg_blur_init",
@@ -34344,6 +34429,31 @@
     "lv_draw_nanovg_blur": {
       "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
       "anchor": "lv_draw_nanovg_blur",
+      "kind": "function"
+    },
+    "lv_draw_nanovg_buf_get_fbo": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_draw_nanovg_buf_get_fbo",
+      "kind": "function"
+    },
+    "lv_draw_nanovg_bind_framebuffer": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_draw_nanovg_bind_framebuffer",
+      "kind": "function"
+    },
+    "lv_draw_nanovg_buf_begin_target": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_draw_nanovg_buf_begin_target",
+      "kind": "function"
+    },
+    "lv_draw_nanovg_buf_begin_source": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_draw_nanovg_buf_begin_source",
+      "kind": "function"
+    },
+    "lv_nanovg_fb_create_image": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_nanovg_fb_create_image",
       "kind": "function"
     },
     "lv_draw_nanovg_vector": {
@@ -34369,6 +34479,11 @@
     "_lv_draw_nanovg_unit_t": {
       "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
       "anchor": "_lv_draw_nanovg_unit_t",
+      "kind": "struct"
+    },
+    "lv_draw_nanovg_buf_t": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_draw_nanovg_buf_t",
       "kind": "struct"
     },
     "lv_draw_nanovg_unit_t": {
@@ -34409,16 +34524,6 @@
     "lv_nanovg_fbo_cache_entry_to_fb": {
       "path": "api/private/draw/nanovg/lv_nanovg_fbo_cache_h",
       "anchor": "lv_nanovg_fbo_cache_entry_to_fb",
-      "kind": "function"
-    },
-    "lv_nanovg_fbo_cache_set_drawn": {
-      "path": "api/private/draw/nanovg/lv_nanovg_fbo_cache_h",
-      "anchor": "lv_nanovg_fbo_cache_set_drawn",
-      "kind": "function"
-    },
-    "lv_nanovg_fbo_cache_is_drawn": {
-      "path": "api/private/draw/nanovg/lv_nanovg_fbo_cache_h",
-      "anchor": "lv_nanovg_fbo_cache_is_drawn",
       "kind": "function"
     },
     "lv_nanovg_fbo_t": {
@@ -34681,6 +34786,11 @@
       "anchor": "lv_draw_nema_gfx_vector",
       "kind": "function"
     },
+    "lv_draw_buf_nema_gfx_init_interface": {
+      "path": "api/private/draw/nema_gfx/lv_draw_nema_gfx_h",
+      "anchor": "lv_draw_buf_nema_gfx_init_interface",
+      "kind": "function"
+    },
     "lv_draw_nema_gfx_unit_t": {
       "path": "api/private/draw/nema_gfx/lv_draw_nema_gfx_h",
       "anchor": "lv_draw_nema_gfx_unit_t",
@@ -34701,6 +34811,11 @@
       "anchor": "lv_nemagfx_cf_to_nema",
       "kind": "function"
     },
+    "lv_nemagfx_bind_dst": {
+      "path": "api/private/draw/nema_gfx/lv_draw_nema_gfx_utils_h",
+      "anchor": "lv_nemagfx_bind_dst",
+      "kind": "function"
+    },
     "lv_nemagfx_blending_mode": {
       "path": "api/private/draw/nema_gfx/lv_draw_nema_gfx_utils_h",
       "anchor": "lv_nemagfx_blending_mode",
@@ -34714,6 +34829,11 @@
     "NEMA_VIRT2PHYS": {
       "path": "api/private/draw/nema_gfx/lv_draw_nema_gfx_utils_h",
       "anchor": "NEMA_VIRT2PHYS",
+      "kind": "macro"
+    },
+    "LV_NEMA_GFX_CF_UNSUPPORTED": {
+      "path": "api/private/draw/nema_gfx/lv_draw_nema_gfx_utils_h",
+      "anchor": "LV_NEMA_GFX_CF_UNSUPPORTED",
       "kind": "macro"
     },
     "LV_NEMA_GFX_COLOR_FORMAT": {
@@ -34796,11 +34916,6 @@
       "anchor": "lv_draw_pxp_rotate",
       "kind": "function"
     },
-    "lv_draw_buf_pxp_init_handlers": {
-      "path": "api/private/draw/nxp/pxp/lv_draw_pxp_h",
-      "anchor": "lv_draw_buf_pxp_init_handlers",
-      "kind": "function"
-    },
     "lv_draw_pxp_fill": {
       "path": "api/private/draw/nxp/pxp/lv_draw_pxp_h",
       "anchor": "lv_draw_pxp_fill",
@@ -34814,6 +34929,11 @@
     "lv_draw_pxp_layer": {
       "path": "api/private/draw/nxp/pxp/lv_draw_pxp_h",
       "anchor": "lv_draw_pxp_layer",
+      "kind": "function"
+    },
+    "lv_draw_buf_pxp_init_interface": {
+      "path": "api/private/draw/nxp/pxp/lv_draw_pxp_h",
+      "anchor": "lv_draw_buf_pxp_init_interface",
       "kind": "function"
     },
     "_lv_draw_pxp_unit_t": {
@@ -34936,15 +35056,55 @@
       "anchor": "lv_draw_opengles_deinit",
       "kind": "function"
     },
-    "lv_draw_opengles_clear_layer_area": {
+    "lv_draw_opengles_buf_create_from_texture": {
       "path": "api/private/draw/opengles/lv_draw_opengles_h",
-      "anchor": "lv_draw_opengles_clear_layer_area",
+      "anchor": "lv_draw_opengles_buf_create_from_texture",
       "kind": "function"
     },
-    "lv_draw_opengles_get_draw_buf_handlers": {
+    "lv_draw_opengles_buf_get_texture": {
       "path": "api/private/draw/opengles/lv_draw_opengles_h",
-      "anchor": "lv_draw_opengles_get_draw_buf_handlers",
+      "anchor": "lv_draw_opengles_buf_get_texture",
       "kind": "function"
+    },
+    "lv_draw_opengles_private.h": {
+      "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
+      "anchor": "",
+      "kind": "header"
+    },
+    "lv_draw_buf_opengles_init_interface": {
+      "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
+      "anchor": "lv_draw_buf_opengles_init_interface",
+      "kind": "function"
+    },
+    "lv_draw_buf_opengles_create_texture": {
+      "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
+      "anchor": "lv_draw_buf_opengles_create_texture",
+      "kind": "function"
+    },
+    "lv_draw_buf_opengles_cf_is_texture_readable": {
+      "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
+      "anchor": "lv_draw_buf_opengles_cf_is_texture_readable",
+      "kind": "function"
+    },
+    "lv_draw_opengles_get_framebuffer": {
+      "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
+      "anchor": "lv_draw_opengles_get_framebuffer",
+      "kind": "function"
+    },
+    "lv_draw_opengles_create_texture": {
+      "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
+      "anchor": "lv_draw_opengles_create_texture",
+      "kind": "function"
+    },
+    "lv_draw_opengles_unit_t": {
+      "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
+      "anchor": "lv_draw_opengles_unit_t",
+      "kind": "struct"
+    },
+    "lv_draw_opengles_buf_t": {
+      "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
+      "anchor": "lv_draw_opengles_buf_t",
+      "kind": "struct"
     },
     "lv_draw_dave2d.h": {
       "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
@@ -35019,6 +35179,11 @@
     "lv_draw_dave2d_transform": {
       "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
       "anchor": "lv_draw_dave2d_transform",
+      "kind": "function"
+    },
+    "lv_draw_buf_dave2d_init_interface": {
+      "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
+      "anchor": "lv_draw_buf_dave2d_init_interface",
       "kind": "function"
     },
     "lv_draw_dave2d_unit_t": {
@@ -35099,66 +35264,6 @@
     "lv_draw_dave2d_is_dest_cf_supported": {
       "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_utils_h",
       "anchor": "lv_draw_dave2d_is_dest_cf_supported",
-      "kind": "function"
-    },
-    "lv_draw_sdl.h": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "",
-      "kind": "header"
-    },
-    "lv_draw_sdl_init": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_init",
-      "kind": "function"
-    },
-    "lv_draw_sdl_image": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_image",
-      "kind": "function"
-    },
-    "lv_draw_sdl_fill": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_fill",
-      "kind": "function"
-    },
-    "lv_draw_sdl_border": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_border",
-      "kind": "function"
-    },
-    "lv_draw_sdl_box_shadow": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_box_shadow",
-      "kind": "function"
-    },
-    "lv_draw_sdl_label": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_label",
-      "kind": "function"
-    },
-    "lv_draw_sdl_arc": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_arc",
-      "kind": "function"
-    },
-    "lv_draw_sdl_line": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_line",
-      "kind": "function"
-    },
-    "lv_draw_sdl_layer": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_layer",
-      "kind": "function"
-    },
-    "lv_draw_sdl_triangle": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_triangle",
-      "kind": "function"
-    },
-    "lv_draw_sdl_mask_rect": {
-      "path": "api/private/draw/sdl/lv_draw_sdl_h",
-      "anchor": "lv_draw_sdl_mask_rect",
       "kind": "function"
     },
     "lv_draw_sw_arm2d.h": {
@@ -36601,9 +36706,9 @@
       "anchor": "",
       "kind": "header"
     },
-    "lv_draw_buf_vg_lite_init_handlers": {
+    "lv_draw_buf_vg_lite_init_interface": {
       "path": "api/private/draw/vg_lite/lv_draw_vg_lite_h",
-      "anchor": "lv_draw_buf_vg_lite_init_handlers",
+      "anchor": "lv_draw_buf_vg_lite_init_interface",
       "kind": "function"
     },
     "lv_draw_vg_lite_init": {
@@ -37179,6 +37284,11 @@
     "lv_vg_lite_is_src_cf_supported": {
       "path": "api/private/draw/vg_lite/lv_vg_lite_utils_h",
       "anchor": "lv_vg_lite_is_src_cf_supported",
+      "kind": "function"
+    },
+    "lv_vg_lite_try_vg_fmt": {
+      "path": "api/private/draw/vg_lite/lv_vg_lite_utils_h",
+      "anchor": "lv_vg_lite_try_vg_fmt",
       "kind": "function"
     },
     "lv_vg_lite_vg_fmt": {
@@ -39835,36 +39945,6 @@
       "path": "api/private/drivers/libinput/lv_xkb_private_h",
       "anchor": "_lv_xkb_t",
       "kind": "struct"
-    },
-    "lv_nuttx_cache.h": {
-      "path": "api/private/drivers/nuttx/lv_nuttx_cache_h",
-      "anchor": "",
-      "kind": "header"
-    },
-    "lv_nuttx_cache_init": {
-      "path": "api/private/drivers/nuttx/lv_nuttx_cache_h",
-      "anchor": "lv_nuttx_cache_init",
-      "kind": "function"
-    },
-    "lv_nuttx_cache_deinit": {
-      "path": "api/private/drivers/nuttx/lv_nuttx_cache_h",
-      "anchor": "lv_nuttx_cache_deinit",
-      "kind": "function"
-    },
-    "lv_nuttx_image_cache.h": {
-      "path": "api/private/drivers/nuttx/lv_nuttx_image_cache_h",
-      "anchor": "",
-      "kind": "header"
-    },
-    "lv_nuttx_image_cache_init": {
-      "path": "api/private/drivers/nuttx/lv_nuttx_image_cache_h",
-      "anchor": "lv_nuttx_image_cache_init",
-      "kind": "function"
-    },
-    "lv_nuttx_image_cache_deinit": {
-      "path": "api/private/drivers/nuttx/lv_nuttx_image_cache_h",
-      "anchor": "lv_nuttx_image_cache_deinit",
-      "kind": "function"
     },
     "lv_nuttx_mouse.h": {
       "path": "api/private/drivers/nuttx/lv_nuttx_mouse_h",

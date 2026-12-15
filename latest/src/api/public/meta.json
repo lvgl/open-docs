@@ -5,6 +5,7 @@
     "api_map",
     "config",
     "core",
+    "dcache",
     "debugging",
     "display",
     "draw",

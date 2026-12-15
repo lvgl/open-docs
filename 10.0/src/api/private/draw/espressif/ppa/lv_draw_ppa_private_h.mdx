@@ -2,7 +2,7 @@
 title: lv_draw_ppa_private.h
 description: API reference for lv_draw_ppa_private.h
 api:
-  functions: [lv_draw_ppa_get_handle, ppa_src_cf_supported, ppa_dest_cf_supported, lv_color_format_to_ppa_fill, lv_color_format_to_ppa_blend, lv_ppa_pic_w, lv_color_format_to_ppa_srm]
+  functions: [lv_draw_ppa_get_handle, lv_draw_buf_ppa_init_interface, ppa_src_cf_supported, ppa_dest_cf_supported, lv_color_format_to_ppa_fill, lv_color_format_to_ppa_blend, lv_ppa_pic_w, lv_color_format_to_ppa_srm]
   structs: [lv_draw_ppa_unit]
   typedefs: [lv_draw_ppa_unit_t]
   macros: [LV_PPA_NONBLOCKING_OPS, PPA_ALIGN_UP, PPA_PTR_ALIGN_UP, PPA_ALIGN_DOWN, PPA_PTR_ALIGN_DOWN]
@@ -10,14 +10,14 @@ api:
 
 <RelatedHeaders name="lv_draw_ppa.h" isPrivate={true} />
 
-<ApiSummary functions={7} structs={1} typedefs={1} macros={5} />
+<ApiSummary functions={8} structs={1} typedefs={1} macros={5} />
 
 ## Functions
 
-<ApiTabs items={["Getters (1)","Other (6)"]}>
+<ApiTabs items={["Getters (1)","Other (7)"]}>
 <ApiTab value="Getters (1)">
 
-<ApiMember kind="function" name="lv_draw_ppa_get_handle" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={87} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L87">
+<ApiMember kind="function" name="lv_draw_ppa_get_handle" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={89} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L89">
 
 ### lv_draw_ppa_get_handle
 
@@ -33,9 +33,28 @@ ppa_client_handle_t lv_draw_ppa_get_handle(void)
 </ApiMember>
 
 </ApiTab>
-<ApiTab value="Other (6)">
+<ApiTab value="Other (7)">
 
-<ApiMember kind="function" name="ppa_src_cf_supported" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={97} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L97">
+<ApiMember kind="function" name="lv_draw_buf_ppa_init_interface" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={95} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L95">
+
+### lv_draw_buf_ppa_init_interface
+
+Set up the draw buffer interface of the PPA draw unit.
+
+```c
+void lv_draw_buf_ppa_init_interface(lv_draw_ppa_unit_t *u)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `u` | <ApiLink name="lv_draw_ppa_unit_t" display="lv_draw_ppa_unit_t *" /> | the PPA draw unit |
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="ppa_src_cf_supported" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={105} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L105">
 
 ### ppa_src_cf_supported
 
@@ -52,7 +71,7 @@ static bool ppa_src_cf_supported(lv_color_format_t cf)
 
 </ApiMember>
 
-<ApiMember kind="function" name="ppa_dest_cf_supported" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={114} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L114">
+<ApiMember kind="function" name="ppa_dest_cf_supported" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={122} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L122">
 
 ### ppa_dest_cf_supported
 
@@ -69,7 +88,7 @@ static bool ppa_dest_cf_supported(lv_color_format_t cf)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_color_format_to_ppa_fill" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={131} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L131">
+<ApiMember kind="function" name="lv_color_format_to_ppa_fill" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={139} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L139">
 
 ### lv_color_format_to_ppa_fill
 
@@ -86,7 +105,7 @@ static ppa_fill_color_mode_t lv_color_format_to_ppa_fill(lv_color_format_t lv_fm
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_color_format_to_ppa_blend" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={145} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L145">
+<ApiMember kind="function" name="lv_color_format_to_ppa_blend" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={153} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L153">
 
 ### lv_color_format_to_ppa_blend
 
@@ -103,7 +122,7 @@ static ppa_blend_color_mode_t lv_color_format_to_ppa_blend(lv_color_format_t lv_
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_ppa_pic_w" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={159} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L159">
+<ApiMember kind="function" name="lv_ppa_pic_w" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={167} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L167">
 
 ### lv_ppa_pic_w
 
@@ -122,7 +141,7 @@ static int32_t lv_ppa_pic_w(uint32_t stride, int32_t w, lv_color_format_t cf)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_color_format_to_ppa_srm" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={169} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L169">
+<ApiMember kind="function" name="lv_color_format_to_ppa_srm" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={177} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L177">
 
 ### lv_color_format_to_ppa_srm
 
@@ -150,18 +169,18 @@ static ppa_srm_color_mode_t lv_color_format_to_ppa_srm(lv_color_format_t lv_fmt)
 | Member | Type | Description |
 |--------|------|-------------|
 | `base_unit` | <ApiLink name="lv_draw_unit_t" /> |  |
+| `buf_ifc` | <ApiLink name="lv_draw_buf_interface_t" /> | The unit's buffer interface; `base_unit.buf_ifc` points here |
 | `srm_client` | `ppa_client_handle_t` |  |
 | `fill_client` | `ppa_client_handle_t` |  |
 | `blend_client` | `ppa_client_handle_t` |  |
 | `buf` | `uint8_t *` |  |
-| `img_sw_fallback` | `bool` |  |
 
 
 </ApiMember>
 
 ## Typedefs
 
-<ApiMember kind="typedef" name="lv_draw_ppa_unit_t" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={73} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L73">
+<ApiMember kind="typedef" name="lv_draw_ppa_unit_t" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={75} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L75">
 
 ### lv_draw_ppa_unit_t
 
@@ -172,9 +191,15 @@ typedef struct lv_draw_ppa_unit lv_draw_ppa_unit_t
 
 </ApiMember>
 
+<TypeUsedBy name="lv_draw_ppa_unit_t" count={1}>
+
+- `lv_draw_buf_ppa_init_interface` — param `u`
+
+</TypeUsedBy>
+
 ## Macros
 
-<ApiMember kind="macro" name="LV_PPA_NONBLOCKING_OPS" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={24} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L24">
+<ApiMember kind="macro" name="LV_PPA_NONBLOCKING_OPS" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={24} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L24">
 
 ### LV_PPA_NONBLOCKING_OPS
 
@@ -185,7 +210,7 @@ typedef struct lv_draw_ppa_unit lv_draw_ppa_unit_t
 
 </ApiMember>
 
-<ApiMember kind="macro" name="PPA_ALIGN_UP" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={183} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L183">
+<ApiMember kind="macro" name="PPA_ALIGN_UP" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={191} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L191">
 
 ### PPA_ALIGN_UP
 
@@ -197,7 +222,7 @@ typedef struct lv_draw_ppa_unit lv_draw_ppa_unit_t
 
 </ApiMember>
 
-<ApiMember kind="macro" name="PPA_PTR_ALIGN_UP" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={184} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L184">
+<ApiMember kind="macro" name="PPA_PTR_ALIGN_UP" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={192} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L192">
 
 ### PPA_PTR_ALIGN_UP
 
@@ -209,7 +234,7 @@ typedef struct lv_draw_ppa_unit lv_draw_ppa_unit_t
 
 </ApiMember>
 
-<ApiMember kind="macro" name="PPA_ALIGN_DOWN" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={187} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L187">
+<ApiMember kind="macro" name="PPA_ALIGN_DOWN" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={195} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L195">
 
 ### PPA_ALIGN_DOWN
 
@@ -221,7 +246,7 @@ typedef struct lv_draw_ppa_unit lv_draw_ppa_unit_t
 
 </ApiMember>
 
-<ApiMember kind="macro" name="PPA_PTR_ALIGN_DOWN" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={188} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa_private.h#L188">
+<ApiMember kind="macro" name="PPA_PTR_ALIGN_DOWN" file="private/draw/espressif/ppa/lv_draw_ppa_private.h" line={196} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa_private.h#L196">
 
 ### PPA_PTR_ALIGN_DOWN
 
@@ -236,7 +261,7 @@ typedef struct lv_draw_ppa_unit lv_draw_ppa_unit_t
 ## Dependencies
 
 <FileIncludes
-  includes={["lvgl_public.h", "lv_draw_private.h", "lv_display_private.h", "lv_area_private.h", "sdkconfig.h", "ppa.h", "esp_heap_caps.h", "esp_err.h", "color_hal.h", "esp_cache.h", "esp_log.h"]}
+  includes={["lvgl_public.h", "lv_draw_private.h", "lv_draw_buf_private.h", "lv_display_private.h", "lv_area_private.h", "sdkconfig.h", "ppa.h", "esp_heap_caps.h", "esp_err.h", "color_hal.h", "esp_cache.h", "esp_log.h"]}
   includedBy={["lvgl_private.h"]}
   transitiveIncludes={["lv_array.h", "lv_cache.h", "lv_cache_class.h", "lv_cache_entry.h", "lv_cache_lru_ll.h", "lv_cache_lru_rb.h", "lv_cache_sc_da.h", "lv_event_private.h", "lv_image_cache.h", "lv_iter_private.h", "lv_os_private.h", "lv_sysmon_private.h"]}
 />

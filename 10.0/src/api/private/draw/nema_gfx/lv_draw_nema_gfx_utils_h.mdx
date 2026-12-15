@@ -2,8 +2,8 @@
 title: lv_draw_nema_gfx_utils.h
 description: API reference for lv_draw_nema_gfx_utils.h
 api:
-  functions: [lv_nemagfx_is_cf_supported, lv_nemagfx_cf_to_nema, lv_nemagfx_blending_mode, lv_nemagfx_grad_set]
-  macros: [NEMA_VIRT2PHYS, LV_NEMA_GFX_COLOR_FORMAT, LV_NEMA_GFX_FORMAT_MULTIPLIER]
+  functions: [lv_nemagfx_is_cf_supported, lv_nemagfx_cf_to_nema, lv_nemagfx_bind_dst, lv_nemagfx_blending_mode, lv_nemagfx_grad_set]
+  macros: [NEMA_VIRT2PHYS, LV_NEMA_GFX_CF_UNSUPPORTED, LV_NEMA_GFX_COLOR_FORMAT, LV_NEMA_GFX_FORMAT_MULTIPLIER]
 ---
 
 MIT License
@@ -19,14 +19,14 @@ The above copyright notice and this permission notice (including the next paragr
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-<ApiSummary functions={4} macros={3} />
+<ApiSummary functions={5} macros={4} />
 
 ## Functions
 
-<ApiTabs items={["Setters (1)","Other (3)"]}>
+<ApiTabs items={["Setters (1)","Other (4)"]}>
 <ApiTab value="Setters (1)">
 
-<ApiMember kind="function" name="lv_nemagfx_grad_set" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={175} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L175">
+<ApiMember kind="function" name="lv_nemagfx_grad_set" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={184} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L184">
 
 ### lv_nemagfx_grad_set
 
@@ -48,13 +48,13 @@ void lv_nemagfx_grad_set(void *gradient, lv_grad_dsc_t lv_grad, lv_opa_t opa)
 </ApiMember>
 
 </ApiTab>
-<ApiTab value="Other (3)">
+<ApiTab value="Other (4)">
 
-<ApiMember kind="function" name="lv_nemagfx_is_cf_supported" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={145} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L145">
+<ApiMember kind="function" name="lv_nemagfx_is_cf_supported" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={148} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L148">
 
 ### lv_nemagfx_is_cf_supported
 
-Check if `lv_color_format_t` is supported.
+Check if the GPU can read an image of a color format.
 
 ```c
 bool lv_nemagfx_is_cf_supported(lv_color_format_t cf)
@@ -66,12 +66,12 @@ bool lv_nemagfx_is_cf_supported(lv_color_format_t cf)
 |------|------|-------------|
 | `cf` | <ApiLink name="lv_color_format_t" /> | The LVGL color format |
 
-**Returns:** `bool` — True/false
+**Returns:** `bool` — true if it can
 
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_nemagfx_cf_to_nema" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={152} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L152">
+<ApiMember kind="function" name="lv_nemagfx_cf_to_nema" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={155} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L155">
 
 ### lv_nemagfx_cf_to_nema
 
@@ -87,12 +87,31 @@ uint32_t lv_nemagfx_cf_to_nema(lv_color_format_t cf)
 |------|------|-------------|
 | `cf` | <ApiLink name="lv_color_format_t" /> | The LVGL color format |
 
-**Returns:** `uint32_t` — The Nema color format
+**Returns:** `uint32_t` — The Nema color format, or `LV_NEMA_GFX_CF_UNSUPPORTED` if NemaGFX has none for it
 
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_nemagfx_blending_mode" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={162} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L162">
+<ApiMember kind="function" name="lv_nemagfx_bind_dst" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={161} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L161">
+
+### lv_nemagfx_bind_dst
+
+Bind the layer's draw buffer as the destination texture.
+
+```c
+void lv_nemagfx_bind_dst(lv_layer_t *layer)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | the layer to draw on |
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_nemagfx_blending_mode" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={171} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L171">
 
 ### lv_nemagfx_blending_mode
 
@@ -117,7 +136,7 @@ uint32_t lv_nemagfx_blending_mode(lv_blend_mode_t lv_blend_mode)
 </ApiTabs>
 ## Macros
 
-<ApiMember kind="macro" name="NEMA_VIRT2PHYS" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={113} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L113">
+<ApiMember kind="macro" name="NEMA_VIRT2PHYS" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={113} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L113">
 
 ### NEMA_VIRT2PHYS
 
@@ -128,7 +147,18 @@ uint32_t lv_nemagfx_blending_mode(lv_blend_mode_t lv_blend_mode)
 
 </ApiMember>
 
-<ApiMember kind="macro" name="LV_NEMA_GFX_COLOR_FORMAT" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={123} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L123">
+<ApiMember kind="macro" name="LV_NEMA_GFX_CF_UNSUPPORTED" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={119} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L119">
+
+### LV_NEMA_GFX_CF_UNSUPPORTED
+
+```c
+#define LV_NEMA_GFX_CF_UNSUPPORTED 0xFFFFFFFFU
+```
+
+
+</ApiMember>
+
+<ApiMember kind="macro" name="LV_NEMA_GFX_COLOR_FORMAT" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={126} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L126">
 
 ### LV_NEMA_GFX_COLOR_FORMAT
 
@@ -139,7 +169,7 @@ uint32_t lv_nemagfx_blending_mode(lv_blend_mode_t lv_blend_mode)
 
 </ApiMember>
 
-<ApiMember kind="macro" name="LV_NEMA_GFX_FORMAT_MULTIPLIER" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={124} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L124">
+<ApiMember kind="macro" name="LV_NEMA_GFX_FORMAT_MULTIPLIER" file="private/draw/nema_gfx/lv_draw_nema_gfx_utils.h" line={127} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nema_gfx/lv_draw_nema_gfx_utils.h#L127">
 
 ### LV_NEMA_GFX_FORMAT_MULTIPLIER
 

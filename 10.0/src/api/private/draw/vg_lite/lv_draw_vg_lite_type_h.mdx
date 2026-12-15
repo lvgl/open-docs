@@ -17,6 +17,7 @@ api:
 | Member | Type | Description |
 |--------|------|-------------|
 | `base_unit` | <ApiLink name="lv_draw_unit_t" /> |  |
+| `buf_ifc` | <ApiLink name="lv_draw_buf_interface_t" /> | The unit's buffer interface; `base_unit.buf_ifc` points here |
 | `current_scissor_area` | <ApiLink name="lv_area_t" /> |  |
 | `image_dsc_pending` | `struct _lv_vg_lite_pending_t *` |  |
 | `grad_ctx` | `struct _lv_vg_lite_grad_ctx_t *` |  |
@@ -30,12 +31,14 @@ api:
 | `global_matrix` | `vg_lite_matrix_t` |  |
 | `global_path` | `struct _lv_vg_lite_path_t *` |  |
 | `path_in_use` | `bool` |  |
+| `scissor_valid` | `bool` |  |
 
 
 </ApiMember>
 
-<TypeUsedBy name="_lv_draw_vg_lite_unit_t" count={19}>
+<TypeUsedBy name="_lv_draw_vg_lite_unit_t" count={20}>
 
+- `lv_draw_buf_vg_lite_init_interface` — param `u`
 - `lv_draw_vg_lite_label_init` — param `u`
 - `lv_draw_vg_lite_label_deinit` — param `u`
 - `lv_vg_lite_bitmap_font_cache_init` — param `unit`
@@ -60,7 +63,7 @@ api:
 
 ## Typedefs
 
-<ApiMember kind="typedef" name="lv_draw_vg_lite_unit_t" file="private/draw/vg_lite/lv_draw_vg_lite_type.h" line={64} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/vg_lite/lv_draw_vg_lite_type.h#L64">
+<ApiMember kind="typedef" name="lv_draw_vg_lite_unit_t" file="private/draw/vg_lite/lv_draw_vg_lite_type.h" line={67} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/vg_lite/lv_draw_vg_lite_type.h#L67">
 
 ### lv_draw_vg_lite_unit_t
 
@@ -74,7 +77,7 @@ typedef struct _lv_draw_vg_lite_unit_t lv_draw_vg_lite_unit_t
 ## Dependencies
 
 <FileIncludes
-  includes={["lvgl_public.h", "lv_draw_private.h", "vg_lite.h"]}
+  includes={["lvgl_public.h", "lv_draw_private.h", "lv_draw_buf_private.h", "vg_lite.h"]}
   includedBy={["lvgl_private.h"]}
   transitiveIncludes={["lv_cache.h", "lv_cache_class.h", "lv_cache_entry.h", "lv_cache_lru_ll.h", "lv_cache_lru_rb.h", "lv_cache_sc_da.h", "lv_image_cache.h", "lv_iter_private.h", "lv_os_private.h"]}
 />

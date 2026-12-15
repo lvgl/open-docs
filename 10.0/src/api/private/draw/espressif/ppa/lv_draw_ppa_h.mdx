@@ -2,17 +2,17 @@
 title: lv_draw_ppa.h
 description: API reference for lv_draw_ppa.h
 api:
-  functions: [lv_draw_ppa_init, lv_draw_ppa_deinit, lv_draw_buf_ppa_init_handlers, lv_draw_ppa_fill, lv_draw_ppa_img, lv_draw_ppa_rotate]
+  functions: [lv_draw_ppa_init, lv_draw_ppa_deinit, lv_draw_ppa_fill, lv_draw_ppa_img, lv_draw_ppa_rotate]
   macros: [LV_DRAW_ROTATE90_RGB565, LV_DRAW_ROTATE180_RGB565, LV_DRAW_ROTATE270_RGB565]
 ---
 
 <RelatedHeaders name="lv_draw_ppa_private.h" isPrivate={false} />
 
-<ApiSummary functions={6} macros={3} />
+<ApiSummary functions={5} macros={3} />
 
 ## Functions
 
-<ApiMember kind="function" name="lv_draw_ppa_init" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={37} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa.h#L37">
+<ApiMember kind="function" name="lv_draw_ppa_init" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={37} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa.h#L37">
 
 ### lv_draw_ppa_init
 
@@ -23,7 +23,7 @@ void lv_draw_ppa_init(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_ppa_deinit" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={38} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa.h#L38">
+<ApiMember kind="function" name="lv_draw_ppa_deinit" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={38} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa.h#L38">
 
 ### lv_draw_ppa_deinit
 
@@ -34,18 +34,7 @@ void lv_draw_ppa_deinit(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_buf_ppa_init_handlers" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={39} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa.h#L39">
-
-### lv_draw_buf_ppa_init_handlers
-
-```c
-void lv_draw_buf_ppa_init_handlers(void)
-```
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_ppa_fill" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={41} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa.h#L41">
+<ApiMember kind="function" name="lv_draw_ppa_fill" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={40} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa.h#L40">
 
 ### lv_draw_ppa_fill
 
@@ -66,7 +55,7 @@ void lv_draw_ppa_fill(lv_draw_unit_t *draw_unit, lv_layer_t *layer, const lv_are
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_ppa_img" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={44} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa.h#L44">
+<ApiMember kind="function" name="lv_draw_ppa_img" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={43} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa.h#L43">
 
 ### lv_draw_ppa_img
 
@@ -87,7 +76,7 @@ void lv_draw_ppa_img(lv_draw_unit_t *draw_unit, lv_layer_t *layer, const lv_area
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_ppa_rotate" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={60} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa.h#L60">
+<ApiMember kind="function" name="lv_draw_ppa_rotate" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={59} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa.h#L59">
 
 ### lv_draw_ppa_rotate
 
@@ -117,7 +106,7 @@ lv_result_t lv_draw_ppa_rotate(const void *src, void *dst, int32_t src_width, in
 
 ## Macros
 
-<ApiMember kind="macro" name="LV_DRAW_ROTATE90_RGB565" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={68} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa.h#L68">
+<ApiMember kind="macro" name="LV_DRAW_ROTATE90_RGB565" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={67} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa.h#L67">
 
 ### LV_DRAW_ROTATE90_RGB565
 
@@ -129,7 +118,7 @@ lv_result_t lv_draw_ppa_rotate(const void *src, void *dst, int32_t src_width, in
 
 </ApiMember>
 
-<ApiMember kind="macro" name="LV_DRAW_ROTATE180_RGB565" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={70} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa.h#L70">
+<ApiMember kind="macro" name="LV_DRAW_ROTATE180_RGB565" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={69} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa.h#L69">
 
 ### LV_DRAW_ROTATE180_RGB565
 
@@ -141,7 +130,7 @@ lv_result_t lv_draw_ppa_rotate(const void *src, void *dst, int32_t src_width, in
 
 </ApiMember>
 
-<ApiMember kind="macro" name="LV_DRAW_ROTATE270_RGB565" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={72} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/espressif/ppa/lv_draw_ppa.h#L72">
+<ApiMember kind="macro" name="LV_DRAW_ROTATE270_RGB565" file="private/draw/espressif/ppa/lv_draw_ppa.h" line={71} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/espressif/ppa/lv_draw_ppa.h#L71">
 
 ### LV_DRAW_ROTATE270_RGB565
 

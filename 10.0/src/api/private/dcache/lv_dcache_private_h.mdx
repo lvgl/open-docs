@@ -1,0 +1,63 @@
+---
+title: lv_dcache_private.h
+description: API reference for lv_dcache_private.h
+api:
+  functions: [lv_dcache_invalidate_lines]
+  typedefs: [lv_dcache_range_cb_t]
+---
+
+<RelatedHeaders name="lv_dcache.h" isPrivate={true} />
+
+<ApiSummary functions={1} typedefs={1} />
+
+## Functions
+
+<ApiMember kind="function" name="lv_dcache_invalidate_lines" file="private/dcache/lv_dcache_private.h" line={37} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/dcache/lv_dcache_private.h#L37">
+
+### lv_dcache_invalidate_lines
+
+Invalidate a range without losing what the CPU wrote to the rest of its first and last lines: those lines are cleaned and invalidated, the lines fully inside the range are invalidated. The callbacks get line aligned ranges.
+
+```c
+static void lv_dcache_invalidate_lines(void *addr, size_t size, uint32_t line_size, lv_dcache_range_cb_t invalidate_cb, lv_dcache_range_cb_t clean_invalidate_cb)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `addr` | `void *` | start of the range |
+| `size` | `size_t` | size of the range in bytes |
+| `line_size` | `uint32_t` | the data cache line size, 1 when nothing is cached |
+| `invalidate_cb` | <ApiLink name="lv_dcache_range_cb_t" /> | invalidates a line aligned range |
+| `clean_invalidate_cb` | <ApiLink name="lv_dcache_range_cb_t" /> | cleans and invalidates a line aligned range |
+
+
+</ApiMember>
+
+## Typedefs
+
+<ApiMember kind="typedef" name="lv_dcache_range_cb_t" file="private/dcache/lv_dcache_private.h" line={22} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/dcache/lv_dcache_private.h#L22">
+
+### lv_dcache_range_cb_t
+
+```c
+typedef void(* lv_dcache_range_cb_t) (void *addr, size_t size)
+```
+
+
+</ApiMember>
+
+<TypeUsedBy name="lv_dcache_range_cb_t" count={2}>
+
+- `lv_dcache_invalidate_lines` — param `invalidate_cb`
+- `lv_dcache_invalidate_lines` — param `clean_invalidate_cb`
+
+</TypeUsedBy>
+
+## Dependencies
+
+<FileIncludes
+  includes={["lvgl_public.h"]}
+  includedBy={["lvgl_private.h"]}
+/>

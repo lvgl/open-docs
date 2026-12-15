@@ -5,14 +5,14 @@ api:
   enums: [_lvimage_flags_t, lv_image_compress_t]
   structs: [lv_image_header_t, lv_yuv_plane_t, lv_yuv_buf_t, lv_image_dsc_t]
   typedefs: [lv_image_flags_t]
-  macros: [LV_IMAGE_HEADER_MAGIC, LV_IMAGE_HEADER_LEGACY, LV_IMAGE_HEADER_DEADBEEF, LV_IMAGE_FLAGS_USER_MASK]
+  macros: [LV_IMAGE_HEADER_MAGIC, LV_DRAW_BUF_HEADER_MAGIC, LV_IMAGE_HEADER_LEGACY, LV_IMAGE_HEADER_DEADBEEF, LV_IMAGE_FLAGS_USER_MASK]
 ---
 
-<ApiSummary enums={2} structs={4} typedefs={1} macros={4} />
+<ApiSummary enums={2} structs={4} typedefs={1} macros={5} />
 
 ## Enums
 
-<ApiMember kind="enum" name="_lvimage_flags_t" file="public/draw/lv_image_dsc.h" line={48} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/draw/lv_image_dsc.h#L48">
+<ApiMember kind="enum" name="_lvimage_flags_t" file="public/draw/lv_image_dsc.h" line={56} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/draw/lv_image_dsc.h#L56">
 
 ### _lvimage_flags_t
 
@@ -20,8 +20,6 @@ api:
 |------|------|------|
 | `LV_IMAGE_FLAGS_PREMULTIPLIED` | `0x0001` | For RGB map of the image data, mark if it's pre-multiplied with alpha. For indexed image, this bit indicated palette data is pre-multiplied with alpha. |
 | `LV_IMAGE_FLAGS_COMPRESSED` | `0x0008` | The image data is compressed, so decoder needs to decode image firstly. If this flag is set, the whole image will be decompressed upon decode, and `get_area_cb` won't be necessary. |
-| `LV_IMAGE_FLAGS_ALLOCATED` | `0x0010` | The image is allocated from heap, thus should be freed after use. |
-| `LV_IMAGE_FLAGS_MODIFIABLE` | `0x0020` | If the image data is malloced and can be processed in place. In image decoder post processing, this flag means we modify it in-place. |
 | `LV_IMAGE_FLAGS_CUSTOM_DRAW` | `0x0040` | The image has custom drawing methods. |
 | `LV_IMAGE_FLAGS_USER1` | `0x0100` | Flags reserved for user, lvgl won't use these bits. |
 | `LV_IMAGE_FLAGS_USER2` | `0x0200` |  |
@@ -35,7 +33,7 @@ api:
 
 </ApiMember>
 
-<ApiMember kind="enum" name="lv_image_compress_t" file="public/draw/lv_image_dsc.h" line={92} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/draw/lv_image_dsc.h#L92">
+<ApiMember kind="enum" name="lv_image_compress_t" file="public/draw/lv_image_dsc.h" line={89} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/draw/lv_image_dsc.h#L89">
 
 ### lv_image_compress_t
 
@@ -121,10 +119,8 @@ Struct to describe a constant image resource. It's similar to lv_draw_buf_t, but
 
 </ApiMember>
 
-<TypeUsedBy name="lv_image_dsc_t" count={5}>
+<TypeUsedBy name="lv_image_dsc_t" count={3}>
 
-- `lv_draw_buf_from_image` — param `img`
-- `lv_draw_buf_to_image` — param `img`
 - `lv_x11_inputs_create` — param `mouse_img`
 - `lv_image_set_bitmap_map_src` — param `src`
 - `lv_draw_eve_image_upload_image` — param `img_dsc`
@@ -133,7 +129,7 @@ Struct to describe a constant image resource. It's similar to lv_draw_buf_t, but
 
 ## Typedefs
 
-<ApiMember kind="typedef" name="lv_image_flags_t" file="public/draw/lv_image_dsc.h" line={90} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/draw/lv_image_dsc.h#L90">
+<ApiMember kind="typedef" name="lv_image_flags_t" file="public/draw/lv_image_dsc.h" line={87} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/draw/lv_image_dsc.h#L87">
 
 ### lv_image_flags_t
 
@@ -154,7 +150,7 @@ typedef enum _lvimage_flags_t lv_image_flags_t
 
 ## Macros
 
-<ApiMember kind="macro" name="LV_IMAGE_HEADER_MAGIC" file="public/draw/lv_image_dsc.h" line={25} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/draw/lv_image_dsc.h#L25">
+<ApiMember kind="macro" name="LV_IMAGE_HEADER_MAGIC" file="public/draw/lv_image_dsc.h" line={25} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/draw/lv_image_dsc.h#L25">
 
 ### LV_IMAGE_HEADER_MAGIC
 
@@ -167,7 +163,20 @@ Magic number for lvgl image, 9 means lvgl version 9 It must be neither a valid A
 
 </ApiMember>
 
-<ApiMember kind="macro" name="LV_IMAGE_HEADER_LEGACY" file="public/draw/lv_image_dsc.h" line={31} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/draw/lv_image_dsc.h#L31">
+<ApiMember kind="macro" name="LV_DRAW_BUF_HEADER_MAGIC" file="public/draw/lv_image_dsc.h" line={33} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/draw/lv_image_dsc.h#L33">
+
+### LV_DRAW_BUF_HEADER_MAGIC
+
+```c
+#define LV_DRAW_BUF_HEADER_MAGIC (0x1A)
+```
+
+Magic number of a draw buffer (`lv_draw_buf_t`), whose header is an image header but is followed by its interface, not by `data`. An image source with this magic is read as a draw buffer, one with `LV_IMAGE_HEADER_MAGIC` as an <ApiLink name="lv_image_dsc_t" />. See `lv_image_src_get_type`. Must be \< 0x20 and different from the other magic numbers.
+
+
+</ApiMember>
+
+<ApiMember kind="macro" name="LV_IMAGE_HEADER_LEGACY" file="public/draw/lv_image_dsc.h" line={39} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/draw/lv_image_dsc.h#L39">
 
 ### LV_IMAGE_HEADER_LEGACY
 
@@ -180,7 +189,7 @@ Magic number for legacy image resources that don't set magic field (v8 compatibl
 
 </ApiMember>
 
-<ApiMember kind="macro" name="LV_IMAGE_HEADER_DEADBEEF" file="public/draw/lv_image_dsc.h" line={37} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/draw/lv_image_dsc.h#L37">
+<ApiMember kind="macro" name="LV_IMAGE_HEADER_DEADBEEF" file="public/draw/lv_image_dsc.h" line={45} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/draw/lv_image_dsc.h#L45">
 
 ### LV_IMAGE_HEADER_DEADBEEF
 
@@ -188,12 +197,12 @@ Magic number for legacy image resources that don't set magic field (v8 compatibl
 #define LV_IMAGE_HEADER_DEADBEEF (0x1D)
 ```
 
-Magic number set after lv_draw_buf is freed, used to detect use-after-free. If `lv_image_src_get_type` sees this value, the buffer has already been destroyed. Must be \< 0x20 and != LV_IMAGE_HEADER_MAGIC and != LV_IMAGE_HEADER_LEGACY.
+Magic number set after lv_draw_buf is freed, used to detect use-after-free. If `lv_image_src_get_type` sees this value, the buffer has already been destroyed. Must be \< 0x20 and != LV_IMAGE_HEADER_MAGIC, LV_DRAW_BUF_HEADER_MAGIC and LV_IMAGE_HEADER_LEGACY.
 
 
 </ApiMember>
 
-<ApiMember kind="macro" name="LV_IMAGE_FLAGS_USER_MASK" file="public/draw/lv_image_dsc.h" line={42} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/draw/lv_image_dsc.h#L42">
+<ApiMember kind="macro" name="LV_IMAGE_FLAGS_USER_MASK" file="public/draw/lv_image_dsc.h" line={50} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/draw/lv_image_dsc.h#L50">
 
 ### LV_IMAGE_FLAGS_USER_MASK
 

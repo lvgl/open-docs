@@ -12,7 +12,7 @@ api:
 
 ## Functions
 
-<ApiMember kind="function" name="lv_draw_dsc_submit" file="private/draw/lv_draw_private.h" line={176} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/lv_draw_private.h#L176">
+<ApiMember kind="function" name="lv_draw_dsc_submit" file="private/draw/lv_draw_private.h" line={183} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_private.h#L183">
 
 ### lv_draw_dsc_submit
 
@@ -42,7 +42,7 @@ void lv_draw_dsc_submit(lv_draw_dsc_t *dsc, lv_draw_dsc_type_t type, lv_layer_t 
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_init_with_buf" file="private/draw/lv_draw_private.h" line={186} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/lv_draw_private.h#L186">
+<ApiMember kind="function" name="lv_draw_layer_init_with_buf" file="private/draw/lv_draw_private.h" line={193} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_private.h#L193">
 
 ### lv_draw_layer_init_with_buf
 
@@ -130,6 +130,7 @@ The draw callbacks of a draw unit, one per draw descriptor type. NULL for the ty
 | `draw_cbs` | <ApiLink name="lv_draw_unit_draw_cbs_t" display="const lv_draw_unit_draw_cbs_t *" /> | The draw callbacks of the unit. Usually a `static const` table. |
 | `fallback` | <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> | The unit to try when this one can't draw a descriptor. NULL: the descriptor isn't drawn. Set by the unit itself, e.g. to <ApiLink name="lv_draw_sw_get_draw_unit" display="lv_draw_sw_get_draw_unit()" />. |
 | `layer_alpha_cf` | <ApiLink name="lv_color_format_t" /> | The color format of the layers with alpha that LVGL creates for this unit to draw into (see <ApiLink name="lv_draw_layer_get_alpha_cf" display="lv_draw_layer_get_alpha_cf()" />). 0 (`LV_COLOR_FORMAT_UNKNOWN`) means `LV_COLOR_FORMAT_ARGB8888`. |
+| `buf_ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | The interface of the buffers the unit can draw into and read from. Set by the unit itself. The main unit's is the default interface (see <ApiLink name="lv_draw_buf_get_default_interface" display="lv_draw_buf_get_default_interface()" />). NULL: the unit draws into CPU memory (<ApiLink name="lv_draw_buf_get_cpu_interface" display="lv_draw_buf_get_cpu_interface()" />). |
 | `wait_for_finish_cb` | `int32_t(*)(lv_draw_unit_t *draw_unit)` | Wait until the unit has finished everything it has queued (e.g. a GPU command list), so that the CPU can read or flush the buffers it drew to. NULL if the unit draws before its draw callbacks return. |
 | `delete_cb` | `int32_t(*)(lv_draw_unit_t *draw_unit)` | Called to delete draw unit. |
 | `event_cb` | `void(*)(lv_event_t *event)` | Called when an event is sent to the draw unit. |
@@ -156,6 +157,6 @@ The draw callbacks of a draw unit, one per draw descriptor type. NULL for the ty
 
 <FileIncludes
   includes={["lvgl_public.h", "lv_os_private.h", "lv_cache.h", "lv_cache_entry.h"]}
-  includedBy={["lv_global.h", "lv_draw_dma2d_private.h", "lv_draw_ppa.h", "lv_draw_ppa_private.h", "lv_draw_eve_private.h", "lv_draw_vector_private.h", "lv_draw_nanovg_private.h", "lv_draw_nema_gfx.h", "lv_draw_pxp.h", "lv_draw_dave2d.h", "lv_draw_sw_arm2d.h", "lv_draw_sw.h", "lv_draw_sw_private.h", "lv_draw_vg_lite_type.h", "lvgl_private.h"]}
+  includedBy={["lv_global.h", "lv_draw_dma2d_private.h", "lv_draw_ppa.h", "lv_draw_ppa_private.h", "lv_draw_eve_private.h", "lv_draw_vector_private.h", "lv_draw_nanovg_private.h", "lv_draw_nema_gfx.h", "lv_draw_pxp.h", "lv_draw_opengles_private.h", "lv_draw_dave2d.h", "lv_draw_sw_arm2d.h", "lv_draw_sw.h", "lv_draw_sw_private.h", "lv_draw_vg_lite_type.h", "lvgl_private.h"]}
   transitiveIncludes={["lv_cache_class.h", "lv_cache_lru_ll.h", "lv_cache_lru_rb.h", "lv_cache_sc_da.h", "lv_image_cache.h", "lv_iter_private.h"]}
 />

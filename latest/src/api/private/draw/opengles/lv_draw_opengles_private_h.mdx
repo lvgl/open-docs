@@ -1,0 +1,177 @@
+---
+title: lv_draw_opengles_private.h
+description: API reference for lv_draw_opengles_private.h
+api:
+  functions: [lv_draw_buf_opengles_init_interface, lv_draw_buf_opengles_create_texture, lv_draw_buf_opengles_cf_is_texture_readable, lv_draw_opengles_get_framebuffer, lv_draw_opengles_create_texture]
+  structs: [lv_draw_opengles_unit_t, lv_draw_opengles_buf_t]
+---
+
+<RelatedHeaders name="lv_draw_opengles.h" isPrivate={true} />
+
+<ApiSummary functions={5} structs={2} />
+
+## Functions
+
+<ApiTabs items={["Getters (1)","Other (4)"]}>
+<ApiTab value="Getters (1)">
+
+<ApiMember kind="function" name="lv_draw_opengles_get_framebuffer" file="private/draw/opengles/lv_draw_opengles_private.h" line={84} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/opengles/lv_draw_opengles_private.h#L84">
+
+### lv_draw_opengles_get_framebuffer
+
+Get the framebuffer the unit draws into a texture with, made on first use.
+
+```c
+unsigned int lv_draw_opengles_get_framebuffer(lv_draw_opengles_unit_t *u)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `u` | <ApiLink name="lv_draw_opengles_unit_t" display="lv_draw_opengles_unit_t *" /> | the OpenGL ES draw unit |
+
+**Returns:** `unsigned int` — the framebuffer object
+
+
+</ApiMember>
+
+</ApiTab>
+<ApiTab value="Other (4)">
+
+<ApiMember kind="function" name="lv_draw_buf_opengles_init_interface" file="private/draw/opengles/lv_draw_opengles_private.h" line={58} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/opengles/lv_draw_opengles_private.h#L58">
+
+### lv_draw_buf_opengles_init_interface
+
+Set up the draw buffer interface of the OpenGL ES draw unit.
+
+```c
+void lv_draw_buf_opengles_init_interface(lv_draw_opengles_unit_t *u)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `u` | <ApiLink name="lv_draw_opengles_unit_t" display="lv_draw_opengles_unit_t *" /> | the OpenGL ES draw unit |
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_opengles_create_texture" file="private/draw/opengles/lv_draw_opengles_private.h" line={69} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/opengles/lv_draw_opengles_private.h#L69">
+
+### lv_draw_buf_opengles_create_texture
+
+Create a texture buffer: a buffer without a texture yet. The caller sets `texture`, `texture_px_capacity`, `owns_texture` and `base.ifc`.
+
+```c
+lv_draw_opengles_buf_t * lv_draw_buf_opengles_create_texture(uint32_t w, uint32_t h, lv_color_format_t cf, uint32_t stride)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `w` | `uint32_t` | width in pixels |
+| `h` | `uint32_t` | height in pixels |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format, one of <ApiLink name="lv_draw_buf_opengles_cf_is_texture_readable" display="lv_draw_buf_opengles_cf_is_texture_readable()" /> |
+| `stride` | `uint32_t` | stride in bytes |
+
+**Returns:** <ApiLink name="lv_draw_opengles_buf_t" display="lv_draw_opengles_buf_t *" /> — the buffer, or NULL on failure
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_opengles_cf_is_texture_readable" file="private/draw/opengles/lv_draw_opengles_private.h" line={77} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/opengles/lv_draw_opengles_private.h#L77">
+
+### lv_draw_buf_opengles_cf_is_texture_readable
+
+Tell if a texture buffer can be made for a color format: the format can be read back from the texture.
+
+```c
+bool lv_draw_buf_opengles_cf_is_texture_readable(lv_color_format_t cf)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format |
+
+**Returns:** `bool` — true: it can
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_opengles_create_texture" file="private/draw/opengles/lv_draw_opengles_private.h" line={93} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/opengles/lv_draw_opengles_private.h#L93">
+
+### lv_draw_opengles_create_texture
+
+Create a texture.
+
+```c
+unsigned int lv_draw_opengles_create_texture(int32_t w, int32_t h, const void *data)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `w` | `int32_t` | width in pixels |
+| `h` | `int32_t` | height in pixels |
+| `data` | `const void *` | `w` x `h` RGBA8888 pixels, or NULL for a texture without content |
+
+**Returns:** `unsigned int` — the texture
+
+
+</ApiMember>
+
+</ApiTab>
+</ApiTabs>
+## Structs
+
+<ApiMember kind="struct" name="lv_draw_opengles_unit_t">
+
+### lv_draw_opengles_unit_t
+
+| Member | Type | Description |
+|--------|------|-------------|
+| `base_unit` | <ApiLink name="lv_draw_unit_t" /> |  |
+| `buf_ifc` | <ApiLink name="lv_draw_buf_interface_t" /> |  |
+| `texture_cache` | <ApiLink name="lv_cache_t" display="lv_cache_t *" /> |  |
+| `framebuffer` | `unsigned int` |  |
+| `render_draw_buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> |  |
+
+
+</ApiMember>
+
+<TypeUsedBy name="lv_draw_opengles_unit_t" count={2}>
+
+- `lv_draw_buf_opengles_init_interface` — param `u`
+- `lv_draw_opengles_get_framebuffer` — param `u`
+
+</TypeUsedBy>
+
+<ApiMember kind="struct" name="lv_draw_opengles_buf_t">
+
+### lv_draw_opengles_buf_t
+
+A buffer of the OpenGL ES interface that is a texture OpenGL ES draws into: layers and displays. The rest are CPU memory, plain <ApiLink name="lv_draw_buf_cpu_t" />
+
+| Member | Type | Description |
+|--------|------|-------------|
+| `base` | <ApiLink name="lv_draw_buf_t" /> |  |
+| `texture` | `unsigned int` |  |
+| `texture_px_capacity` | `uint32_t` |  |
+| `owns_texture` | `bool` |  |
+
+
+</ApiMember>
+
+## Dependencies
+
+<FileIncludes
+  includes={["lv_draw_opengles.h", "lv_draw_private.h", "lv_draw_buf_private.h", "lv_cache.h"]}
+  includedBy={["lvgl_private.h"]}
+  transitiveIncludes={["lv_cache_class.h", "lv_cache_entry.h", "lv_cache_lru_ll.h", "lv_cache_lru_rb.h", "lv_cache_sc_da.h", "lv_image_cache.h", "lv_iter_private.h", "lv_os_private.h"]}
+/>

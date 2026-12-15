@@ -10,65 +10,73 @@ api:
 
 ## Functions
 
-<ApiMember kind="function" name="_lv_draw_buf_convert_premultiply_indexed_neon" file="private/draw/convert/neon/lv_draw_buf_convert_neon.h" line={44} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/convert/neon/lv_draw_buf_convert_neon.h#L44">
+<ApiMember kind="function" name="_lv_draw_buf_convert_premultiply_indexed_neon" file="private/draw/convert/neon/lv_draw_buf_convert_neon.h" line={45} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/convert/neon/lv_draw_buf_convert_neon.h#L45">
 
 ### _lv_draw_buf_convert_premultiply_indexed_neon
 
-Convert indexed draw_buf to premultiplied format with neon specific optimizations
+Premultiply a palette with neon specific optimizations
 
 ```c
-lv_result_t _lv_draw_buf_convert_premultiply_indexed_neon(lv_draw_buf_t *buf)
+lv_result_t _lv_draw_buf_convert_premultiply_indexed_neon(lv_color32_t *palette, uint32_t size)
 ```
 
 <span className="sr-only">Parameters</span>
 
 | Name | Type | Description |
 |------|------|-------------|
-| `buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | pointer to a draw buf |
+| `palette` | <ApiLink name="lv_color32_t" display="lv_color32_t *" /> | the ARGB8888 palette |
+| `size` | `uint32_t` | number of colors in the palette |
+
+**Returns:** <ApiLink name="lv_result_t" /> — LV_RESULT_OK
 
 
 </ApiMember>
 
-<ApiMember kind="function" name="_lv_draw_buf_convert_premultiply_argb8888_neon" file="private/draw/convert/neon/lv_draw_buf_convert_neon.h" line={50} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/convert/neon/lv_draw_buf_convert_neon.h#L50">
+<ApiMember kind="function" name="_lv_draw_buf_convert_premultiply_argb8888_neon" file="private/draw/convert/neon/lv_draw_buf_convert_neon.h" line={55} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/convert/neon/lv_draw_buf_convert_neon.h#L55">
 
 ### _lv_draw_buf_convert_premultiply_argb8888_neon
 
-Convert argb8888 draw_buf to premultiplied format with neon specific optimizations
+Premultiply ARGB8888 pixels with neon specific optimizations
 
 ```c
-lv_result_t _lv_draw_buf_convert_premultiply_argb8888_neon(lv_draw_buf_t *buf)
+lv_result_t _lv_draw_buf_convert_premultiply_argb8888_neon(uint8_t *data, uint32_t w, uint32_t h, uint32_t stride)
 ```
 
 <span className="sr-only">Parameters</span>
 
 | Name | Type | Description |
 |------|------|-------------|
-| `buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | pointer to a draw buf |
+| `data` | `uint8_t *` | the first pixel |
+| `w` | `uint32_t` | width in pixels |
+| `h` | `uint32_t` | height in pixels |
+| `stride` | `uint32_t` | bytes from one row to the next |
+
+**Returns:** <ApiLink name="lv_result_t" /> — LV_RESULT_OK
 
 
 </ApiMember>
 
 ## Macros
 
-<ApiMember kind="macro" name="LV_DRAW_CONVERT_PREMULTIPLY_INDEXED" file="private/draw/convert/neon/lv_draw_buf_convert_neon.h" line={26} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/convert/neon/lv_draw_buf_convert_neon.h#L26">
+<ApiMember kind="macro" name="LV_DRAW_CONVERT_PREMULTIPLY_INDEXED" file="private/draw/convert/neon/lv_draw_buf_convert_neon.h" line={26} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/convert/neon/lv_draw_buf_convert_neon.h#L26">
 
 ### LV_DRAW_CONVERT_PREMULTIPLY_INDEXED
 
 ```c
-#define LV_DRAW_CONVERT_PREMULTIPLY_INDEXED(buf) \
-    _lv_draw_buf_convert_premultiply_indexed_neon(buf)
+#define LV_DRAW_CONVERT_PREMULTIPLY_INDEXED(palette, size) \
+    _lv_draw_buf_convert_premultiply_indexed_neon(palette, size)
 ```
 
 
 </ApiMember>
 
-<ApiMember kind="macro" name="LV_DRAW_CONVERT_PREMULTIPLY_ARGB8888" file="private/draw/convert/neon/lv_draw_buf_convert_neon.h" line={31} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/convert/neon/lv_draw_buf_convert_neon.h#L31">
+<ApiMember kind="macro" name="LV_DRAW_CONVERT_PREMULTIPLY_ARGB8888" file="private/draw/convert/neon/lv_draw_buf_convert_neon.h" line={31} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/convert/neon/lv_draw_buf_convert_neon.h#L31">
 
 ### LV_DRAW_CONVERT_PREMULTIPLY_ARGB8888
 
 ```c
-#define LV_DRAW_CONVERT_PREMULTIPLY_ARGB8888(buf) \
-    _lv_draw_buf_convert_premultiply_argb8888_neon(buf)
+#define LV_DRAW_CONVERT_PREMULTIPLY_ARGB8888(data, w, h, stride) \
+    _lv_draw_buf_convert_premultiply_argb8888_neon(data, w, h, stride)
 ```
 
 

@@ -1,6 +1,7 @@
 {
   "title": "Opengles",
   "pages": [
-    "lv_draw_opengles_h"
+    "lv_draw_opengles_h",
+    "lv_draw_opengles_private_h"
   ]
 }

@@ -2,7 +2,7 @@
 title: lv_canvas.h
 description: API reference for lv_canvas.h
 api:
-  functions: [lv_canvas_create, lv_canvas_set_buffer, lv_canvas_set_draw_buf, lv_canvas_set_px, lv_canvas_set_palette, lv_canvas_get_draw_buf, lv_canvas_get_px, lv_canvas_get_image, lv_canvas_get_buf, lv_canvas_copy_buf, lv_canvas_fill_bg, lv_canvas_init_layer, lv_canvas_finish_layer, lv_canvas_buf_size]
+  functions: [lv_canvas_create, lv_canvas_set_buffer, lv_canvas_set_draw_buf, lv_canvas_create_draw_buf, lv_canvas_set_px, lv_canvas_set_palette, lv_canvas_get_draw_buf, lv_canvas_get_px, lv_canvas_get_buf, lv_canvas_copy_buf, lv_canvas_fill_bg, lv_canvas_init_layer, lv_canvas_finish_layer, lv_canvas_buf_size]
   macros: [LV_CANVAS_BUF_SIZE]
   variables: [lv_canvas_class]
 ---
@@ -13,19 +13,17 @@ api:
 
 ## Functions
 
-<ApiTabs items={["Setters (4)","Getters (4)","Other (6)"]}>
+<ApiTabs items={["Setters (4)","Getters (3)","Other (7)"]}>
 <ApiTab value="Setters (4)">
 
-<ApiMember kind="function" name="lv_canvas_set_buffer" file="public/widgets/lv_canvas.h" line={62} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L62">
+<ApiMember kind="function" name="lv_canvas_set_buffer" file="public/widgets/lv_canvas.h" line={63} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L63">
 
 ### lv_canvas_set_buffer
 
-Set a buffer for the canvas.
-
-Use <ApiLink name="lv_canvas_set_draw_buf" display="lv_canvas_set_draw_buf()" /> instead if you need to set a buffer with alignment requirement.
+Set a buffer for the canvas. The memory stays the caller's: the canvas never frees it. A buffer that doesn't start on `LV_DRAW_BUF_ALIGN` is used from the next aligned address; the bytes skipped don't count. If the buffer can't be used, the canvas keeps its previous buffer.
 
 ```c
-void lv_canvas_set_buffer(lv_obj_t *obj, void *buf, int32_t w, int32_t h, lv_color_format_t cf)
+lv_result_t lv_canvas_set_buffer(lv_obj_t *obj, void *buf, uint32_t buf_size, int32_t w, int32_t h, lv_color_format_t cf)
 ```
 
 <span className="sr-only">Parameters</span>
@@ -33,19 +31,22 @@ void lv_canvas_set_buffer(lv_obj_t *obj, void *buf, int32_t w, int32_t h, lv_col
 | Name | Type | Description |
 |------|------|-------------|
 | `obj` | <ApiLink name="lv_obj_t" display="lv_obj_t *" /> | pointer to a canvas object |
-| `buf` | `void *` | buffer where content of canvas will be. The required size is (lv_image_color_format_get_px_size(cf) * w) / 8 * h) It can be allocated with <ApiLink name="lv_malloc" display="lv_malloc()" /> or it can be statically allocated array (e.g. static <ApiLink name="lv_color_t" /> buf[100*50]) or it can be an address in RAM or external SRAM |
+| `buf` | `void *` | buffer where content of canvas will be: a static array, allocated memory or an address in external RAM. Size it with <ApiLink name="LV_CANVAS_BUF_SIZE" display="LV_CANVAS_BUF_SIZE()" />, which leaves room for the alignment but not for the palette of an indexed format: add 4 bytes per palette entry. |
+| `buf_size` | `uint32_t` | size of `buf` in bytes |
 | `w` | `int32_t` | width of canvas |
 | `h` | `int32_t` | height of canvas |
 | `cf` | <ApiLink name="lv_color_format_t" /> | color format. `LV_COLOR_FORMAT...` |
 
+**Returns:** <ApiLink name="lv_result_t" /> — `LV_RESULT_OK`, or `LV_RESULT_INVALID` if the buffer can't be used, e.g. it's too small
+
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_set_draw_buf" file="public/widgets/lv_canvas.h" line={71} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L71">
+<ApiMember kind="function" name="lv_canvas_set_draw_buf" file="public/widgets/lv_canvas.h" line={72} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L72">
 
 ### lv_canvas_set_draw_buf
 
-Set a draw buffer for the canvas. A draw buffer either can be allocated by <ApiLink name="lv_draw_buf_create" display="lv_draw_buf_create()" /> or defined statically by `LV_DRAW_BUF_DEFINE_STATIC`. When buffer start address and stride has alignment requirement, it's recommended to use `lv_draw_buf_create`.
+Set a draw buffer for the canvas, e.g. from <ApiLink name="lv_draw_buf_create_image" display="lv_draw_buf_create_image()" /> or <ApiLink name="lv_draw_buf_import" display="lv_draw_buf_import()" />. The canvas doesn't free it: destroy it after the canvas stops using it.
 
 ```c
 void lv_canvas_set_draw_buf(lv_obj_t *obj, lv_draw_buf_t *draw_buf)
@@ -61,7 +62,7 @@ void lv_canvas_set_draw_buf(lv_obj_t *obj, lv_draw_buf_t *draw_buf)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_set_px" file="public/widgets/lv_canvas.h" line={89} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L89">
+<ApiMember kind="function" name="lv_canvas_set_px" file="public/widgets/lv_canvas.h" line={101} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L101">
 
 ### lv_canvas_set_px
 
@@ -92,7 +93,7 @@ this function invalidates the canvas object every time, for best performance, if
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_set_palette" file="public/widgets/lv_canvas.h" line={101} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L101">
+<ApiMember kind="function" name="lv_canvas_set_palette" file="public/widgets/lv_canvas.h" line={113} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L113">
 
 ### lv_canvas_set_palette
 
@@ -114,9 +115,9 @@ void lv_canvas_set_palette(lv_obj_t *obj, uint8_t index, lv_color32_t color)
 </ApiMember>
 
 </ApiTab>
-<ApiTab value="Getters (4)">
+<ApiTab value="Getters (3)">
 
-<ApiMember kind="function" name="lv_canvas_get_draw_buf" file="public/widgets/lv_canvas.h" line={107} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L107">
+<ApiMember kind="function" name="lv_canvas_get_draw_buf" file="public/widgets/lv_canvas.h" line={119} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L119">
 
 ### lv_canvas_get_draw_buf
 
@@ -133,7 +134,7 @@ lv_draw_buf_t * lv_canvas_get_draw_buf(lv_obj_t *obj)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_get_px" file="public/widgets/lv_canvas.h" line={116} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L116">
+<ApiMember kind="function" name="lv_canvas_get_px" file="public/widgets/lv_canvas.h" line={128} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L128">
 
 ### lv_canvas_get_px
 
@@ -156,32 +157,11 @@ lv_color32_t lv_canvas_get_px(lv_obj_t *obj, int32_t x, int32_t y)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_get_image" file="public/widgets/lv_canvas.h" line={123} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L123">
-
-### lv_canvas_get_image
-
-Get the image of the canvas as a pointer to an <ApiLink name="lv_image_dsc_t" /> variable.
-
-```c
-lv_image_dsc_t * lv_canvas_get_image(lv_obj_t *obj)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `obj` | <ApiLink name="lv_obj_t" display="lv_obj_t *" /> | pointer to a canvas object |
-
-**Returns:** <ApiLink name="lv_image_dsc_t" display="lv_image_dsc_t *" /> — pointer to the image descriptor.
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_canvas_get_buf" file="public/widgets/lv_canvas.h" line={132} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L132">
+<ApiMember kind="function" name="lv_canvas_get_buf" file="public/widgets/lv_canvas.h" line={135} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L135">
 
 ### lv_canvas_get_buf
 
-Return the pointer for the buffer. It's recommended to use this function instead of the buffer form the return value of <ApiLink name="lv_canvas_get_image" display="lv_canvas_get_image()" /> as is can be aligned
+Get the memory the canvas's draw buffer was created or imported with.
 
 ```c
 const void * lv_canvas_get_buf(lv_obj_t *obj)
@@ -193,15 +173,15 @@ const void * lv_canvas_get_buf(lv_obj_t *obj)
 |------|------|-------------|
 | `obj` | <ApiLink name="lv_obj_t" display="lv_obj_t *" /> | pointer to a canvas object |
 
-**Returns:** `const void *` — pointer to the buffer
+**Returns:** `const void *` — the memory, or NULL without a draw buffer or if it is not in CPU memory
 
 
 </ApiMember>
 
 </ApiTab>
-<ApiTab value="Other (6)">
+<ApiTab value="Other (7)">
 
-<ApiMember kind="function" name="lv_canvas_create" file="public/widgets/lv_canvas.h" line={41} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L41">
+<ApiMember kind="function" name="lv_canvas_create" file="public/widgets/lv_canvas.h" line={41} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L41">
 
 ### lv_canvas_create
 
@@ -222,7 +202,31 @@ lv_obj_t * lv_canvas_create(lv_obj_t *parent)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_copy_buf" file="public/widgets/lv_canvas.h" line={148} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L148">
+<ApiMember kind="function" name="lv_canvas_create_draw_buf" file="public/widgets/lv_canvas.h" line={83} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L83">
+
+### lv_canvas_create_draw_buf
+
+Create a draw buffer for the canvas. The canvas owns it: it's freed when the canvas is deleted or gets another buffer.
+
+```c
+lv_draw_buf_t * lv_canvas_create_draw_buf(lv_obj_t *obj, uint32_t w, uint32_t h, lv_color_format_t cf)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `obj` | <ApiLink name="lv_obj_t" display="lv_obj_t *" /> | pointer to a canvas object |
+| `w` | `uint32_t` | width in pixels |
+| `h` | `uint32_t` | height in pixels |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format. `LV_COLOR_FORMAT...` |
+
+**Returns:** <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> — the new draw buffer, or NULL on failure (the current buffer is kept)
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_canvas_copy_buf" file="public/widgets/lv_canvas.h" line={151} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L151">
 
 ### lv_canvas_copy_buf
 
@@ -248,7 +252,7 @@ canvas_area and src_area should be the same size. If canvas_area and the size of
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_fill_bg" file="public/widgets/lv_canvas.h" line={157} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L157">
+<ApiMember kind="function" name="lv_canvas_fill_bg" file="public/widgets/lv_canvas.h" line={160} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L160">
 
 ### lv_canvas_fill_bg
 
@@ -269,7 +273,7 @@ void lv_canvas_fill_bg(lv_obj_t *obj, lv_color_t color, lv_opa_t opa)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_init_layer" file="public/widgets/lv_canvas.h" line={165} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L165">
+<ApiMember kind="function" name="lv_canvas_init_layer" file="public/widgets/lv_canvas.h" line={168} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L168">
 
 ### lv_canvas_init_layer
 
@@ -289,7 +293,7 @@ void lv_canvas_init_layer(lv_obj_t *obj, lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_finish_layer" file="public/widgets/lv_canvas.h" line={173} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L173">
+<ApiMember kind="function" name="lv_canvas_finish_layer" file="public/widgets/lv_canvas.h" line={176} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L176">
 
 ### lv_canvas_finish_layer
 
@@ -309,7 +313,7 @@ void lv_canvas_finish_layer(lv_obj_t *canvas, lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_canvas_buf_size" file="public/widgets/lv_canvas.h" line={184} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L184">
+<ApiMember kind="function" name="lv_canvas_buf_size" file="public/widgets/lv_canvas.h" line={187} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L187">
 
 ### lv_canvas_buf_size
 
@@ -335,7 +339,7 @@ uint32_t lv_canvas_buf_size(int32_t w, int32_t h, uint8_t bpp, uint8_t stride)
 </ApiTabs>
 ## Macros
 
-<ApiMember kind="macro" name="LV_CANVAS_BUF_SIZE" file="public/widgets/lv_canvas.h" line={179} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L179">
+<ApiMember kind="macro" name="LV_CANVAS_BUF_SIZE" file="public/widgets/lv_canvas.h" line={182} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L182">
 
 ### LV_CANVAS_BUF_SIZE
 
@@ -349,7 +353,7 @@ uint32_t lv_canvas_buf_size(int32_t w, int32_t h, uint8_t bpp, uint8_t stride)
 
 ## Variables
 
-<ApiMember kind="variable" name="lv_canvas_class" file="public/widgets/lv_canvas.h" line={29} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/include/lvgl/widgets/lv_canvas.h#L29">
+<ApiMember kind="variable" name="lv_canvas_class" file="public/widgets/lv_canvas.h" line={29} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/widgets/lv_canvas.h#L29">
 
 ### lv_canvas_class
 

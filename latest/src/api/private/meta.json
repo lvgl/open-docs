@@ -2,6 +2,7 @@
   "title": "Private API",
   "pages": [
     "core",
+    "dcache",
     "debugging",
     "display",
     "draw",

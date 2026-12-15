@@ -94,8 +94,8 @@ on a layer opened with `lv_canvas_init_layer`.
 Two 200x150 canvases are centered on the active screen. The first uses
 `LV_COLOR_FORMAT_RGB565` and draws a gradient rounded rectangle with
 `lv_draw_rect` and orange text with `lv_draw_label`. The second uses
-`LV_COLOR_FORMAT_ARGB8888`, takes the first canvas as an image via
-`lv_draw_buf_to_image`, and blits it with `lv_draw_image` rotated by
+`LV_COLOR_FORMAT_ARGB8888`, uses the first canvas's draw buffer as the image
+source, and blits it with `lv_draw_image` rotated by
 120 degrees around the canvas center.
 
 <LvglExample name="lv_example_canvas_rotate" path="widgets/canvas/lv_example_canvas_rotate" />

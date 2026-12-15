@@ -2,66 +2,526 @@
 title: lv_draw_buf_private.h
 description: API reference for lv_draw_buf_private.h
 api:
-  functions: [lv_draw_buf_init_handlers, lv_draw_buf_clear_ex]
-  structs: [_lv_draw_buf_handlers_t]
+  functions: [lv_draw_buf_cpu_get, lv_draw_buf_cpu_init, lv_draw_buf_cpu_alloc, lv_draw_buf_cpu_free, lv_draw_buf_cpu_map, lv_draw_buf_shared_map, lv_draw_buf_shared_unmap, lv_draw_buf_cpu_import, lv_draw_buf_import_copy, lv_draw_buf_calculate_size, lv_draw_buf_get_content_size, lv_draw_buf_data_goto_xy, lv_draw_buf_data_clear, lv_draw_buf_data_copy, lv_draw_buf_dcache_clean, lv_draw_buf_dcache_invalidate]
+  structs: [_lv_draw_buf_t, _lv_draw_buf_interface_t, lv_draw_buf_cpu_t]
+  typedefs: [lv_draw_buf_interface_alloc_cb_t]
+  variables: [lv_draw_buf_cpu_interface]
 ---
 
 <RelatedHeaders name="lv_draw_buf.h" isPrivate={true} />
 
-<ApiSummary functions={2} structs={1} />
+<ApiSummary functions={16} structs={3} typedefs={1} variables={1} />
 
 ## Functions
 
-<ApiMember kind="function" name="lv_draw_buf_init_handlers" file="private/draw/lv_draw_buf_private.h" line={45} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/lv_draw_buf_private.h#L45">
+<ApiTabs items={["Getters (2)","Other (14)"]}>
+<ApiTab value="Getters (2)">
 
-### lv_draw_buf_init_handlers
+<ApiMember kind="function" name="lv_draw_buf_cpu_get" file="private/draw/lv_draw_buf_private.h" line={246} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L246">
 
-Called internally to initialize the draw_buf_handlers in lv_global
+### lv_draw_buf_cpu_get
 
-```c
-void lv_draw_buf_init_handlers(void)
-```
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_buf_clear_ex" file="private/draw/lv_draw_buf_private.h" line={55} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/lv_draw_buf_private.h#L55">
-
-### lv_draw_buf_clear_ex
-
-TODO(v10): the draw buffer should describe its own storage well enough that the layer isn't needed. Merge this back into <ApiLink name="lv_draw_buf_clear" display="lv_draw_buf_clear()" /> then.
+Get a draw buffer as a <ApiLink name="lv_draw_buf_cpu_t" />.
 
 ```c
-void lv_draw_buf_clear_ex(lv_draw_buf_t *draw_buf, const lv_area_t *a, lv_layer_t *layer)
+lv_draw_buf_cpu_t * lv_draw_buf_cpu_get(const lv_draw_buf_t *draw_buf)
 ```
 
 <span className="sr-only">Parameters</span>
 
 | Name | Type | Description |
 |------|------|-------------|
-| `draw_buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | pointer to draw buffer |
-| `a` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> | the area to clear **May** be `NULL`.. When NULL the whole buffer is cleared |
-| `layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | the layer `draw_buf` belongs to **May** be `NULL`. |
+| `draw_buf` | <ApiLink name="lv_draw_buf_t" display="const lv_draw_buf_t *" /> | pointer to a draw buffer of any interface **May** be `NULL`.. When NULL, it returns NULL |
+
+**Returns:** <ApiLink name="lv_draw_buf_cpu_t" display="lv_draw_buf_cpu_t *" /> — the CPU buffer, or NULL if the draw buffer is not a <ApiLink name="lv_draw_buf_cpu_t" />
 
 
 </ApiMember>
 
+<ApiMember kind="function" name="lv_draw_buf_get_content_size" file="private/draw/lv_draw_buf_private.h" line={383} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L383">
+
+### lv_draw_buf_get_content_size
+
+Get the size of the content of a draw buffer. The size includes the palette of an indexed format and the alpha plane of RGB565A8.
+
+```c
+uint32_t lv_draw_buf_get_content_size(const lv_draw_buf_t *draw_buf)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `draw_buf` | <ApiLink name="lv_draw_buf_t" display="const lv_draw_buf_t *" /> | pointer to a draw buffer |
+
+**Returns:** `uint32_t` — the size in bytes, not rounded up
+
+
+</ApiMember>
+
+</ApiTab>
+<ApiTab value="Other (14)">
+
+<ApiMember kind="function" name="lv_draw_buf_cpu_init" file="private/draw/lv_draw_buf_private.h" line={260} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L260">
+
+### lv_draw_buf_cpu_init
+
+Initialize a CPU buffer. Use this function in an interface that allocates its own <ApiLink name="lv_draw_buf_cpu_t" />.
+
+```c
+void lv_draw_buf_cpu_init(lv_draw_buf_cpu_t *cpu_buf, uint32_t w, uint32_t h, lv_color_format_t cf, uint32_t stride, uint8_t *data, uint32_t data_size)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `cpu_buf` | <ApiLink name="lv_draw_buf_cpu_t" display="lv_draw_buf_cpu_t *" /> | pointer to a CPU buffer. Set all its bytes to zero before this call |
+| `w` | `uint32_t` | width in pixels |
+| `h` | `uint32_t` | height in pixels |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format |
+| `stride` | `uint32_t` | number of bytes between the start of two rows |
+| `data` | `uint8_t *` | the aligned start of the memory |
+| `data_size` | `uint32_t` | number of bytes available from `data` |
+
+<Callout type="info">
+This function sets `unaligned_data` to `data`. If the allocated address is different, set `unaligned_data` after this call.
+</Callout>
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_cpu_alloc" file="private/draw/lv_draw_buf_private.h" line={273} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L273">
+
+### lv_draw_buf_cpu_alloc
+
+Allocate a CPU buffer with the stride and the alignment of the interface. Use this function as an `alloc_*_cb`. Use <ApiLink name="lv_draw_buf_cpu_free" display="lv_draw_buf_cpu_free()" /> as the `free_cb`.
+
+```c
+lv_draw_buf_t * lv_draw_buf_cpu_alloc(const lv_draw_buf_interface_t *ifc, uint32_t w, uint32_t h, lv_color_format_t cf)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | pointer to the interface |
+| `w` | `uint32_t` | width in pixels |
+| `h` | `uint32_t` | height in pixels |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format |
+
+**Returns:** <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> — the new buffer, or NULL on failure
+
+<Callout type="info">
+This function does not set the `ifc` of the new buffer.
+</Callout>
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_cpu_free" file="private/draw/lv_draw_buf_private.h" line={282} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L282">
+
+### lv_draw_buf_cpu_free
+
+Free a buffer from <ApiLink name="lv_draw_buf_cpu_alloc" display="lv_draw_buf_cpu_alloc()" /> or <ApiLink name="lv_draw_buf_cpu_import" display="lv_draw_buf_cpu_import()" />. If `imported` is 1, the memory stays with its owner. Use this function as a `free_cb`.
+
+```c
+void lv_draw_buf_cpu_free(const lv_draw_buf_interface_t *ifc, lv_draw_buf_t *buf)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | pointer to the interface |
+| `buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | the buffer to free. It must be a <ApiLink name="lv_draw_buf_cpu_t" /> |
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_cpu_map" file="private/draw/lv_draw_buf_private.h" line={294} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L294">
+
+### lv_draw_buf_cpu_map
+
+Map an area of a CPU buffer with no data cache operations. Use this function as a `map_cb` for memory that only the CPU uses.
+
+```c
+lv_result_t lv_draw_buf_cpu_map(const lv_draw_buf_interface_t *ifc, lv_draw_buf_t *buf, const lv_area_t *area, lv_draw_buf_access_t access, lv_draw_buf_mapping_t *mapping)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | pointer to the interface |
+| `buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | the buffer to map |
+| `area` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> | the area to map, in buffer coordinates. It must be inside the buffer |
+| `access` | <ApiLink name="lv_draw_buf_access_t" /> | how the CPU uses the area |
+| `mapping` | <ApiLink name="lv_draw_buf_mapping_t" display="lv_draw_buf_mapping_t *" /> | the mapping to fill. Set all its bytes to zero before this call |
+
+**Returns:** <ApiLink name="lv_result_t" /> — LV_RESULT_OK, or LV_RESULT_INVALID if the buffer is not a <ApiLink name="lv_draw_buf_cpu_t" />
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_shared_map" file="private/draw/lv_draw_buf_private.h" line={318} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L318">
+
+### lv_draw_buf_shared_map
+
+Map an area of a CPU buffer that the hardware also uses. The CPU can then read the data that the hardware wrote. This function invalidates the data cache for the area, but not for a read-only buffer. Use this function as a `map_cb`, together with <ApiLink name="lv_draw_buf_shared_unmap" display="lv_draw_buf_shared_unmap()" />.
+
+```c
+lv_result_t lv_draw_buf_shared_map(const lv_draw_buf_interface_t *ifc, lv_draw_buf_t *buf, const lv_area_t *area, lv_draw_buf_access_t access, lv_draw_buf_mapping_t *mapping)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | pointer to the interface |
+| `buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | the buffer to map |
+| `area` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> | the area to map, in buffer coordinates. It must be inside the buffer |
+| `access` | <ApiLink name="lv_draw_buf_access_t" /> | how the CPU uses the area |
+| `mapping` | <ApiLink name="lv_draw_buf_mapping_t" display="lv_draw_buf_mapping_t *" /> | the mapping to fill. Set all its bytes to zero before this call |
+
+**Returns:** <ApiLink name="lv_result_t" /> — LV_RESULT_OK, or LV_RESULT_INVALID if the buffer is not a <ApiLink name="lv_draw_buf_cpu_t" />
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_shared_unmap" file="private/draw/lv_draw_buf_private.h" line={328} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L328">
+
+### lv_draw_buf_shared_unmap
+
+End a mapping from <ApiLink name="lv_draw_buf_shared_map" display="lv_draw_buf_shared_map()" />. The hardware can then read the data that the CPU wrote. This function cleans the data cache for the area after WRITE or RW access. Use this function as an `unmap_cb`.
+
+```c
+void lv_draw_buf_shared_unmap(const lv_draw_buf_interface_t *ifc, lv_draw_buf_mapping_t *mapping)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | pointer to the interface |
+| `mapping` | <ApiLink name="lv_draw_buf_mapping_t" display="lv_draw_buf_mapping_t *" /> | the mapping to end |
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_cpu_import" file="private/draw/lv_draw_buf_private.h" line={343} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L343">
+
+### lv_draw_buf_cpu_import
+
+Create a CPU buffer that uses the memory of the caller. Use this function as an `import_cb`.
+
+```c
+lv_draw_buf_t * lv_draw_buf_cpu_import(const lv_draw_buf_interface_t *ifc, void *data, uint32_t data_size, uint32_t w, uint32_t h, lv_color_format_t cf, uint32_t stride, lv_draw_buf_import_flag_t flags)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | pointer to the interface |
+| `data` | `void *` | the start of the memory |
+| `data_size` | `uint32_t` | size of the memory in bytes |
+| `w` | `uint32_t` | width in pixels |
+| `h` | `uint32_t` | height in pixels |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format |
+| `stride` | `uint32_t` | number of bytes between the start of two rows |
+| `flags` | <ApiLink name="lv_draw_buf_import_flag_t" /> | the flags from the caller of <ApiLink name="lv_draw_buf_import" display="lv_draw_buf_import()" /> |
+
+**Returns:** <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> — the new buffer, or NULL on failure
+
+<Callout type="info">
+This function does not set `imported`. If you call it from an `import_unaligned_cb`, set `imported` to 1.
+</Callout>
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_import_copy" file="private/draw/lv_draw_buf_private.h" line={361} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L361">
+
+### lv_draw_buf_import_copy
+
+Create an image buffer of the interface and copy the memory into it. The copy includes the palette. Use this function as an `import_unaligned_cb` if the draw unit cannot read all layouts.
+
+```c
+lv_draw_buf_t * lv_draw_buf_import_copy(const lv_draw_buf_interface_t *ifc, void *data, uint32_t data_size, uint32_t w, uint32_t h, lv_color_format_t cf, uint32_t stride, lv_draw_buf_import_flag_t flags)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | pointer to the interface. It must have an `alloc_image_cb` and a `map_cb` |
+| `data` | `void *` | the start of the memory to copy |
+| `data_size` | `uint32_t` | size of the memory in bytes |
+| `w` | `uint32_t` | width in pixels |
+| `h` | `uint32_t` | height in pixels |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format |
+| `stride` | `uint32_t` | number of bytes between the start of two rows of `data` |
+| `flags` | <ApiLink name="lv_draw_buf_import_flag_t" /> | the flags from the caller of <ApiLink name="lv_draw_buf_import" display="lv_draw_buf_import()" /> |
+
+**Returns:** <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> — the new buffer, or NULL on failure
+
+<Callout type="info">
+The new buffer does not use `data`. Its `imported` is 0.
+</Callout>
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_calculate_size" file="private/draw/lv_draw_buf_private.h" line={375} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L375">
+
+### lv_draw_buf_calculate_size
+
+Calculate the memory size for a draw buffer. The size includes the palette of an indexed format and the alpha plane of RGB565A8.
+
+```c
+uint32_t lv_draw_buf_calculate_size(uint32_t w, uint32_t h, lv_color_format_t cf, uint32_t stride)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `w` | `uint32_t` | width in pixels |
+| `h` | `uint32_t` | height in pixels |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format |
+| `stride` | `uint32_t` | number of bytes between the start of two rows. Use `LV_STRIDE_AUTO` for the stride of the default interface |
+
+**Returns:** `uint32_t` — the size in bytes, rounded up to a multiple of `LV_DRAW_BUF_ALIGN`
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_data_goto_xy" file="private/draw/lv_draw_buf_private.h" line={395} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L395">
+
+### lv_draw_buf_data_goto_xy
+
+Get the address of a pixel in memory that the CPU can address.
+
+```c
+uint8_t * lv_draw_buf_data_goto_xy(uint8_t *data, uint32_t x, uint32_t y, uint32_t stride, lv_color_format_t cf)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `data` | `uint8_t *` | the start of the memory. For an indexed format, this is the start of the palette |
+| `x` | `uint32_t` | X coordinate of the pixel |
+| `y` | `uint32_t` | Y coordinate of the pixel |
+| `stride` | `uint32_t` | number of bytes between the start of two rows |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format |
+
+**Returns:** `uint8_t *` — the address of the byte that contains the pixel
+
+<Callout type="info">
+Do not use this function with the `data` of a mapping. Use <ApiLink name="lv_draw_buf_mapping_goto_xy" display="lv_draw_buf_mapping_goto_xy()" />.
+</Callout>
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_data_clear" file="private/draw/lv_draw_buf_private.h" line={406} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L406">
+
+### lv_draw_buf_data_clear
+
+Set the pixels of an area to zero in memory that the CPU can address.
+
+```c
+void lv_draw_buf_data_clear(uint8_t *data, uint32_t stride, lv_color_format_t cf, int32_t w, int32_t h)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `data` | `uint8_t *` | the address of the first pixel of the area, for example the `data` of a mapping |
+| `stride` | `uint32_t` | number of bytes between the start of two rows |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format |
+| `w` | `int32_t` | width of the area in pixels |
+| `h` | `int32_t` | height of the area in pixels |
+
+<Callout type="info">
+This function does not clear the palette of an indexed format or the alpha plane of RGB565A8.
+</Callout>
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_data_copy" file="private/draw/lv_draw_buf_private.h" line={419} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L419">
+
+### lv_draw_buf_data_copy
+
+Copy the pixels of an area in memory that the CPU can address. The source and the destination must not overlap.
+
+```c
+void lv_draw_buf_data_copy(uint8_t *dest, uint32_t dest_stride, const uint8_t *src, uint32_t src_stride, lv_color_format_t cf, int32_t w, int32_t h)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `dest` | `uint8_t *` | the address of the first pixel of the destination area, for example the `data` of a mapping |
+| `dest_stride` | `uint32_t` | number of bytes between the start of two rows of `dest` |
+| `src` | `const uint8_t *` | the address of the first pixel of the source area |
+| `src_stride` | `uint32_t` | number of bytes between the start of two rows of `src` |
+| `cf` | <ApiLink name="lv_color_format_t" /> | color format of the source and the destination |
+| `w` | `int32_t` | width of the area in pixels |
+| `h` | `int32_t` | height of the area in pixels |
+
+<Callout type="info">
+This function does not copy the palette of an indexed format or the alpha plane of RGB565A8.
+</Callout>
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_dcache_clean" file="private/draw/lv_draw_buf_private.h" line={428} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L428">
+
+### lv_draw_buf_dcache_clean
+
+Clean the data cache for an area of a draw buffer. The hardware can then read the data that the CPU wrote.
+
+```c
+void lv_draw_buf_dcache_clean(const lv_draw_buf_t *draw_buf, const lv_area_t *area)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `draw_buf` | <ApiLink name="lv_draw_buf_t" display="const lv_draw_buf_t *" /> | pointer to a draw buffer. If it is not a <ApiLink name="lv_draw_buf_cpu_t" />, this function does nothing |
+| `area` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> | the area to clean, in buffer coordinates **May** be `NULL`.. When NULL the whole buffer is cleaned. The part of the area outside the buffer is ignored |
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_buf_dcache_invalidate" file="private/draw/lv_draw_buf_private.h" line={436} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L436">
+
+### lv_draw_buf_dcache_invalidate
+
+Invalidate the data cache for an area of a draw buffer. The CPU can then read the data that the hardware wrote.
+
+```c
+void lv_draw_buf_dcache_invalidate(lv_draw_buf_t *draw_buf, const lv_area_t *area)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `draw_buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | pointer to a draw buffer. If it is not a <ApiLink name="lv_draw_buf_cpu_t" />, this function does nothing |
+| `area` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> | the area to invalidate, in buffer coordinates **May** be `NULL`.. When NULL the whole buffer is invalidated. The part of the area outside the buffer is ignored |
+
+
+</ApiMember>
+
+</ApiTab>
+</ApiTabs>
 ## Structs
 
-<ApiMember kind="struct" name="_lv_draw_buf_handlers_t">
+<ApiMember kind="struct" name="_lv_draw_buf_t">
 
-### _lv_draw_buf_handlers_t
+### _lv_draw_buf_t
+
+A draw buffer. Only an interface creates a draw buffer. Do not declare one on the stack or as a static variable. An interface can put this struct at the start of its own struct to add more data.
 
 | Member | Type | Description |
 |--------|------|-------------|
-| `buf_malloc_cb` | <ApiLink name="lv_draw_buf_malloc_cb_t" /> |  |
-| `buf_free_cb` | <ApiLink name="lv_draw_buf_free_cb_t" /> |  |
-| `buf_copy_cb` | <ApiLink name="lv_draw_buf_copy_cb_t" /> |  |
-| `align_pointer_cb` | <ApiLink name="lv_draw_buf_align_cb_t" /> |  |
-| `invalidate_cache_cb` | <ApiLink name="lv_draw_buf_cache_operation_cb_t" /> |  |
-| `flush_cache_cb` | <ApiLink name="lv_draw_buf_cache_operation_cb_t" /> |  |
-| `width_to_stride_cb` | <ApiLink name="lv_draw_buf_width_to_stride_cb_t" /> |  |
-| `buf_clear_cb` | <ApiLink name="lv_draw_buf_clear_cb_t" /> |  |
+| `header` | <ApiLink name="lv_draw_buf_header_t" /> | Size, color format, stride and flags |
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | The interface that owns the buffer |
+| `write_count` | `uint32_t` | Changes after each WRITE or RW mapping and after each draw into the buffer |
+| `map_count` | `uint16_t` | Number of open mappings |
+| `write_map_count` | `uint16_t` | Number of open WRITE and RW mappings |
+| `imported` | `uint8_t` | 1: the caller of <ApiLink name="lv_draw_buf_import" display="lv_draw_buf_import()" /> owns the memory. LVGL does not free it |
+| `read_only` | `uint8_t` | 1: the buffer was imported with `LV_DRAW_BUF_IMPORT_FLAG_READ_ONLY` |
+| `is_cpu_buf` | `uint8_t` | 1: the buffer is a <ApiLink name="lv_draw_buf_cpu_t" />. Only <ApiLink name="lv_draw_buf_cpu_init" display="lv_draw_buf_cpu_init()" /> sets it |
+
+
+</ApiMember>
+
+<ApiMember kind="struct" name="_lv_draw_buf_interface_t">
+
+### _lv_draw_buf_interface_t
+
+The functions that allocate, import and access draw buffers. A draw unit supplies an interface for the memory that it uses. Each draw buffer keeps a pointer to its interface. The interface must stay valid while its buffers exist. A callback can be NULL. The description of each callback tells you the result.
+
+| Member | Type | Description |
+|--------|------|-------------|
+| `alloc_image_cb` | <ApiLink name="lv_draw_buf_interface_alloc_cb_t" /> | Allocate a buffer for an image. NULL: <ApiLink name="lv_draw_buf_create_image" display="lv_draw_buf_create_image()" /> returns NULL |
+| `alloc_glyph_cb` | <ApiLink name="lv_draw_buf_interface_alloc_cb_t" /> | Allocate a buffer for a glyph. NULL: <ApiLink name="lv_draw_buf_create_glyph" display="lv_draw_buf_create_glyph()" /> returns NULL |
+| `alloc_layer_cb` | <ApiLink name="lv_draw_buf_interface_alloc_cb_t" /> | Allocate a buffer for a layer. NULL: <ApiLink name="lv_draw_buf_create_layer" display="lv_draw_buf_create_layer()" /> returns NULL |
+| `alloc_display_cb` | <ApiLink name="lv_draw_buf_interface_alloc_cb_t" /> | Allocate a buffer for a display. NULL: <ApiLink name="lv_draw_buf_create_display" display="lv_draw_buf_create_display()" /> returns NULL |
+| `free_cb` | `void(*)(const lv_draw_buf_interface_t *ifc, lv_draw_buf_t *buf)` | Free a buffer of this interface. <ApiLink name="lv_draw_buf_destroy" display="lv_draw_buf_destroy()" /> calls it. Free the struct and the memory. If `imported` is 1, free only the struct. NULL: <ApiLink name="lv_draw_buf_destroy" display="lv_draw_buf_destroy()" /> does not free the buffer. |
+| `import_cb` | `lv_draw_buf_t *(*)(const lv_draw_buf_interface_t *ifc, void *data, uint32_t data_size, uint32_t w, uint32_t h, lv_color_format_t cf, uint32_t stride, lv_draw_buf_import_flag_t flags)` | Create a buffer that uses the memory of the caller. <ApiLink name="lv_draw_buf_import" display="lv_draw_buf_import()" /> calls it. The stride and the address obey `stride_cb` and `align`. The memory can hold the palette and the pixel rows. LVGL sets `ifc`, `imported` and `read_only` of the new buffer. NULL: the interface cannot import writable memory. Read-only memory can still go to `import_unaligned_cb`. |
+| `stride_cb` | `uint32_t(*)(const lv_draw_buf_interface_t *ifc, uint32_t w, lv_color_format_t cf)` | Get the smallest stride that the interface accepts for a width. A larger stride is also correct if this callback returns it for the width that the larger stride can hold. NULL: the stride is <ApiLink name="LV_DRAW_BUF_STRIDE" display="LV_DRAW_BUF_STRIDE(w, cf)" />. |
+| `align` | `uint32_t` | Alignment of the memory address in bytes. 0: the alignment is `LV_DRAW_BUF_ALIGN` |
+| `import_unaligned_cb` | `lv_draw_buf_t *(*)(const lv_draw_buf_interface_t *ifc, void *data, uint32_t data_size, uint32_t w, uint32_t h, lv_color_format_t cf, uint32_t stride, lv_draw_buf_import_flag_t flags)` | Create a buffer from read-only memory that the interface cannot import with `import_cb`. The stride and the address can have any alignment. The stride can hold `w` pixels. The memory can hold the palette and the pixel rows. Use the memory directly, or copy it to memory that the interface allocates. Set `imported` to 1 if the buffer uses the memory directly. Set it to 0 if the buffer is a copy. LVGL sets `ifc` and `read_only` of the new buffer. NULL: <ApiLink name="lv_draw_buf_import" display="lv_draw_buf_import()" /> refuses this memory. |
+| `map_cb` | `lv_result_t(*)(const lv_draw_buf_interface_t *ifc, lv_draw_buf_t *buf, const lv_area_t *area, lv_draw_buf_access_t access, lv_draw_buf_mapping_t *mapping)` | Give the CPU access to an area of a buffer. <ApiLink name="lv_draw_buf_map" display="lv_draw_buf_map()" /> calls it after `finish_cb`. Set `data` and `stride` of the mapping. Set `palette` for an indexed format and `alpha` for RGB565A8. `priv` is free for the interface to use. LVGL sets the other members after this callback. NULL: the CPU cannot access the buffer, and <ApiLink name="lv_draw_buf_map" display="lv_draw_buf_map()" /> returns `LV_RESULT_INVALID`. |
+| `unmap_cb` | `void(*)(const lv_draw_buf_interface_t *ifc, lv_draw_buf_mapping_t *mapping)` | End the CPU access to an area. <ApiLink name="lv_draw_buf_unmap" display="lv_draw_buf_unmap()" /> calls it. After WRITE or RW access, make sure that the draw unit can read the data that the CPU wrote. NULL: no operation is necessary. |
+| `finish_cb` | `void(*)(const lv_draw_buf_interface_t *ifc, lv_draw_buf_t *buf, lv_draw_buf_access_t access)` | Wait until the CPU can access a buffer safely. <ApiLink name="lv_draw_buf_map" display="lv_draw_buf_map()" /> calls it before `map_cb`. For READ access, wait for the draw unit to complete all its writes to the buffer. For WRITE or RW access, wait for the draw unit to complete all its reads and writes of the buffer. NULL: the draw unit has no work in progress when a draw function returns. |
+| `reshape_cb` | `lv_result_t(*)(const lv_draw_buf_interface_t *ifc, lv_draw_buf_t *buf, lv_color_format_t cf, uint32_t w, uint32_t h, uint32_t stride)` | Prepare a buffer for a new shape. The content can be lost. <ApiLink name="lv_draw_buf_reshape" display="lv_draw_buf_reshape()" /> calls it only if the shape changes. LVGL updates the header after success. NULL: LVGL accepts the new shape if the buffer is a <ApiLink name="lv_draw_buf_cpu_t" /> and its `data_size` is sufficient. |
+| `clear_cb` | `lv_result_t(*)(const lv_draw_buf_interface_t *ifc, lv_draw_buf_t *buf, const lv_area_t *area)` | Set an area of a buffer to zero. Do not change the palette. <ApiLink name="lv_draw_buf_clear" display="lv_draw_buf_clear()" /> calls it. LVGL updates `write_count` after success. NULL: LVGL maps the area and the CPU clears it. |
+| `copy_cb` | `lv_result_t(*)(const lv_draw_buf_interface_t *ifc, lv_draw_buf_t *dest, const lv_area_t *dest_area, const lv_draw_buf_t *src, const lv_area_t *src_area)` | Copy an area from one buffer to another. <ApiLink name="lv_draw_buf_copy" display="lv_draw_buf_copy()" /> calls it. The two buffers use this interface and have the same color format. The two areas have the same size. If `dest_area` is the full `dest` buffer, also copy the palette of an indexed format. LVGL updates the `write_count` of `dest` after success. NULL: LVGL maps the two areas and the CPU copies the data. |
+| `ctx` | `void *` | Data of the interface, for example its draw unit or its allocator. LVGL does not use it |
+
+
+</ApiMember>
+
+<ApiMember kind="struct" name="lv_draw_buf_cpu_t">
+
+### lv_draw_buf_cpu_t
+
+A draw buffer in memory that the CPU can address. An interface can put this struct at the start of its own struct to add more data. Use <ApiLink name="lv_draw_buf_cpu_get" display="lv_draw_buf_cpu_get()" /> to get this type from a `lv_draw_buf_t`.
+
+| Member | Type | Description |
+|--------|------|-------------|
+| `base` | <ApiLink name="lv_draw_buf_t" /> | The draw buffer. It must be the first member |
+| `data_size` | `uint32_t` | Number of bytes available from `data` |
+| `data` | `uint8_t *` | The aligned start of the memory: the palette of an indexed format, then the pixels |
+| `unaligned_data` | `void *` | The start of the memory before alignment |
+
+
+</ApiMember>
+
+<TypeUsedBy name="lv_draw_buf_cpu_t" count={1}>
+
+- `lv_draw_buf_cpu_init` — param `cpu_buf`
+
+</TypeUsedBy>
+
+## Typedefs
+
+<ApiMember kind="typedef" name="lv_draw_buf_interface_alloc_cb_t" file="private/draw/lv_draw_buf_private.h" line={51} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L51">
+
+### lv_draw_buf_interface_alloc_cb_t
+
+```c
+typedef lv_draw_buf_t *(* lv_draw_buf_interface_alloc_cb_t) (const lv_draw_buf_interface_t *ifc, uint32_t w, uint32_t h, lv_color_format_t cf)
+```
+
+Allocate a draw buffer. LVGL sets the `ifc` of the new buffer.
+
+
+</ApiMember>
+
+## Variables
+
+<ApiMember kind="variable" name="lv_draw_buf_cpu_interface" file="private/draw/lv_draw_buf_private.h" line={239} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/lv_draw_buf_private.h#L239">
+
+### lv_draw_buf_cpu_interface
+
+```c
+const lv_draw_buf_interface_t lv_draw_buf_cpu_interface
+```
+
+The interface for memory that only the CPU reads and writes. It does no data cache operations.
 
 
 </ApiMember>
@@ -70,5 +530,5 @@ void lv_draw_buf_clear_ex(lv_draw_buf_t *draw_buf, const lv_area_t *a, lv_layer_
 
 <FileIncludes
   includes={["lvgl_public.h"]}
-  includedBy={["lv_global.h", "lv_draw_nema_gfx.h", "lvgl_private.h"]}
+  includedBy={["lv_global.h", "lv_draw_dma2d_private.h", "lv_draw_ppa_private.h", "lv_draw_eve_private.h", "lv_draw_nanovg_private.h", "lv_draw_nema_gfx.h", "lv_draw_pxp.h", "lv_draw_opengles_private.h", "lv_draw_dave2d.h", "lv_draw_vg_lite_type.h", "lvgl_private.h"]}
 />

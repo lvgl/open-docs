@@ -12,14 +12,14 @@ api:
 <ApiTabs items={["Getters (1)","Other (3)"]}>
 <ApiTab value="Getters (1)">
 
-<ApiMember kind="function" name="lv_nanovg_image_cache_get_handle" file="private/draw/nanovg/lv_nanovg_image_cache.h" line={59} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_image_cache.h#L59">
+<ApiMember kind="function" name="lv_nanovg_image_cache_get_handle" file="private/draw/nanovg/lv_nanovg_image_cache.h" line={60} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_image_cache.h#L60">
 
 ### lv_nanovg_image_cache_get_handle
 
 Get the image handle from the cache, create a new one if not found.
 
 ```c
-int lv_nanovg_image_cache_get_handle(struct _lv_draw_nanovg_unit_t *u, const void *src, int image_flags, lv_image_header_t *header)
+int lv_nanovg_image_cache_get_handle(struct _lv_draw_nanovg_unit_t *u, const void *src, int *image_flags, lv_image_header_t *header)
 ```
 
 <span className="sr-only">Parameters</span>
@@ -28,7 +28,7 @@ int lv_nanovg_image_cache_get_handle(struct _lv_draw_nanovg_unit_t *u, const voi
 |------|------|-------------|
 | `u` | <ApiLink name="_lv_draw_nanovg_unit_t" display="struct _lv_draw_nanovg_unit_t *" /> | pointer to the nanovg unit |
 | `src` | `const void *` | the source image data |
-| `image_flags` | `int` | the image flags |
+| `image_flags` | `int *` | in: the image flags wanted; out: the flags the handle has. An image already in GPU memory has no `NVG_IMAGE_REPEATX`/`NVG_IMAGE_REPEATY`, so the caller tiles it itself. |
 | `header` | <ApiLink name="lv_image_header_t" display="lv_image_header_t *" /> | filled with the header of the decoded image the texture is made from (can be NULL) |
 
 **Returns:** `int` — the image handle, or -1 on failure
@@ -43,7 +43,7 @@ Modifiable sources (canvas/snapshot/lottie) are detected via the decoded buffer 
 </ApiTab>
 <ApiTab value="Other (3)">
 
-<ApiMember kind="function" name="lv_nanovg_image_cache_init" file="private/draw/nanovg/lv_nanovg_image_cache.h" line={41} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_image_cache.h#L41">
+<ApiMember kind="function" name="lv_nanovg_image_cache_init" file="private/draw/nanovg/lv_nanovg_image_cache.h" line={41} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_image_cache.h#L41">
 
 ### lv_nanovg_image_cache_init
 
@@ -62,7 +62,7 @@ void lv_nanovg_image_cache_init(struct _lv_draw_nanovg_unit_t *u)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_nanovg_image_cache_deinit" file="private/draw/nanovg/lv_nanovg_image_cache.h" line={47} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_image_cache.h#L47">
+<ApiMember kind="function" name="lv_nanovg_image_cache_deinit" file="private/draw/nanovg/lv_nanovg_image_cache.h" line={47} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_image_cache.h#L47">
 
 ### lv_nanovg_image_cache_deinit
 
@@ -81,7 +81,7 @@ void lv_nanovg_image_cache_deinit(struct _lv_draw_nanovg_unit_t *u)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_nanovg_image_cache_drop" file="private/draw/nanovg/lv_nanovg_image_cache.h" line={69} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_image_cache.h#L69">
+<ApiMember kind="function" name="lv_nanovg_image_cache_drop" file="private/draw/nanovg/lv_nanovg_image_cache.h" line={70} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_image_cache.h#L70">
 
 ### lv_nanovg_image_cache_drop
 

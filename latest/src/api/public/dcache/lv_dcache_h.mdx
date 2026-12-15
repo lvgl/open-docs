@@ -1,0 +1,103 @@
+---
+title: lv_dcache.h
+description: API reference for lv_dcache.h
+api:
+  functions: [lv_dcache_clean, lv_dcache_invalidate, lv_dcache_clean_invalidate, lv_dcache_get_line_size]
+---
+
+<RelatedHeaders name="lv_dcache_private.h" isPrivate={false} />
+
+<ApiSummary functions={4} />
+
+## Functions
+
+<ApiTabs items={["Getters (1)","Other (3)"]}>
+<ApiTab value="Getters (1)">
+
+<ApiMember kind="function" name="lv_dcache_get_line_size" file="public/dcache/lv_dcache.h" line={62} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/dcache/lv_dcache.h#L62">
+
+### lv_dcache_get_line_size
+
+Get the size of a data cache line.
+
+```c
+uint32_t lv_dcache_get_line_size(void)
+```
+
+**Returns:** `uint32_t` — the line size in bytes, 1 when nothing is cached
+
+
+</ApiMember>
+
+</ApiTab>
+<ApiTab value="Other (3)">
+
+<ApiMember kind="function" name="lv_dcache_clean" file="public/dcache/lv_dcache.h" line={40} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/dcache/lv_dcache.h#L40">
+
+### lv_dcache_clean
+
+Write the dirty data cache lines of a memory range back to memory, so that another bus master reads what the CPU wrote. The lines stay valid.
+
+```c
+void lv_dcache_clean(const void *addr, size_t size)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `addr` | `const void *` | start of the range |
+| `size` | `size_t` | size of the range in bytes |
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_dcache_invalidate" file="public/dcache/lv_dcache.h" line={49} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/dcache/lv_dcache.h#L49">
+
+### lv_dcache_invalidate
+
+Drop the data cache lines of a memory range, so that the CPU reads what another bus master wrote. A line only partly in the range is written back before it is dropped, so what the CPU wrote to the rest of it is kept.
+
+```c
+void lv_dcache_invalidate(void *addr, size_t size)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `addr` | `void *` | start of the range |
+| `size` | `size_t` | size of the range in bytes |
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_dcache_clean_invalidate" file="public/dcache/lv_dcache.h" line={56} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/include/lvgl/dcache/lv_dcache.h#L56">
+
+### lv_dcache_clean_invalidate
+
+Clean, then invalidate the data cache lines of a memory range.
+
+```c
+void lv_dcache_clean_invalidate(void *addr, size_t size)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `addr` | `void *` | start of the range |
+| `size` | `size_t` | size of the range in bytes |
+
+
+</ApiMember>
+
+</ApiTab>
+</ApiTabs>
+## Dependencies
+
+<FileIncludes
+  includes={["lv_types.h"]}
+  includedBy={["lvgl.h"]}
+  transitiveIncludes={["lv_conf_internal.h"]}
+/>

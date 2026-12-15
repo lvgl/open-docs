@@ -21,7 +21,8 @@ api:
 | Member | Type | Description |
 |--------|------|-------------|
 | `image` | <ApiLink name="lv_image_t" /> |  |
-| `frame` | <ApiLink name="lv_image_dsc_t" /> |  |
+| `frame` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | The mapped gstreamer frame, imported. NULL when `aligned_frame` is shown |
+| `retired_frame` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | The previous `frame`, destroyed once the image has left it |
 | `video_info` | `GstVideoInfo` |  |
 | `last_map_info` | `GstMapInfo` |  |
 | `last_buffer` | `GstBuffer *` |  |
@@ -56,7 +57,7 @@ api:
 
 ## Typedefs
 
-<ApiMember kind="typedef" name="lv_gstreamer_t" file="private/widgets/gstreamer/lv_gstreamer_private.h" line={67} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/widgets/gstreamer/lv_gstreamer_private.h#L67">
+<ApiMember kind="typedef" name="lv_gstreamer_t" file="private/widgets/gstreamer/lv_gstreamer_private.h" line={68} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/widgets/gstreamer/lv_gstreamer_private.h#L68">
 
 ### lv_gstreamer_t
 
@@ -69,7 +70,7 @@ typedef struct _lv_gstreamer_t lv_gstreamer_t
 
 ## Macros
 
-<ApiMember kind="macro" name="LV_GSTREAMER_MAX_QUEUED_FRAMES" file="private/widgets/gstreamer/lv_gstreamer_private.h" line={35} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/widgets/gstreamer/lv_gstreamer_private.h#L35">
+<ApiMember kind="macro" name="LV_GSTREAMER_MAX_QUEUED_FRAMES" file="private/widgets/gstreamer/lv_gstreamer_private.h" line={35} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/widgets/gstreamer/lv_gstreamer_private.h#L35">
 
 ### LV_GSTREAMER_MAX_QUEUED_FRAMES
 
@@ -84,7 +85,7 @@ How many decoded frames may wait to be displayed. Only the newest one is ever sh
 
 ## Variables
 
-<ApiMember kind="variable" name="lv_gstreamer_class" file="private/widgets/gstreamer/lv_gstreamer_private.h" line={69} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/widgets/gstreamer/lv_gstreamer_private.h#L69">
+<ApiMember kind="variable" name="lv_gstreamer_class" file="private/widgets/gstreamer/lv_gstreamer_private.h" line={70} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/widgets/gstreamer/lv_gstreamer_private.h#L70">
 
 ### lv_gstreamer_class
 

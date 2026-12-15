@@ -2,7 +2,7 @@
 title: lv_draw_nanovg.h
 description: API reference for lv_draw_nanovg.h
 api:
-  functions: [lv_draw_nanovg_init, lv_draw_nanovg_get_draw_buf_handlers]
+  functions: [lv_draw_nanovg_init, lv_draw_nanovg_buf_get_texture]
 ---
 
 <RelatedHeaders name="lv_draw_nanovg_private.h" isPrivate={false} />
@@ -14,13 +14,23 @@ api:
 <ApiTabs items={["Getters (1)","Other (1)"]}>
 <ApiTab value="Getters (1)">
 
-<ApiMember kind="function" name="lv_draw_nanovg_get_draw_buf_handlers" file="private/draw/nanovg/lv_draw_nanovg.h" line={38} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_draw_nanovg.h#L38">
+<ApiMember kind="function" name="lv_draw_nanovg_buf_get_texture" file="private/draw/nanovg/lv_draw_nanovg.h" line={45} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_draw_nanovg.h#L45">
 
-### lv_draw_nanovg_get_draw_buf_handlers
+### lv_draw_nanovg_buf_get_texture
+
+Get the OpenGL texture holding a NanoVG draw buffer's pixels, e.g. to show a display's buffer. NanoVG's queued drawing is done when this returns. The texture's first row is the buffer's last row. The caller may change the bound framebuffer.
 
 ```c
-const lv_draw_buf_handlers_t * lv_draw_nanovg_get_draw_buf_handlers(void)
+unsigned int lv_draw_nanovg_buf_get_texture(const lv_draw_buf_t *buf)
 ```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `buf` | <ApiLink name="lv_draw_buf_t" display="const lv_draw_buf_t *" /> | a draw buffer |
+
+**Returns:** `unsigned int` — the texture, or 0 if the buffer has none (CPU memory or not a NanoVG buffer)
 
 
 </ApiMember>
@@ -28,7 +38,7 @@ const lv_draw_buf_handlers_t * lv_draw_nanovg_get_draw_buf_handlers(void)
 </ApiTab>
 <ApiTab value="Other (1)">
 
-<ApiMember kind="function" name="lv_draw_nanovg_init" file="private/draw/nanovg/lv_draw_nanovg.h" line={36} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_draw_nanovg.h#L36">
+<ApiMember kind="function" name="lv_draw_nanovg_init" file="private/draw/nanovg/lv_draw_nanovg.h" line={36} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_draw_nanovg.h#L36">
 
 ### lv_draw_nanovg_init
 

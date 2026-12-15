@@ -9,21 +9,23 @@ api:
 
 ## Functions
 
-<ApiMember kind="function" name="lv_draw_buf_convert_premultiply" file="private/draw/convert/lv_draw_buf_convert.h" line={31} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/convert/lv_draw_buf_convert.h#L31">
+<ApiMember kind="function" name="lv_draw_buf_convert_premultiply" file="private/draw/convert/lv_draw_buf_convert.h" line={33} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/convert/lv_draw_buf_convert.h#L33">
 
 ### lv_draw_buf_convert_premultiply
 
-Convert draw_buf to premultiplied format
+Premultiply the colors of a mapped buffer with their alpha: the palette of an indexed format, the pixels of the others. For RGB565A8 the mapping must start at row 0 and cover every row, as the alpha plane follows them.
 
 ```c
-lv_result_t lv_draw_buf_convert_premultiply(lv_draw_buf_t *draw_buf)
+lv_result_t lv_draw_buf_convert_premultiply(const lv_draw_buf_mapping_t *mapping)
 ```
 
 <span className="sr-only">Parameters</span>
 
 | Name | Type | Description |
 |------|------|-------------|
-| `draw_buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | pointer to a draw buf |
+| `mapping` | <ApiLink name="lv_draw_buf_mapping_t" display="const lv_draw_buf_mapping_t *" /> | a RW mapping of the buffer |
+
+**Returns:** <ApiLink name="lv_result_t" /> — LV_RESULT_OK, or LV_RESULT_INVALID if the color format can't be premultiplied
 
 
 </ApiMember>

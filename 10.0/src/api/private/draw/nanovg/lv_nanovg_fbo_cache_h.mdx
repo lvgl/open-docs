@@ -2,41 +2,18 @@
 title: lv_nanovg_fbo_cache.h
 description: API reference for lv_nanovg_fbo_cache.h
 api:
-  functions: [lv_nanovg_fbo_cache_init, lv_nanovg_fbo_cache_deinit, lv_nanovg_fbo_cache_get, lv_nanovg_fbo_cache_release, lv_nanovg_fbo_cache_entry_to_fb, lv_nanovg_fbo_cache_set_drawn, lv_nanovg_fbo_cache_is_drawn]
+  functions: [lv_nanovg_fbo_cache_init, lv_nanovg_fbo_cache_deinit, lv_nanovg_fbo_cache_get, lv_nanovg_fbo_cache_release, lv_nanovg_fbo_cache_entry_to_fb]
   typedefs: [lv_nanovg_fbo_t]
 ---
 
-<ApiSummary functions={7} typedefs={1} />
+<ApiSummary functions={5} typedefs={1} />
 
 ## Functions
 
-<ApiTabs items={["Setters (1)","Getters (1)","Other (5)"]}>
-<ApiTab value="Setters (1)">
-
-<ApiMember kind="function" name="lv_nanovg_fbo_cache_set_drawn" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={82} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_fbo_cache.h#L82">
-
-### lv_nanovg_fbo_cache_set_drawn
-
-Set whether NanoVG has drawn into the FBO.
-
-```c
-void lv_nanovg_fbo_cache_set_drawn(lv_nanovg_fbo_t *fbo, bool drawn)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `fbo` | <ApiLink name="lv_nanovg_fbo_t" display="lv_nanovg_fbo_t *" /> | the framebuffer |
-| `drawn` | `bool` | true if NanoVG has drawn into it |
-
-
-</ApiMember>
-
-</ApiTab>
+<ApiTabs items={["Getters (1)","Other (4)"]}>
 <ApiTab value="Getters (1)">
 
-<ApiMember kind="function" name="lv_nanovg_fbo_cache_get" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={60} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_fbo_cache.h#L60">
+<ApiMember kind="function" name="lv_nanovg_fbo_cache_get" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={60} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_fbo_cache.h#L60">
 
 ### lv_nanovg_fbo_cache_get
 
@@ -62,9 +39,9 @@ lv_nanovg_fbo_t * lv_nanovg_fbo_cache_get(struct _lv_draw_nanovg_unit_t *u, int 
 </ApiMember>
 
 </ApiTab>
-<ApiTab value="Other (5)">
+<ApiTab value="Other (4)">
 
-<ApiMember kind="function" name="lv_nanovg_fbo_cache_init" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={43} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_fbo_cache.h#L43">
+<ApiMember kind="function" name="lv_nanovg_fbo_cache_init" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={43} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_fbo_cache.h#L43">
 
 ### lv_nanovg_fbo_cache_init
 
@@ -83,7 +60,7 @@ void lv_nanovg_fbo_cache_init(struct _lv_draw_nanovg_unit_t *u)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_nanovg_fbo_cache_deinit" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={49} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_fbo_cache.h#L49">
+<ApiMember kind="function" name="lv_nanovg_fbo_cache_deinit" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={49} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_fbo_cache.h#L49">
 
 ### lv_nanovg_fbo_cache_deinit
 
@@ -102,7 +79,7 @@ void lv_nanovg_fbo_cache_deinit(struct _lv_draw_nanovg_unit_t *u)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_nanovg_fbo_cache_release" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={68} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_fbo_cache.h#L68">
+<ApiMember kind="function" name="lv_nanovg_fbo_cache_release" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={68} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_fbo_cache.h#L68">
 
 ### lv_nanovg_fbo_cache_release
 
@@ -122,7 +99,7 @@ void lv_nanovg_fbo_cache_release(struct _lv_draw_nanovg_unit_t *u, lv_nanovg_fbo
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_nanovg_fbo_cache_entry_to_fb" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={75} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_fbo_cache.h#L75">
+<ApiMember kind="function" name="lv_nanovg_fbo_cache_entry_to_fb" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={75} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_fbo_cache.h#L75">
 
 ### lv_nanovg_fbo_cache_entry_to_fb
 
@@ -143,32 +120,11 @@ struct NVGLUframebuffer * lv_nanovg_fbo_cache_entry_to_fb(lv_nanovg_fbo_t *fbo)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_nanovg_fbo_cache_is_drawn" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={89} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_fbo_cache.h#L89">
-
-### lv_nanovg_fbo_cache_is_drawn
-
-Check whether NanoVG has drawn into the FBO.
-
-```c
-bool lv_nanovg_fbo_cache_is_drawn(const lv_nanovg_fbo_t *fbo)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `fbo` | <ApiLink name="lv_nanovg_fbo_t" display="const lv_nanovg_fbo_t *" /> | the framebuffer |
-
-**Returns:** `bool` — true if NanoVG has drawn into it
-
-
-</ApiMember>
-
 </ApiTab>
 </ApiTabs>
 ## Typedefs
 
-<ApiMember kind="typedef" name="lv_nanovg_fbo_t" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={33} url="https://github.com/lvgl/lvgl/tree/d403cb9014fa8812cf890880a255cadae77f5ddb/src/draw/nanovg/lv_nanovg_fbo_cache.h#L33">
+<ApiMember kind="typedef" name="lv_nanovg_fbo_t" file="private/draw/nanovg/lv_nanovg_fbo_cache.h" line={33} url="https://github.com/lvgl/lvgl/tree/dd62fb510373da980eb643d179150d2af959fed8/src/draw/nanovg/lv_nanovg_fbo_cache.h#L33">
 
 ### lv_nanovg_fbo_t
 
@@ -181,12 +137,11 @@ A framebuffer checked out of the pool. Owned by the pool, not the caller.
 
 </ApiMember>
 
-<TypeUsedBy name="lv_nanovg_fbo_t" count={4}>
+<TypeUsedBy name="lv_nanovg_fbo_t" count={3}>
 
+- `lv_draw_nanovg_bind_framebuffer` — param `fbo`
 - `lv_nanovg_fbo_cache_release` — param `fbo`
 - `lv_nanovg_fbo_cache_entry_to_fb` — param `fbo`
-- `lv_nanovg_fbo_cache_set_drawn` — param `fbo`
-- `lv_nanovg_fbo_cache_is_drawn` — param `fbo`
 
 </TypeUsedBy>
 
@@ -194,5 +149,5 @@ A framebuffer checked out of the pool. Owned by the pool, not the caller.
 
 <FileIncludes
   includes={["lvgl_public.h"]}
-  includedBy={["lvgl_private.h"]}
+  includedBy={["lv_draw_nanovg_private.h", "lvgl_private.h"]}
 />
