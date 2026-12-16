@@ -1,4 +1,4 @@
-```xml title="examples/styles/lv_example_style_outline.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/styles/lv_example_style_outline.xml"
+```xml title="examples/styles/lv_example_style_outline.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/styles/lv_example_style_outline.xml"
 <!--
  @title Outline
  @brief Add a focus-style ring that sits outside the card and ignores layout.
@@ -21,7 +21,7 @@
 			bg_color="0xffffff"
 			border_width="1"
 			border_color="0xe2e8f0"
-			outline_color="#accent"
+			outline_color="{accent}"
 			outline_width="3"
 			outline_pad="6"
 		/>

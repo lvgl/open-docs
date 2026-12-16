@@ -1,4 +1,4 @@
-```xml title="examples/widgets/label/lv_example_label_recolor.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/label/lv_example_label_recolor.xml"
+```xml title="examples/widgets/label/lv_example_label_recolor.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/label/lv_example_label_recolor.xml"
 <!--
  @title Label text recolor
  @brief Recolor individual words via inline color tags.
@@ -10,10 +10,11 @@
 <screen>
 	<view>
 		<!-- 💡 Adjust inline #RRGGBB segments to recolor different words and ranges in one label. -->
-		<!-- Recolor-enabled label using inline #RRGGBB color commands -->
 		<lv_label
 			name="label"
 			align="center"
+			width="90%"
+			style_text_align="center"
 			recolor="true"
 			text="Write a #ff0000 red# word, a #00a000 green# word, and a #0000ff blue# word."
 		/>

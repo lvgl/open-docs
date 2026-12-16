@@ -1,11 +1,11 @@
-```xml title="examples/widgets/label/lv_example_label_bind_text.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/label/lv_example_label_bind_text.xml"
+```xml title="examples/widgets/label/lv_example_label_bind_text.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/label/lv_example_label_bind_text.xml"
 <!--
  @title Label bind text
  @brief Bind a label to a string subject; buttons rewrite the subject on click.
 
  `subject_text` is a string subject from `examples/xml_project/globals.xml`. The
  label uses `bind_text` to listen for changes. Each button carries a
- `<subject_set_string_event>` child that, on click, writes a fixed value into
+ `<set_subject_event>` child that, on click, writes a fixed value into
  `subject_text` — and the label re-renders automatically.
 -->
 <screen>
@@ -15,11 +15,11 @@
 
 		<lv_button name="button_1" align="center">
 			<lv_label name="label_2" align="center" text="Idle" />
-			<subject_set_string_event subject="subject_text" value="Idle" />
+			<set_subject_event subject="subject_text" value="Idle" />
 		</lv_button>
 		<lv_button name="button_2" align="center" y="50">
 			<lv_label name="label_3" align="center" text="Running" />
-			<subject_set_string_event subject="subject_text" value="Running" />
+			<set_subject_event subject="subject_text" value="Running" />
 		</lv_button>
 	</view>
 </screen>

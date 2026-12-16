@@ -1,15 +1,12 @@
-```xml title="examples/widgets/image/lv_example_image_recolor.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/image/lv_example_image_recolor.xml"
+```xml title="examples/widgets/image/lv_example_image_recolor.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/image/lv_example_image_recolor.xml"
 <!--
  @title Image recolor
- @brief Mix a tint into an image; a slider drives the recolor intensity live via `bind_style_prop`.
+ @brief Mix a tint into an image; a slider drives the recolor intensity.
 
  The image's MAIN part exposes `image_recolor` (the colour to mix in) and
  `image_recolor_opa` (the intensity, 0..255). Here `image_recolor` is set
- statically and `image_recolor_opa` is bound to `subject_opa` through
- `<bind_style_prop>`. Dragging the slider — which is also bound to
- `subject_opa` — rewrites the subject and the binding pushes the new
- intensity into the style, so the image retints in real time without any
- event callback.
+ statically and `image_recolor_opa` follows the `{subject_opa}` expression. The slider
+ writes the same subject, so dragging it retints the image in real time.
 -->
 <screen>
 	<view
@@ -20,9 +17,7 @@
 		style_pad_row="16"
 	>
 		<!-- 💡 Drag the slider; the logo's tint fades in and out as `subject_opa` (0..255) moves. -->
-		<lv_image name="image" src="img_example_lvgl_logo" style_image_recolor-main="0x6366f1">
-			<bind_style_prop prop="image_recolor_opa" selector="main" subject="subject_opa" />
-		</lv_image>
+		<lv_image name="image" src="img_example_lvgl_logo" style_image_recolor="0x6366f1" style_image_recolor_opa="{subject_opa}" />
 
 		<lv_slider name="slider" width="240" min_value="0" max_value="255" bind_value="subject_opa" />
 

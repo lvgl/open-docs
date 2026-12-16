@@ -1,4 +1,4 @@
-```xml title="examples/widgets/textarea/lv_example_textarea_placeholder.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/textarea/lv_example_textarea_placeholder.xml"
+```xml title="examples/widgets/textarea/lv_example_textarea_placeholder.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/textarea/lv_example_textarea_placeholder.xml"
 <!--
  @title Text area placeholder
  @brief Show a hint while the text area is empty.
@@ -20,7 +20,7 @@
 		<lv_textarea name="textarea_1" width="60%" one_line="true" placeholder_text="Search..." />
 
 		<!-- Filled: placeholder is hidden -->
-		<lv_textarea name="textarea_2" width="60%" one_line="true" placeholder_text="Search…" text="Hello world!" />
+		<lv_textarea name="textarea_2" width="60%" one_line="true" placeholder_text="Search..." text="Hello world!" />
 	</view>
 </screen>
 ```

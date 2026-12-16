@@ -1,4 +1,4 @@
-```xml title="examples/xml_project/globals.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/xml_project/globals.xml"
+```xml title="examples/xml_project/globals.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/xml_project/globals.xml"
 <globals>
     <api>
         <!-- Add <enumdefs> here -->
@@ -8,19 +8,16 @@
         <!-- Add <px>, <int>, <color> etc here -->
     </consts>
 
-    <styles>
-        <!-- Add <style> tags here -->
-    </styles>
-
     <subjects>
         <!-- Generic subjects used by the data-binding examples. Each binding
              example reuses these so users don't have to invent new subject
              names per example. -->
-        <int    name="subject_value"  value="50"  min_value="0" max_value="100"/>
-        <int    name="subject_value2" value="20"  min_value="0" max_value="100"/>
+        <int    name="subject_value"  value="50"/>
+        <int    name="subject_value2" value="20"/>
         <int    name="subject_opa"    value="128" min_value="0" max_value="255"/>
         <int    name="subject_index"  value="0"/>
         <int    name="subject_flag"   value="0"/>
+
         <string name="subject_text"   value="Hello"/>
     </subjects>
 
@@ -43,5 +40,9 @@
         <!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
         <bin name="font_example_large" src_path="fonts/Montserrat-Medium.ttf" size="32" bpp="4" as_file="false" />
     </fonts>
+
+    <styles>
+        <!-- Add <style> tags here -->
+    </styles>
 </globals>
 ```

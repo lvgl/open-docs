@@ -4771,6 +4771,12 @@
 },
 {
   "directory": "/home/runner/work/lvgl/emscripten_builder/cmbuild",
+  "command": "/home/runner/work/lvgl/lvgl/emsdk-cache/emsdk-main/upstream/emscripten/emcc -DLV_CONF_PATH=\\\"/home/runner/work/lvgl/emscripten_builder/lvgl/configs/ci/docs/lv_conf_docs.h\\\" -DLV_KCONFIG_IGNORE -DLV_LVGL_H_INCLUDE_SIMPLE -I/home/runner/work/lvgl/emscripten_builder -I/home/runner/work/lvgl/emscripten_builder/lvgl/include/lvgl -isystem /home/runner/work/lvgl/emscripten_builder/lvgl/configs/ci/docs -isystem /home/runner/work/lvgl/emscripten_builder/lvgl/include -isystem /home/runner/work/lvgl/emscripten_builder/lvgl/examples -isystem /home/runner/work/lvgl/emscripten_builder/lvgl -isystem /home/runner/work/lvgl/emscripten_builder/cmbuild/lvgl  -O2 -s USE_SDL=2 -o lvgl/CMakeFiles/lvgl_examples.dir/examples/widgets/label/lv_example_label_text_selection.c.o -c /home/runner/work/lvgl/emscripten_builder/lvgl/examples/widgets/label/lv_example_label_text_selection.c",
+  "file": "/home/runner/work/lvgl/emscripten_builder/lvgl/examples/widgets/label/lv_example_label_text_selection.c",
+  "output": "lvgl/CMakeFiles/lvgl_examples.dir/examples/widgets/label/lv_example_label_text_selection.c.o"
+},
+{
+  "directory": "/home/runner/work/lvgl/emscripten_builder/cmbuild",
   "command": "/home/runner/work/lvgl/lvgl/emsdk-cache/emsdk-main/upstream/emscripten/emcc -DLV_CONF_PATH=\\\"/home/runner/work/lvgl/emscripten_builder/lvgl/configs/ci/docs/lv_conf_docs.h\\\" -DLV_KCONFIG_IGNORE -DLV_LVGL_H_INCLUDE_SIMPLE -I/home/runner/work/lvgl/emscripten_builder -I/home/runner/work/lvgl/emscripten_builder/lvgl/include/lvgl -isystem /home/runner/work/lvgl/emscripten_builder/lvgl/configs/ci/docs -isystem /home/runner/work/lvgl/emscripten_builder/lvgl/include -isystem /home/runner/work/lvgl/emscripten_builder/lvgl/examples -isystem /home/runner/work/lvgl/emscripten_builder/lvgl -isystem /home/runner/work/lvgl/emscripten_builder/cmbuild/lvgl  -O2 -s USE_SDL=2 -o lvgl/CMakeFiles/lvgl_examples.dir/examples/widgets/label/lv_example_label_translation.c.o -c /home/runner/work/lvgl/emscripten_builder/lvgl/examples/widgets/label/lv_example_label_translation.c",
   "file": "/home/runner/work/lvgl/emscripten_builder/lvgl/examples/widgets/label/lv_example_label_translation.c",
   "output": "lvgl/CMakeFiles/lvgl_examples.dir/examples/widgets/label/lv_example_label_translation.c.o"

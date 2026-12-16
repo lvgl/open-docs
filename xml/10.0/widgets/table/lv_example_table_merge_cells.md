@@ -1,4 +1,4 @@
-```xml title="examples/widgets/table/lv_example_table_merge_cells.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/table/lv_example_table_merge_cells.xml"
+```xml title="examples/widgets/table/lv_example_table_merge_cells.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/table/lv_example_table_merge_cells.xml"
 <!--
  @title Table merge cells
  @brief Span a cell across two columns by setting the `merge_right` control flag.
@@ -12,7 +12,7 @@
  overflow the merged cell.
 -->
 <screen>
-	<view >
+	<view>
 		<!-- 💡 Add a third column plus another `merge_right` on the header to span it; without the chain the title stops at column 1. -->
 		<lv_table name="table" align="center">
 			<!-- 2-column table; the header spans both columns via a single merge_right -->

@@ -1,4 +1,4 @@
-```xml title="examples/layouts/flex/lv_example_flex_align.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/layouts/flex/lv_example_flex_align.xml"
+```xml title="examples/layouts/flex/lv_example_flex_align.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/layouts/flex/lv_example_flex_align.xml"
 <!--
  @title Flex align
  @brief Place items along the main and cross axes.
@@ -16,12 +16,10 @@
 		style_flex_track_place="center"
 		style_pad_column="24"
 	>
-		<!-- Items of different heights are spaced evenly on the main axis
-		    (horizontal in case of row flow) and centered on the cross axis
-			(vertical). Try other flex_main_place values: "start", "end", "center",
-			"space_between", "space_around" -->
+		<!-- Items of different heights are centered on both the main axis
+		     (horizontal in case of row flow) and the cross axis (vertical). Try other
+		     style_flex_main_place values: "start", "end", "space_between", "space_around" -->
 
-		<!-- Tall item: a label with a large font -->
 		<lv_button name="button" height="64" width="64">
 			<lv_label name="label" text="64px" align="center" />
 		</lv_button>
@@ -29,7 +27,7 @@
 		<!-- Medium item: a toggle switch -->
 		<lv_switch name="sw" />
 
-		<!-- Another medium item: a checkbox -->
+		<!-- Short item: a checkbox -->
 		<lv_checkbox name="checkbox" text="Check Me!" />
 	</view>
 </screen>

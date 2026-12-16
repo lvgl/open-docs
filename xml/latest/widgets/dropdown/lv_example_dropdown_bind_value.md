@@ -1,10 +1,10 @@
-```xml title="examples/widgets/dropdown/lv_example_dropdown_bind_value.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/dropdown/lv_example_dropdown_bind_value.xml"
+```xml title="examples/widgets/dropdown/lv_example_dropdown_bind_value.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/dropdown/lv_example_dropdown_bind_value.xml"
 <!--
  @title Dropdown bind value
  @brief Dropdown bound to a subject; a button jumps it programmatically.
 
  The dropdown's `bind_value` is wired to `subject_index`. A "Pick Cherry" button uses
- `subject_set_int_event` to write `2` into the subject on click — the dropdown
+ `<set_subject_event>` to write `2` into the subject on click — the dropdown
  picks up the change and updates the selection without any direct call into
  the dropdown widget.
 -->
@@ -17,7 +17,7 @@
 
 		<lv_button name="button">
 			<lv_label name="label_2" align="center" text="Pick Cherry" />
-			<subject_set_int_event subject="subject_index" value="2" />
+			<set_subject_event subject="subject_index" value="2" />
 		</lv_button>
 	</view>
 </screen>

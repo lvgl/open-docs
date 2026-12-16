@@ -11,8 +11,8 @@ An `lv_style_t` holds a set of property values (color, padding, border, font, an
 <LvglExampleBrief>Style the arc's ring and indicator into a modern progress dial.</LvglExampleBrief>
 
 `arc_width` and `arc_rounded="true"` give both parts a thick, round-capped
-stroke. On `selector="main"` `arc_color` is a light neutral track; on
-`selector="indicator"` it is the accent, so the same three properties
+stroke. Both parts use the same accent `arc_color`, but `arc_opa="20%"` on
+`selector="main"` fades the track, so a few properties
 produce a clean circular-progress look.
 
 <LvglExample name="lv_example_style_arc" path="styles/lv_example_style_arc" />
@@ -33,7 +33,7 @@ bottom, so most of the card is transition rather than flat color.
 <LvglExampleBrief>Frost the text sitting behind a translucent card.</LvglExampleBrief>
 
 A paragraph fills the screen and the glass card is centered over its
-middle. The card's `blur_backdrop="true"` with `blur_radius="14"` blurs
+middle. The card's `blur_backdrop="true"` with `blur_radius="18"` blurs
 only what is behind it, and `bg_opa="40%"` keeps the card translucent so
 the blurred text shows through — sharp text around it, soft text under it.
 
@@ -52,10 +52,12 @@ and the border follows them.
 
 ## Drop shadow
 
-Unlike `shadow_*` (always a rectangle), `drop_shadow_*` blurs the actual
-shape of the part. Added to `LV_PART_INDICATOR`, the active arc gets a
-red shadow with `drop_shadow_radius = 16` and an offset of (5, 10) that
-follows the curve. `drop_shadow_*` has no XML attribute yet, so this is C.
+<LvglExampleBrief>Blur the indicator's actual shape into a colored, offset shadow.</LvglExampleBrief>
+
+Unlike `shadow_*`, which is always a rectangle, `drop_shadow_*` blurs the
+real shape of the part. On `selector="indicator"` the arc's active band
+gets a red shadow: `drop_shadow_radius="16"` softens it and
+`drop_shadow_offset_x`/`drop_shadow_offset_y` push it off the curve it traces.
 
 <LvglExample name="lv_example_style_drop_shadow" path="styles/lv_example_style_drop_shadow" />
 
@@ -102,23 +104,24 @@ reports the missing feature instead.
 
 <LvglExample name="lv_example_style_gradient_radial" path="styles/lv_example_style_gradient_radial" />
 
-## Image recolor and rotation
+## Image recolor
 
-<LvglExampleBrief>Tint and rotate an image purely through style properties.</LvglExampleBrief>
+<LvglExampleBrief>Tint and frame an image purely through style properties.</LvglExampleBrief>
 
 `image_recolor` with `image_recolor_opa="50%"` mixes a blue tint into the
-bitmap without touching the source, and `transform_rotation="300"` turns
-the widget 30° (the unit is 0.1°). The `radius`, `bg_color`, and `border_*`
-on the same style transform together with the image.
+bitmap without touching the source, and the `radius`, `bg_color`, and
+`border_*` on the same style put a frame around it.
 
 <LvglExample name="lv_example_style_image" path="styles/lv_example_style_image" />
 
 ## Line stroke
 
-`line_color` and `line_width` set the stroke and `line_rounded` rounds
-the end caps and vertices so the bends look smooth instead of mitred.
-The point array is fixed; only the stroke style changes the look. Line
-points are a C `lv_point_precise_t` array, which is why this is C.
+<LvglExampleBrief>Style a polyline's color, thickness, and rounded end caps.</LvglExampleBrief>
+
+`line_color` and `line_width` set the stroke while `line_rounded="true"`
+rounds both the end caps and the vertices, so the bends read as smooth
+curves instead of sharp mitred corners. The point list is fixed — only
+the stroke style changes how the same polyline looks.
 
 <LvglExample name="lv_example_style_line" path="styles/lv_example_style_line" />
 
@@ -139,7 +142,7 @@ styles — and local *state* selectors — have the highest precedence.
 <LvglExampleBrief>Reserve space around one item on top of the layout's own gaps.</LvglExampleBrief>
 
 The row sets `style_pad_column="8"` between chips. The middle chip adds
-`style_margin_left="24"` and `style_margin_right="24"`, so it sits
+`style_margin_left="48"` and `style_margin_right="24"`, so it sits
 visibly further from its neighbors than the 8 px flex gap — margin
 reserves space around a Widget without changing the Widget's size.
 
@@ -176,9 +179,9 @@ rest, so one small style re-themes the card without redefining it.
 <LvglExampleBrief>Fade and geometrically transform a Widget via style properties.</LvglExampleBrief>
 
 Three identical buttons: the first is untouched, the second sets
-`style_opa="128"` (50%), the third also rotates 15° with
-`style_transform_rotation="150"` and scales to 1.25× with
-`style_transform_scale_x/y="320"`. `opa` and the transforms render the
+`style_opa="128"` (50%), the third also rotates 11° with
+`style_transform_rotation="110"` and stretches to 1.64× horizontally with
+`style_transform_scale_x="420"`. `opa` and the transforms render the
 button to a layer first, so its label fades and transforms with it.
 
 <LvglExample name="lv_example_style_opacity_transform" path="styles/lv_example_style_opacity_transform" />
@@ -231,7 +234,7 @@ the same blur becomes an even glow instead.
 
 <LvglExampleBrief>Set a Widget's width and padding; its height follows the content.</LvglExampleBrief>
 
-Both cards share one style but set a different `width` (140 vs 240) and
+Both cards share one style but set a different `width` (140 vs 260) and
 `style_pad_all` (12 vs 28). `height="content"` lets each grow to exactly
 fit its label plus that padding, so the same style yields a tight chip
 and a roomy panel — size comes only from these properties.

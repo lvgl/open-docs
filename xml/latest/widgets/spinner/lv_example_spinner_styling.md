@@ -1,3 +1,26 @@
-```xml title="examples/widgets/spinner/lv_example_spinner_styling.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/spinner/lv_example_spinner_styling.xml"
+```xml title="examples/widgets/spinner/lv_example_spinner_styling.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/spinner/lv_example_spinner_styling.xml"
+<!--
+ @title Spinner styling
+ @brief Style the background ring and the moving arc separately.
 
+ A spinner has the same parts as an arc: `MAIN` is the static background ring and
+ `INDICATOR` is the moving segment. A faint, thin ring with a thicker, rounded accent
+ segment gives the familiar loading look.
+-->
+<screen>
+	<styles>
+		<!-- Background ring: thin and faint -->
+		<style name="style_spinner_main" arc_color="0x6366f1" arc_opa="20%" arc_width="6" />
+		<!-- Moving segment: thicker accent arc with rounded ends -->
+		<style name="style_spinner_indicator" arc_color="0x6366f1" arc_width="12" arc_rounded="true" />
+	</styles>
+
+	<view>
+		<!-- 💡 Change `arc_width` or `arc_color` in either style; the ring and the moving segment restyle independently. -->
+		<lv_spinner name="spinner" width="120" height="120" align="center" anim_duration="1200" arc_sweep="180">
+			<style name="style_spinner_main" selector="main" />
+			<style name="style_spinner_indicator" selector="indicator" />
+		</lv_spinner>
+	</view>
+</screen>
 ```

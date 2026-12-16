@@ -1,4 +1,4 @@
-```xml title="examples/widgets/spinbox/lv_example_spinbox_value.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/spinbox/lv_example_spinbox_value.xml"
+```xml title="examples/widgets/spinbox/lv_example_spinbox_value.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/spinbox/lv_example_spinbox_value.xml"
 <!--
  @title Spinbox value, range, and step
  @brief Pin the initial value, clamp it to a numeric range, and set the per-step delta.
@@ -11,8 +11,8 @@
 -->
 <screen>
 	<view>
-		<!-- 💡 Edit `step` to 5 or 10; each press now changes by that delta until a bound is hit. -->
-		<lv_label text="Use the arrows to change the value" align="center" y="-50" />
+		<!-- 💡 Edit `step` to 5 or 10; each press changes the value by that much until a bound is hit. -->
+		<lv_label name="label" text="Use the arrow keys to change the value" align="center" y="-50" />
 
 		<lv_spinbox
 			name="spinbox"

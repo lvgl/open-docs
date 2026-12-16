@@ -1,4 +1,4 @@
-```xml title="examples/layouts/grid/lv_example_grid_internal_padding.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/layouts/grid/lv_example_grid_internal_padding.xml"
+```xml title="examples/layouts/grid/lv_example_grid_internal_padding.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/layouts/grid/lv_example_grid_internal_padding.xml"
 <!--
  @title Grid internal padding
  @brief Set horizontal and vertical gaps between grid cells.
@@ -21,8 +21,7 @@
 		style_pad_row="8"
 	>
 		<!-- 💡 Adjust style_pad_column and style_pad_row to control column and row gaps independently. -->
-		<!-- pad_column controls horizontal gap, pad_row controls vertical gap. -->
-		<!-- Grid container with explicit row and column gaps -->
+		<!-- style_pad_column controls the horizontal gap, style_pad_row the vertical gap. -->
 		<lv_obj
 			name="container"
 			style_grid_column_dsc_array="50 50 50"

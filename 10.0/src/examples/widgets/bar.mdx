@@ -5,13 +5,12 @@ order: 25
 
 ## Bar bind value with increment buttons
 
-<LvglExampleBrief>Mutate a bound int subject via `subject_increment_event` instead of dragging.</LvglExampleBrief>
+<LvglExampleBrief>Step a bound int subject with +/- buttons and wrap around at the limits.</LvglExampleBrief>
 
-The bar listens to `subject_value`. Each +/- button carries two
-`<subject_increment_event>` children — one on `clicked` and one on
-`long_pressed_repeat` — so a tap nudges by `step` and a hold keeps repeating.
-`min_value`/`max_value` clamp the result and `rollover="true"` wraps around
-once the bound is hit; hold past 100 to see it wrap back to 0.
+The bar listens to `subject_value`. Each +/- button carries two `<set_subject_event>`
+children — one on `clicked` and one on `long_pressed_repeat` — so a tap steps by 5 and
+a hold keeps repeating. The `value` expression adds or subtracts the step, and wraps
+around once the limit is reached: hold + at 100 to see it jump back to 0.
 
 <LvglExample name="lv_example_bar_bind_value" path="widgets/bar/lv_example_bar_bind_value" />
 
@@ -23,7 +22,7 @@ once the bound is hit; hold past 100 to see it wrap back to 0.
 bitmap. Set it on `selector="main"` for the background track and on
 `selector="indicator"` for the filled portion. As the value rises, the indicator
 image is revealed left-to-right, showing cyan segments that transition to yellow
-then red at the high end. Both images are 280×30, matching the bar widget size.
+then red at the high end. Both images are 280×30, about the size of the bar.
 
 <LvglExample name="lv_example_bar_img_indicator" path="widgets/bar/lv_example_bar_img_indicator" />
 

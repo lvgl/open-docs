@@ -1,4 +1,4 @@
-```xml title="examples/layouts/flex/lv_example_flex_new_track.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/layouts/flex/lv_example_flex_new_track.xml"
+```xml title="examples/layouts/flex/lv_example_flex_new_track.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/layouts/flex/lv_example_flex_new_track.xml"
 <!--
  @title Flex new track
  @brief Force an item to start a new wrap row.
@@ -16,8 +16,7 @@
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center">
 		<!-- 💡 Move or remove flex_in_new_track to control exactly where a new row starts. -->
 		<!-- A row-wrap container holds 7 items grouped into 2 tracks.
-		     The sixth item is forced to start in a new tracks -->
-		<!-- Demo container showing explicit new-track start -->
+		     The sixth item is forced to start a new track. -->
 		<lv_obj name="container" flex_flow="row_wrap" width="90%" height="content">
 			<!-- Track 1 -->
 			<lv_label name="label_1" style_bg_color="0x3498db" text="Mon">

@@ -1,4 +1,4 @@
-```xml title="examples/widgets/arc/lv_example_arc_bind_value.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/arc/lv_example_arc_bind_value.xml"
+```xml title="examples/widgets/arc/lv_example_arc_bind_value.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/arc/lv_example_arc_bind_value.xml"
 <!--
  @title Arc bind value
  @brief An arc and a slider co-bound to one subject; moving the slider rotates the arc.
@@ -18,7 +18,7 @@
 	>
 		<!-- 💡 Slide to change `subject_value`; the arc follows because both bind to it. -->
 		<lv_arc name="arc" width="160" height="160" bind_value="subject_value" clickable="false" style_bg_opa-knob="0%">
-			<lv_label align="center" bind_text="subject_value" bind_text-fmt="%d %%" />
+			<lv_label name="label" align="center" bind_text="subject_value" bind_text-fmt="%d %%" />
 		</lv_arc>
 
 		<lv_slider name="slider" width="220" bind_value="subject_value" />

@@ -1,10 +1,10 @@
-```xml title="examples/widgets/image/lv_example_image_inner_align.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/image/lv_example_image_inner_align.xml"
+```xml title="examples/widgets/image/lv_example_image_inner_align.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/image/lv_example_image_inner_align.xml"
 <!--
  @title Image inner align
- @brief When the widget is larger than the image, `inner_align` chooses where it sits.
+ @brief Choose where the image sits when the widget is larger than the image.
 
- Each image widget here has a fixed 140x100 size while `img_example_lvgl_logo` is
- smaller, so the source occupies a fraction of the widget. `inner_align`
+ Each image widget here has a fixed 80x80 size while `img_example_lvgl_logo` is
+ smaller, so the image covers only a part of the widget. `inner_align`
  picks how the image is positioned inside the widget box — `top_left`,
  `center`, `bottom_right` for fixed placement; `contain`, `cover`, `stretch`,
  `tile` for fit modes. A coloured background makes the unused area visible.

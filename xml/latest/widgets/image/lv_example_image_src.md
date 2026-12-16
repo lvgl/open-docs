@@ -1,11 +1,12 @@
-```xml title="examples/widgets/image/lv_example_image_src.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/image/lv_example_image_src.xml"
+```xml title="examples/widgets/image/lv_example_image_src.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/image/lv_example_image_src.xml"
 <!--
  @title Image source
  @brief Display an image registered globally for the project.
 
  `lv_image` paints whatever is set as its `src`.
- In C the image can be a file or a C array.
- In XML the source needs to b set in globals.xml.-->
+ The image is registered by name in
+ `globals.xml`, either compiled in as a C array or loaded from a file.
+-->
 <screen>
 	<view>
 		<!-- 💡 Register another image in `globals.xml` and swap `src` to its name to see a different bitmap. -->

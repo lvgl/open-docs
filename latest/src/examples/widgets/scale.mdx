@@ -62,14 +62,14 @@ text width.
 
 <LvglExample name="lv_example_scale_label_recolor" path="widgets/scale/lv_example_scale_label_recolor" />
 
-## Scale linear modes
+## Scale modes
 
-<LvglExampleBrief>Horizontal and vertical scales, ticks on either side of the rail.</LvglExampleBrief>
+<LvglExampleBrief>Compare the horizontal, vertical, and round scale modes.</LvglExampleBrief>
 
 Linear scales come in four flavours: `horizontal_top` / `horizontal_bottom`
 lay the rail across and put ticks above or below it; `vertical_left` /
-`vertical_right` rotate the same idea 90°. The four scales below share the
-same tick count and value range so the only visible difference is layout.
+`vertical_right` rotate the same idea 90°. `round_inner` / `round_outer`
+draw the ticks inside or outside of an arc. All six scales share the same tick count and value range so the only visible difference is layout.
 
 <LvglExample name="lv_example_scale_modes" path="widgets/scale/lv_example_scale_modes" />
 
@@ -112,7 +112,7 @@ numeric labels. Keep the indicator line thicker than items to make
 major/minor visually distinguishable.
 
 The major-tick labels can also be rotated by the indicator's
-`transform_rotation` style — `style_transform_rotation-indicator="300"`
+`transform_rotation` style — `transform_rotation="300"`
 (units of 0.1°, so 300 = 30°) tilts every label by 30°. Use this when
 dense labels would otherwise overlap.
 

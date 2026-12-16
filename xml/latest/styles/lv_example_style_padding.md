@@ -1,4 +1,4 @@
-```xml title="examples/styles/lv_example_style_padding.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/styles/lv_example_style_padding.xml"
+```xml title="examples/styles/lv_example_style_padding.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/styles/lv_example_style_padding.xml"
 <!--
  @title Padding
  @brief Inset a Widget's content per side with the directional pad_* properties.
@@ -14,14 +14,14 @@
 	</consts>
 	<styles>
 		<!-- Block that fills the padded content area -->
-		<style name="style_block" radius="10" bg_opa="100%" bg_color="#accent" />
+		<style name="style_block" radius="10" bg_opa="100%" bg_color="{accent}" />
 	</styles>
 
 	<view flex_flow="row" style_flex_track_place="center" style_flex_main_place="space_evenly">
 		<!-- 💡 Edit each card's `style_pad_*`; the accent block tracks the shrinking content area. -->
 
 		<lv_obj
-			name="container_2"
+			name="container_1"
 			width="120"
 			height="120"
 			style_pad_top="26"
@@ -29,13 +29,13 @@
 			style_pad_right="8"
 			style_pad_bottom="8"
 		>
-			<lv_obj name="container_3" width="100%" height="100%">
+			<lv_obj name="container_2" width="100%" height="100%">
 				<style name="style_block" />
 			</lv_obj>
 		</lv_obj>
 
-		<lv_obj name="container_4" width="120" height="120" style_pad_all="18">
-			<lv_obj name="container_5" width="100%" height="100%">
+		<lv_obj name="container_3" width="120" height="120" style_pad_all="18">
+			<lv_obj name="container_4" width="100%" height="100%">
 				<style name="style_block" />
 			</lv_obj>
 		</lv_obj>

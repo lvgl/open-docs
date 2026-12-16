@@ -1,4 +1,4 @@
-```xml title="examples/widgets/led/lv_example_led_styling.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/led/lv_example_led_styling.xml"
+```xml title="examples/widgets/led/lv_example_led_styling.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/led/lv_example_led_styling.xml"
 <!--
  @title LED styling
  @brief Push the LED past its color attribute with border, outline, shadow, and shape.
@@ -6,7 +6,7 @@
  The color attribute drives the base lit look, but the LED is still a base widget so
  the border / outline / shadow / radius stack all apply. The first LED keeps the round
  default with a ring outline + glow; the second uses a small radius to render as a
- square indicator with a hard border instead.
+ square indicator with a hard border; the third is dimmed and has a wider ring.
 -->
 <screen>
 	<view flex_flow="row" style_flex_main_place="space_evenly" style_flex_cross_place="center" style_flex_track_place="center">

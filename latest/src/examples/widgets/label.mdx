@@ -9,14 +9,14 @@ order: 80
 
 `subject_text` is a string subject from `examples/xml_project/globals.xml`. The
 label uses `bind_text` to listen for changes. Each button carries a
-`<subject_set_string_event>` child that, on click, writes a fixed value into
+`<set_subject_event>` child that, on click, writes a fixed value into
 `subject_text` — and the label re-renders automatically.
 
 <LvglExample name="lv_example_label_bind_text" path="widgets/label/lv_example_label_bind_text" />
 
 ## Label long modes
 
-<LvglExampleBrief>Show every long_mode behavior side by side.</LvglExampleBrief>
+<LvglExampleBrief>Compare every long_mode behavior.</LvglExampleBrief>
 
 Five labels share the same width but use different long_mode values: wrap, dots, scroll,
 scroll_circular, and clip. Each label is colored differently and contains text that does
@@ -39,8 +39,7 @@ label widgets.
 <LvglExampleBrief>Insert explicit line breaks into a label's text.</LvglExampleBrief>
 
 In XML attributes the &#10; entity produces a newline; using two of them in a row leaves
-a blank line between paragraphs. The second label demonstrates that the text attribute
-also accepts plain text with no escaping for normal characters.
+a blank line between paragraphs. The second label is a plain single-line text for comparison.
 
 <LvglExample name="lv_example_label_set_text_newline" path="widgets/label/lv_example_label_set_text_newline" />
 
@@ -65,6 +64,16 @@ the label is wider than its text or contains line breaks, so each label is given
 explicit width that exceeds the longest line.
 
 <LvglExample name="lv_example_label_text_align" path="widgets/label/lv_example_label_text_align" />
+
+## Label text selection range
+
+<LvglExampleBrief>Highlight a substring inside a label.</LvglExampleBrief>
+
+text_selection_start and text_selection_end take character indices and visually highlight
+the range between them, useful for showing selected or marked-up text. The example
+highlights characters 11..16 of the label content.
+
+<LvglExample name="lv_example_label_text_selection" path="widgets/label/lv_example_label_text_selection" />
 
 ## Label with translation tag
 

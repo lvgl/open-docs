@@ -1,17 +1,15 @@
-```xml title="examples/widgets/keyboard/lv_example_keyboard_textarea.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/keyboard/lv_example_keyboard_textarea.xml"
+```xml title="examples/widgets/keyboard/lv_example_keyboard_textarea.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/keyboard/lv_example_keyboard_textarea.xml"
 <!--
  @title Keyboard with text area
  @brief Pair a keyboard with a textarea so typed keys land in the field.
 
- The keyboard and the textarea sit on the same screen; LVGL's default focus
- group routes key presses to whichever input widget currently holds focus
- (here the textarea is the only one). In runtime code you'd usually call
- `lv_keyboard_set_textarea(kb, ta)` to pin the link explicitly, but for a
- single textarea on a screen the default group is sufficient.
+ The keyboard's `textarea` attribute takes the name of the text area to write to. The
+ text area has to be created before the keyboard, so it comes first. With several text
+ areas, switch the target when another one is focused.
 -->
 <screen>
 	<view>
-		<!-- 💡 Tap the textarea to focus it, then type — the keyboard writes into the focused input. -->
+		<!-- 💡 Type on the keyboard — the keys land in the text area set by `textarea`. -->
 		<lv_textarea
 			name="textarea"
 			align="top_mid"

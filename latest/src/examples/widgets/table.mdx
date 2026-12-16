@@ -62,7 +62,7 @@ fits the widget's height, the table becomes scrollable.
 
 The table itself handles scrolling — when its `height` is smaller than
 the height needed to draw all rows, the rest are reachable by dragging.
-With `height="LV_SIZE_CONTENT"` (the default), the table grows to fit
+With `height="content"` (the default), the table grows to fit
 every row and the parent decides if it scrolls. Here we fix the height
 so the bottom rows are off-screen and the user has to scroll the table
 itself.
@@ -90,10 +90,8 @@ the row count along with elapsed time and bytes used.
 
 Table has two relevant parts: `MAIN` (the background and overall frame)
 and `ITEMS` (each cell — borders, padding, text). Attaching a named
-`style_items` style covers every cell uniformly. To make the header row
-stand out, attach a second style with `selector="items"` and the
-row-specific state — but XML doesn't yet have a per-row selector; instead
-set the header row's cell `ctrl` flags or restyle in code.
+`style_items` style covers every cell uniformly. Both styles are attached
+with a `selector` that names the part.
 
 <LvglExample name="lv_example_table_styling" path="widgets/table/lv_example_table_styling" />
 

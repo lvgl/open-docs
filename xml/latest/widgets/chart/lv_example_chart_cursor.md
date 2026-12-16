@@ -1,19 +1,17 @@
-```xml title="examples/widgets/chart/lv_example_chart_cursor.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/chart/lv_example_chart_cursor.xml"
+```xml title="examples/widgets/chart/lv_example_chart_cursor.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/chart/lv_example_chart_cursor.xml"
 <!--
  @title Chart cursor
- @brief A cross-hair cursor pinned to a specific (X, Y) location on the chart.
+ @brief A horizontal guide line pinned to a specific position on the chart.
 
- `<lv_chart-cursor>` adds a cursor overlay to a chart. `dir` chooses which
- lines extend from the cursor point (`all` draws a full cross-hair; `hor`,
- `ver`, `left`, `right`, `top`, `bottom` for partial guides). `pos_x`/`pos_y`
- place it in chart value coordinates, so a position of `60, 70` lines up
- with the 60th X step and the 70-on-the-Y-axis grid line. A typical use is
- highlighting "today" on a time-series, or marking a threshold without
- baking the line into the series.
+ `<lv_chart-cursor>` adds a cursor overlay to a chart. `dir` chooses which lines extend
+ from the cursor point: `hor` draws the horizontal guide used here, `all` a full
+ cross-hair, and `ver`, `left`, `right`, `top`, `bottom` the other partial guides.
+ `pos_x`/`pos_y` place the point in pixels, relative to the chart. A typical use is
+ marking a threshold without adding it to the series.
 -->
 <screen>
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="16">
-		<!-- 💡 Tweak `pos_x`/`pos_y` or `dir` to see how the cross-hair lines hug the cursor point. -->
+		<!-- 💡 Tweak `pos_x`/`pos_y` or `dir` to see how the guide lines follow the cursor point. -->
 		<lv_chart name="chart" width="90%" height="180" type="line" point_count="8">
 			<lv_chart-series color="0x6366f1" axis="primary_y" values="10 35 25 55 40 70 60 85" />
 			<lv_chart-axis axis="primary_y" min_value="0" max_value="100" />

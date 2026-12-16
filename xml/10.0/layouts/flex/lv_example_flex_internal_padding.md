@@ -1,4 +1,4 @@
-```xml title="examples/layouts/flex/lv_example_flex_internal_padding.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/layouts/flex/lv_example_flex_internal_padding.xml"
+```xml title="examples/layouts/flex/lv_example_flex_internal_padding.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/layouts/flex/lv_example_flex_internal_padding.xml"
 <!--
  @title Flex internal padding
  @brief Set horizontal and vertical gaps between flex items.
@@ -16,9 +16,8 @@
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="10">
 		<!-- 💡 Adjust style_pad_column and style_pad_row to compare horizontal and vertical gaps between wrapped items. -->
 		<!-- style_pad_column controls horizontal gap between items in a row.
-		     style_pad_row would control the vertical gap between rows when wrapping.
+		     style_pad_row controls the vertical gap between the wrapped rows.
 		     Try changing style_pad_column to 0 or 20 to see the effect. -->
-		<!-- Demo container with row/column gaps -->
 		<lv_obj name="container"
 			flex_flow="row_wrap"
 			style_pad_column="10"

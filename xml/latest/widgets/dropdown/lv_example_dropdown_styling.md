@@ -1,10 +1,10 @@
-```xml title="examples/widgets/dropdown/lv_example_dropdown_styling.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/dropdown/lv_example_dropdown_styling.xml"
+```xml title="examples/widgets/dropdown/lv_example_dropdown_styling.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/dropdown/lv_example_dropdown_styling.xml"
 <!--
  @title Dropdown styling
  @brief Style the dropdown button (MAIN) with rounded corners and a focused border.
 
- The dropdown's primary surface is MAIN (the button users tap). Local `style_*` props
- give it a card-like rounded look with padding and a custom border. A `focused` state
+ The dropdown's primary surface is MAIN (the button users tap). A named style
+ gives it a card-like rounded look with padding and a custom border. A `focused` state
  style applied to MAIN brightens the border ring when the dropdown receives focus, so
  the example also demonstrates a state-specific style on a non-button widget.
 -->

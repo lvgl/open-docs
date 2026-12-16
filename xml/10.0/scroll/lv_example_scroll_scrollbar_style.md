@@ -1,4 +1,4 @@
-```xml title="examples/scroll/lv_example_scroll_scrollbar_style.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/scroll/lv_example_scroll_scrollbar_style.xml"
+```xml title="examples/scroll/lv_example_scroll_scrollbar_style.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/scroll/lv_example_scroll_scrollbar_style.xml"
 <!--
  @title Styling the scrollbar
  @brief Restyle the SCROLLBAR part into a thick, rounded, coloured bar.
@@ -15,11 +15,11 @@
 	</consts>
 	<styles>
 		<!-- The scrollbar part: thick rounded accent bar inset from the edge -->
-		<style name="style_scrollbar" width="10" radius="5" bg_color="#accent" bg_opa="100%" pad_right="4" pad_top="4" />
+		<style name="style_scrollbar" width="10" radius="5" bg_color="{accent}" bg_opa="100%" pad_right="4" pad_top="4" />
 	</styles>
 
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="12">
-		<!-- 💡 Drag the panel — the wide blue rounded bar is the styled `scrollbar` part. -->
+		<!-- 💡 Drag the panel — the wide purple rounded bar is the styled `scrollbar` part. -->
 		<lv_obj name="container" width="240" height="160" flex_flow="column" style_pad_row="8" scrollbar_mode="on">
 			<style name="style_scrollbar" selector="scrollbar" />
 			<lv_button name="button_1" width="100%"><lv_label name="label_1" align="center" text="Row 1" /></lv_button>

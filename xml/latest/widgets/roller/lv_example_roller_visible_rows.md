@@ -1,4 +1,4 @@
-```xml title="examples/widgets/roller/lv_example_roller_visible_rows.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/roller/lv_example_roller_visible_rows.xml"
+```xml title="examples/widgets/roller/lv_example_roller_visible_rows.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/roller/lv_example_roller_visible_rows.xml"
 <!--
  @title Roller visible row count
  @brief Tune how many list items the roller shows at once.
@@ -6,7 +6,7 @@
  `visible_row_count` determines the height of the roller in *items*, not
  pixels — the widget computes its own pixel height from the current font and
  line spacing. A short roller (3 rows) feels compact for a yes/no pick;
- a tall one (7 rows) shows more context but takes more screen real estate.
+ a taller one (5 rows) shows more context but takes more screen real estate.
 -->
 <screen>
 	<view

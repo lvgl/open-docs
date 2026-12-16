@@ -1,4 +1,4 @@
-```xml title="examples/layouts/grid/lv_example_grid_descriptors.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/layouts/grid/lv_example_grid_descriptors.xml"
+```xml title="examples/layouts/grid/lv_example_grid_descriptors.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/layouts/grid/lv_example_grid_descriptors.xml"
 <!--
  @title Grid descriptors
  @brief Define fixed-size column and row tracks.
@@ -11,12 +11,11 @@
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center">
 		<!-- 💡 Adjust style_grid_column_dsc_array and style_grid_row_dsc_array to change fixed track sizes. -->
 		<!-- Define 3 columns and 2 rows with fixed pixel sizes. -->
-		<!-- Main grid container with fixed descriptors -->
 		<lv_obj name="container"
 			style_grid_column_dsc_array="70 70 70"
 			style_grid_row_dsc_array="44 44"
 			style_layout="grid"
-			width="400"
+			width="280"
 			height="content"
 		>
 			<!-- Row 0 cells -->

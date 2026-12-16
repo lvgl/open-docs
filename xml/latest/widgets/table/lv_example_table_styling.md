@@ -1,14 +1,12 @@
-```xml title="examples/widgets/table/lv_example_table_styling.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/table/lv_example_table_styling.xml"
+```xml title="examples/widgets/table/lv_example_table_styling.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/table/lv_example_table_styling.xml"
 <!--
  @title Table styling
  @brief Style the table background and the per-cell appearance.
 
  Table has two relevant parts: `MAIN` (the background and overall frame)
  and `ITEMS` (each cell — borders, padding, text). Attaching a named
- `style_items` style covers every cell uniformly. To make the header row
- stand out, attach a second style with `selector="items"` and the
- row-specific state — but XML doesn't yet have a per-row selector; instead
- set the header row's cell `ctrl` flags or restyle in code.
+ `style_items` style covers every cell uniformly. Both styles are attached
+ with a `selector` that names the part.
 -->
 <screen>
 	<styles>

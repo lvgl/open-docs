@@ -1,10 +1,10 @@
-```xml title="examples/widgets/image/lv_example_image_transformations.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/image/lv_example_image_transformations.xml"
+```xml title="examples/widgets/image/lv_example_image_transformations.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/image/lv_example_image_transformations.xml"
 <!--
  @title Image transformations
  @brief Rotate and scale a single image source by setting widget attributes.
 
  `rotation` is in *tenths of a degree*, so `450` means 45°. `scale_x`/
- `scale_y` use 100 = original (so `160` is 1.6×). `pivot_x`/`pivot_y` move
+ `scale_y` use 256 = original (so `160` is about 0.63×). `pivot_x`/`pivot_y` move
  the rotation/scale anchor; defaults centre on the image. All three copies
  share the same registered `img_example_lvgl_logo` source — the transforms happen
  at render time, no extra image variants needed.

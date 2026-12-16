@@ -42,8 +42,8 @@ function may be called from the event callback.
 `arc_image_src` replaces the solid `arc_color` with pixels sampled from a bitmap,
 centred on the arc's centre point. Here the MAIN part uses a dark segmented-ring
 bitmap so the background track shows individual tiles, and the INDICATOR part uses
-a glowing-cyan version of the same ring so the filled portion lights up. Both images
-are 224×224 and match the 180×180 widget with `arc_width="23"`.
+a glowing-cyan version of the same ring so the filled portion lights up. The
+`arc_width` is large enough to show the full width of the ring.
 
 <LvglExample name="lv_example_arc_img_indicator" path="widgets/arc/lv_example_arc_img_indicator" />
 
@@ -127,10 +127,10 @@ segments; the knob uses the regular background properties since it's drawn as a 
 
 ## Arc value and range
 
-<LvglExampleBrief>Show how min_value/max_value map onto the same background arc.</LvglExampleBrief>
+<LvglExampleBrief>Map a custom numeric range onto the background arc.</LvglExampleBrief>
 
-Two arcs with different numeric ranges share the same visible background span. The
-indicator length depends on (value - min_value) / (max_value - min_value), so any range
-— including one crossing zero — produces the same relative fill.
+The arc covers -20..220 instead of the default 0..100. The indicator length depends on
+(value - min_value) / (max_value - min_value), so the range can have any size and can
+even cross zero.
 
 <LvglExample name="lv_example_arc_value_range" path="widgets/arc/lv_example_arc_value_range" />

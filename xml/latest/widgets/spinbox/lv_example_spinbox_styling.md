@@ -1,4 +1,4 @@
-```xml title="examples/widgets/spinbox/lv_example_spinbox_styling.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/spinbox/lv_example_spinbox_styling.xml"
+```xml title="examples/widgets/spinbox/lv_example_spinbox_styling.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/spinbox/lv_example_spinbox_styling.xml"
 <!--
  @title Spinbox styling
  @brief Style the main box and the editing cursor as separate parts.
@@ -25,10 +25,10 @@
 			border_color="0xd1d5db" border_width="1"
 			pad_all="8"
 			text_color="0x111827"
-            text_letter_space="4"/>
+			text_letter_space="4" />
 		<style name="style_spinbox_cursor"
 			bg_opa="0"
-            text_opa="0"
+			text_opa="0"
 			border_color="0x6366f1" border_width="2"
 			radius="4"
 			pad_ver="2" />

@@ -1,4 +1,4 @@
-```xml title="examples/layouts/flex/lv_example_flex_flow.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/layouts/flex/lv_example_flex_flow.xml"
+```xml title="examples/layouts/flex/lv_example_flex_flow.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/layouts/flex/lv_example_flex_flow.xml"
 <!--
  @title Flex flow
  @brief Arrange children with a flex flow direction.
@@ -10,9 +10,8 @@
 <screen>
 	<view>
 		<!-- 💡 Adjust flex_flow (row, column, row_wrap, row_reverse) to see how item order and wrapping change. -->
-		<!-- Try other values for flex_flow, such as "row", "column", "column_wrap_reverse" -->
 		<!-- Demo container with row wrapping -->
-		<lv_obj align="center" flex_flow="row_wrap" width="90%" height="50%" name="example_flex_flow">
+		<lv_obj align="center" flex_flow="row_wrap" width="90%" height="50%" name="container">
 			<!-- Item sequence to visualize wrapping -->
 			<lv_button name="button_1">
 				<lv_label name="label_1" text="First" />
@@ -27,7 +26,7 @@
 			</lv_button>
 
 			<lv_button name="button_4">
-				<lv_label name="label_4" text="Forth" />
+				<lv_label name="label_4" text="Fourth" />
 			</lv_button>
 
 			<lv_button name="button_5">

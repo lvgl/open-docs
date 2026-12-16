@@ -1,4 +1,4 @@
-```xml title="examples/widgets/bar/lv_example_bar_orientation.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/bar/lv_example_bar_orientation.xml"
+```xml title="examples/widgets/bar/lv_example_bar_orientation.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/bar/lv_example_bar_orientation.xml"
 <!--
  @title Bar orientation and size
  @brief Compare horizontal and explicit vertical bars.
@@ -15,12 +15,12 @@
 		<!-- 💡 Swap width/height or set orientation explicitly to flip the indicator's travel direction. -->
 		<!-- Horizontal bar (auto orientation from width &gt; height) -->
 		<lv_bar name="bar_1" width="90%" height="20" min_value="0" max_value="100" value="60">
-			<lv_label name="label_1" align="center" text="Horizontal" style_text_color="#text_color" />
+			<lv_label name="label_1" align="center" text="Horizontal" style_text_color="{text_color}" />
 		</lv_bar>
 
 		<!-- Explicit vertical orientation -->
 		<lv_bar name="bar_2" width="20" height="130" orientation="vertical" min_value="0" max_value="100" value="60">
-			<lv_label name="label_2" align="center" text="V&#10;e&#10;r" style_text_align="center" style_text_color="#text_color" />
+			<lv_label name="label_2" align="center" text="V&#10;e&#10;r" style_text_align="center" style_text_color="{text_color}" />
 		</lv_bar>
 	</view>
 </screen>

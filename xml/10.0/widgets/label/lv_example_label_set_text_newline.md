@@ -1,11 +1,10 @@
-```xml title="examples/widgets/label/lv_example_label_set_text_newline.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/label/lv_example_label_set_text_newline.xml"
+```xml title="examples/widgets/label/lv_example_label_set_text_newline.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/label/lv_example_label_set_text_newline.xml"
 <!--
  @title Label set text with newlines
  @brief Insert explicit line breaks into a label's text.
 
  In XML attributes the &#10; entity produces a newline; using two of them in a row leaves
- a blank line between paragraphs. The second label demonstrates that the text attribute
- also accepts plain text with no escaping for normal characters.
+ a blank line between paragraphs. The second label is a plain single-line text for comparison.
 -->
 <screen>
 	<view

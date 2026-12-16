@@ -1,4 +1,4 @@
-```xml title="examples/styles/lv_example_style_local.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/styles/lv_example_style_local.xml"
+```xml title="examples/styles/lv_example_style_local.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/styles/lv_example_style_local.xml"
 <!--
  @title Local style override
  @brief Local properties — including state selectors — beat the shared style.
@@ -19,7 +19,7 @@
 			name="style_shared"
 			radius="14"
 			bg_opa="100%"
-			bg_color="#accent"
+			bg_color="{accent}"
 			border_width="3"
 			border_color="0x312e81"
 			pad_all="14"

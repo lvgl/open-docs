@@ -1,11 +1,11 @@
-```xml title="examples/styles/lv_example_style_arc.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/styles/lv_example_style_arc.xml"
+```xml title="examples/styles/lv_example_style_arc.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/styles/lv_example_style_arc.xml"
 <!--
  @title Arc stroke
  @brief Style the arc's ring and indicator into a modern progress dial.
 
  `arc_width` and `arc_rounded="true"` give both parts a thick, round-capped
- stroke. On `selector="main"` `arc_color` is a light neutral track; on
- `selector="indicator"` it is the accent, so the same three properties
+ stroke. Both parts use the same accent `arc_color`, but `arc_opa="20%"` on
+ `selector="main"` fades the track, so a few properties
  produce a clean circular-progress look.
 -->
 <screen>
@@ -13,10 +13,10 @@
 		<color name="accent" value="0x6366f1" />
 	</consts>
 	<styles>
-		<!-- Unfilled background ring: soft neutral track -->
-		<style name="style_bg" arc_color="#accent" arc_width="14" arc_opa="20%" arc_rounded="true" />
+		<!-- Unfilled background ring: faded accent track -->
+		<style name="style_bg" arc_color="{accent}" arc_width="14" arc_opa="20%" arc_rounded="true" />
 		<!-- Active ring: accent progress -->
-		<style name="style_indicator" arc_color="#accent" arc_width="14" arc_rounded="true" />
+		<style name="style_indicator" arc_color="{accent}" arc_width="14" arc_rounded="true" />
 	</styles>
 
 	<view

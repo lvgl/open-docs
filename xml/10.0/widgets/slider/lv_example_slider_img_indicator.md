@@ -1,4 +1,4 @@
-```xml title="examples/widgets/slider/lv_example_slider_img_indicator.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/slider/lv_example_slider_img_indicator.xml"
+```xml title="examples/widgets/slider/lv_example_slider_img_indicator.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/slider/lv_example_slider_img_indicator.xml"
 <!--
  @title Slider image indicator
  @brief Use bitmaps as the slider track and indicator — the slider clips each image to its part.
@@ -15,7 +15,7 @@
 		<style name="style_slider_track" bg_image_src="img_bar_bg" bg_opa="0" radius="0" />
 		<!-- Indicator: colour-coded segmented bitmap revealed left-to-right -->
 		<style name="style_slider_indicator" bg_image_src="img_bar_indicator" bg_opa="0" radius="0" />
-		<!-- Knob: simple dark circle -->
+		<!-- Knob: dark rounded rectangle with a cyan border -->
 		<style
 			name="style_slider_knob"
 			bg_opa="100%"

@@ -56,10 +56,8 @@ that headroom).
 
 <LvglExampleBrief>Pair a keyboard with a textarea so typed keys land in the field.</LvglExampleBrief>
 
-The keyboard and the textarea sit on the same screen; LVGL's default focus
-group routes key presses to whichever input widget currently holds focus
-(here the textarea is the only one). In runtime code you'd usually call
-`lv_keyboard_set_textarea(kb, ta)` to pin the link explicitly, but for a
-single textarea on a screen the default group is sufficient.
+The keyboard's `textarea` attribute takes the name of the text area to write to. The
+text area has to be created before the keyboard, so it comes first. With several text
+areas, switch the target when another one is focused.
 
 <LvglExample name="lv_example_keyboard_textarea" path="widgets/keyboard/lv_example_keyboard_textarea" />

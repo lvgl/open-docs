@@ -1,12 +1,11 @@
-```xml title="examples/widgets/checkbox/lv_example_checkbox_text.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/checkbox/lv_example_checkbox_text.xml"
+```xml title="examples/widgets/checkbox/lv_example_checkbox_text.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/checkbox/lv_example_checkbox_text.xml"
 <!--
  @title Checkbox text
  @brief Set the label that appears next to the tick box.
 
  Three checkboxes share a layout but each carries a different text: a short word, a
  longer single-line sentence, and a multi-line label using `&#10;` for the line break.
- The text attribute is what `lv_checkbox_set_text` would set in code, and the gap
- between tick box and label is controlled by `pad_column` on the main part.
+ The gap between tick box and label is controlled by `pad_column` on the main part.
 -->
 <screen>
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="16">
@@ -17,7 +16,7 @@
 		<!-- Longer label -->
 		<lv_checkbox name="checkbox_2" text="Send anonymous usage data" />
 
-		<!-- Multi-line label via &amp;#10; -->
+		<!-- Multi-line label -->
 		<lv_checkbox name="checkbox_3" text="I agree to the terms&#10;and the privacy policy" />
 	</view>
 </screen>

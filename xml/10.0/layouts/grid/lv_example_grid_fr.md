@@ -1,9 +1,9 @@
-```xml title="examples/layouts/grid/lv_example_grid_fr.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/layouts/grid/lv_example_grid_fr.xml"
+```xml title="examples/layouts/grid/lv_example_grid_fr.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/layouts/grid/lv_example_grid_fr.xml"
 <!--
  @title Grid FR units
  @brief Share remaining space across tracks with fr() weights.
 
- The first column has a fixed 60px size; the next two columns use fr(1) and fr(2) and
+ The first column has a fixed 80px size; the next two columns use fr(1) and fr(2) and
  split the remaining width in a 1:2 ratio. The same idea applies to rows: the first row
  is fixed at 44px and the second uses fr(1) to absorb the leftover height.
 -->
@@ -15,9 +15,7 @@
 		style_flex_track_place="center"
 	>
 		<!-- 💡 Adjust fr() weights and fixed values to compare how remaining space is split across tracks. -->
-		<!-- Columns: 60px, 1fr, 2fr.
-		Rows: 44px, 1fr. -->
-		<!-- Main grid container with fixed and FR tracks -->
+		<!-- Columns: 80px, 1fr, 2fr. Rows: 44px, 1fr. -->
 		<lv_obj
 			name="container_1"
 			style_grid_column_dsc_array="80 fr(1) fr(2)"

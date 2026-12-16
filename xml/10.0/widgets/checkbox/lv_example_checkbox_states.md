@@ -1,11 +1,10 @@
-```xml title="examples/widgets/checkbox/lv_example_checkbox_states.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/checkbox/lv_example_checkbox_states.xml"
+```xml title="examples/widgets/checkbox/lv_example_checkbox_states.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/checkbox/lv_example_checkbox_states.xml"
 <!--
  @title Checkbox states
- @brief Show unchecked, checked, and disabled tick boxes side by side.
+ @brief Show unchecked, checked, and disabled tick boxes.
 
- Each checkbox carries the same text but advertises a different state. State is
- toggled at runtime with `lv_obj_add_state(cb, LV_STATE_CHECKED)` and friends; in
- XML the same effect is achieved by setting the state attribute directly.
+ Each checkbox carries the same text but advertises a different state. The
+ `checked` and `disabled` attributes set the initial state and can be combined.
 -->
 <screen>
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="16">
@@ -19,7 +18,7 @@
 		<!-- Disabled -->
 		<lv_checkbox name="checkbox_3" text="Disabled" disabled="true" />
 
-		<!-- Disabled and Checked-->
+		<!-- Disabled and checked -->
 		<lv_checkbox name="checkbox_4" text="Disabled + Checked" disabled="true" checked="true" />
 	</view>
 </screen>

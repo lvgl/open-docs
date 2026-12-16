@@ -1,11 +1,11 @@
-```xml title="examples/widgets/span/lv_example_span_styling.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/span/lv_example_span_styling.xml"
+```xml title="examples/widgets/span/lv_example_span_styling.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/span/lv_example_span_styling.xml"
 <!--
  @title Spangroup styled text
  @brief Mix per-span color and decoration in one wrapping rich-text block.
 
  Five spans share one group but each carries its own named style: a colored
  title, plain body, a red accent, an underlined run, and a struck-through
- run. The group has a fixed width with `LV_SIZE_CONTENT` height so the text
+ run. The group has a fixed width with `content` height so the text
  wraps, `indent` pushes the first line in, and `overflow="ellipsis"` with
  `max_lines` shows how the tail is truncated.
 -->

@@ -1,9 +1,9 @@
-```xml title="examples/widgets/slider/lv_example_slider_bind_value.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/slider/lv_example_slider_bind_value.xml"
+```xml title="examples/widgets/slider/lv_example_slider_bind_value.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/slider/lv_example_slider_bind_value.xml"
 <!--
  @title Slider bind value
  @brief Two-way bind a slider to a shared int subject; a label mirrors the live value.
 
- `subject_value` lives in `examples/xml_project/globals.xml` (range 0..100, default 50).
+ `subject_value` lives in `examples/xml_project/globals.xml` (default 50).
  The slider's `bind_value` reads and writes the subject: dragging it pushes the new
  value out so anything else bound to `subject_value` (here, the label) updates
  immediately. `bind_text-fmt` lets a label render a numeric subject through a

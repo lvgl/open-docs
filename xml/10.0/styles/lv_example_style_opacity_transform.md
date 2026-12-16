@@ -1,12 +1,12 @@
-```xml title="examples/styles/lv_example_style_opacity_transform.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/styles/lv_example_style_opacity_transform.xml"
+```xml title="examples/styles/lv_example_style_opacity_transform.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/styles/lv_example_style_opacity_transform.xml"
 <!--
  @title Opacity and transform
  @brief Fade and geometrically transform a Widget via style properties.
 
  Three identical buttons: the first is untouched, the second sets
- `style_opa="128"` (50%), the third also rotates 15° with
- `style_transform_rotation="150"` and scales to 1.25× with
- `style_transform_scale_x/y="320"`. `opa` and the transforms render the
+ `style_opa="128"` (50%), the third also rotates 11° with
+ `style_transform_rotation="110"` and stretches to 1.64× horizontally with
+ `style_transform_scale_x="420"`. `opa` and the transforms render the
  button to a layer first, so its label fades and transforms with it.
 -->
 <screen>
@@ -18,7 +18,7 @@
 		<style name="style_btn"
 			radius="10"
 			bg_opa="100%"
-			bg_color="#accent"
+			bg_color="{accent}"
 			pad_all="12"
 			text_color="0xffffff" />
 	</styles>

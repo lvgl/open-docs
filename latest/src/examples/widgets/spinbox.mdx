@@ -9,9 +9,9 @@ Numeric input field with increment and decrement controls, configured through `l
 
 <LvglExampleBrief>Spinbox edits a subject; a bound arc visualises the same number.</LvglExampleBrief>
 
-The spinbox lets the user nudge `subject_value` with precision. The arc reads
-the same subject through `bind_value`, so the visualisation tracks every step
-without any explicit redraw call. Use this pattern whenever a numeric editor
+The spinbox, the arc, and the +/- buttons all use `subject_value`: the first two
+through `bind_value`, the buttons by writing it with `<set_subject_event>`. The arc
+tracks every step without any explicit redraw call. Use this pattern whenever a numeric editor
 and a graphical indicator both refer to the same underlying quantity.
 
 <LvglExample name="lv_example_spinbox_bind_value" path="widgets/spinbox/lv_example_spinbox_bind_value" />

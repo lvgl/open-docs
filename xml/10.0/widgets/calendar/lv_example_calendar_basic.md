@@ -1,13 +1,12 @@
-```xml title="examples/widgets/calendar/lv_example_calendar_basic.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/calendar/lv_example_calendar_basic.xml"
+```xml title="examples/widgets/calendar/lv_example_calendar_basic.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/calendar/lv_example_calendar_basic.xml"
 <!--
  @title Calendar basics
  @brief Month view with an arrow header for navigation.
 
  `today_*` marks the current date (rendered with the today highlight). `shown_*`
- controls which month the calendar opens on — here we start a month behind
- today so the user immediately sees that the today indicator only fires when
- the shown month matches. A `<header_arrow/>` child adds prev/next arrows to
- the top of the calendar; swap it for `<header_dropdown/>` to get the
+ controls which month the calendar opens on — here it is the month of
+ the current date, so the highlight is visible right away. A `<lv_calendar-header_arrow>` child adds prev/next arrows to
+ the top of the calendar; swap it for `<lv_calendar-header_dropdown>` to get the
  month/year selector variant.
 -->
 <screen>

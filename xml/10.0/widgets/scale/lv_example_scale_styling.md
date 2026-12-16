@@ -1,4 +1,4 @@
-```xml title="examples/widgets/scale/lv_example_scale_styling.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/scale/lv_example_scale_styling.xml"
+```xml title="examples/widgets/scale/lv_example_scale_styling.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/scale/lv_example_scale_styling.xml"
 <!--
  @title Scale styling
  @brief Style the main rail, minor ticks, and major ticks (with labels) independently.
@@ -12,7 +12,7 @@
  major/minor visually distinguishable.
 
  The major-tick labels can also be rotated by the indicator's
- `transform_rotation` style — `style_transform_rotation-indicator="300"`
+ `transform_rotation` style — `transform_rotation="300"`
  (units of 0.1°, so 300 = 30°) tilts every label by 30°. Use this when
  dense labels would otherwise overlap.
 -->
@@ -37,7 +37,7 @@
 		style_flex_track_place="center"
 		style_pad_row="16"
 	>
-		<!-- 💡 Recolour the three named styles to see exactly which part each selector targets; bump `transform_rotation-indicator` to tilt labels further. -->
+		<!-- 💡 Recolour the three named styles to see exactly which part each selector targets; raise `transform_rotation` in `style_scale_indicator` to tilt labels further. -->
 		<lv_scale
 			name="scale"
 			width="280"

@@ -1,4 +1,4 @@
-```xml title="examples/styles/lv_example_style_multiple.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/styles/lv_example_style_multiple.xml"
+```xml title="examples/styles/lv_example_style_multiple.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/styles/lv_example_style_multiple.xml"
 <!--
  @title Cascading styles
  @brief Stack a second style that overrides only a few properties of a shared base.
@@ -20,7 +20,7 @@
 			name="style_base"
 			radius="14"
 			bg_opa="100%"
-			bg_color="#base"
+			bg_color="{base}"
 			border_width="2"
 			border_color="0x4338ca"
 			shadow_color="0x312e81"
@@ -31,17 +31,17 @@
 			text_color="0xffffff"
 		/>
 		<!-- Override: only the three color properties -->
-		<style name="style_warning" bg_color="#warn" border_color="0xb45309" text_color="0x1f2937" />
+		<style name="style_warning" bg_color="{warn}" border_color="0xb45309" text_color="0x1f2937" />
 	</styles>
 
 	<view flex_flow="row" style_flex_main_place="center" style_flex_track_place="center">
 		<!-- 💡 Both cards share `style_base`; the right one adds `style_warning`, which only repaints color. -->
-		<lv_obj name="container_2" width="110" height="content">
+		<lv_obj name="container_1" width="110" height="content">
 			<style name="style_base" />
 			<lv_label name="label_1" align="center" text="Base" />
 		</lv_obj>
 
-		<lv_obj name="container_3" width="110" height="content">
+		<lv_obj name="container_2" width="110" height="content">
 			<style name="style_base" />
 			<style name="style_warning" />
 			<lv_label name="label_2" align="center" text="Warning" />

@@ -8,7 +8,7 @@ order: 60
 <LvglExampleBrief>Dropdown bound to a subject; a button jumps it programmatically.</LvglExampleBrief>
 
 The dropdown's `bind_value` is wired to `subject_index`. A "Pick Cherry" button uses
-`subject_set_int_event` to write `2` into the subject on click — the dropdown
+`<set_subject_event>` to write `2` into the subject on click — the dropdown
 picks up the change and updates the selection without any direct call into
 the dropdown widget.
 
@@ -40,8 +40,8 @@ sibling label.
 
 <LvglExampleBrief>Style the dropdown button (MAIN) with rounded corners and a focused border.</LvglExampleBrief>
 
-The dropdown's primary surface is MAIN (the button users tap). Local `style_*` props
-give it a card-like rounded look with padding and a custom border. A `focused` state
+The dropdown's primary surface is MAIN (the button users tap). A named style
+gives it a card-like rounded look with padding and a custom border. A `focused` state
 style applied to MAIN brightens the border ring when the dropdown receives focus, so
 the example also demonstrates a state-specific style on a non-button widget.
 

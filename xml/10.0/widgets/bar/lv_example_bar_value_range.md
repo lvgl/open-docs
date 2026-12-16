@@ -1,4 +1,4 @@
-```xml title="examples/widgets/bar/lv_example_bar_value_range.xml" source="https://github.com/lvgl/lvgl/blob/e2dc6f1b689dd0d49d1dbe11bba7987e4c4d6bd8/examples/widgets/bar/lv_example_bar_value_range.xml"
+```xml title="examples/widgets/bar/lv_example_bar_value_range.xml" source="https://github.com/lvgl/lvgl/blob/c8419044967e635f84728fa4c3980ddb458e1934/examples/widgets/bar/lv_example_bar_value_range.xml"
 <!--
  @title Bar value and custom range
  @brief Drive the indicator with a custom min/max range.
@@ -15,12 +15,12 @@
 		<!-- 💡 Edit min_value / max_value / value to see how the indicator scales within the chosen range. -->
 		<!-- Default 0..100 range -->
 		<lv_bar name="bar_1" width="90%" height="20" min_value="0" max_value="100" value="30">
-			<lv_label name="label_1" align="center" text="0..100" style_text_color="#text_color" />
+			<lv_label name="label_1" align="center" text="0..100" style_text_color="{text_color}" />
 		</lv_bar>
 
 		<!-- Custom range that does not start at zero -->
 		<lv_bar name="bar_2" width="90%" height="20" min_value="-20" max_value="80" value="35">
-			<lv_label name="label_2" align="center" text="-20..80" style_text_color="#text_color" />
+			<lv_label name="label_2" align="center" text="-20..80" style_text_color="{text_color}" />
 		</lv_bar>
 	</view>
 </screen>
