@@ -1,20 +1,18 @@
-```xml title="examples/widgets/checkbox/lv_example_checkbox_bind_checked.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/checkbox/lv_example_checkbox_bind_checked.xml"
+```xml title="examples/widgets/checkbox/lv_example_checkbox_bind_checked.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/checkbox/lv_example_checkbox_bind_checked.xml"
 <!--
- @title Checkbox bind checked + bind flag
+ @title Checkbox bind checked and hidden
  @brief A checkbox drives an int subject; a sibling label hides when the subject is zero.
 
  `bind_checked` connects the checkbox's checked state to `subject_flag` (0 or 1).
- The note label uses `bind_flag_if_eq` to enable the `hidden` flag while
- `subject_flag` equals 0 — so the label only shows once the box is ticked.
+ The note label sets `hidden` to the expression `{subject_flag == 0}`, so it only
+ shows once the box is ticked.
 -->
 <screen>
 	<view>
 		<!-- 💡 Toggle the checkbox; the note appears/disappears as `subject_flag` flips between 0 and 1. -->
 		<lv_checkbox name="checkbox" text="Show extra details" align="center" bind_checked="subject_flag" />
 
-		<lv_label name="label" text="Extra details only visible while the box is ticked." align="center" y="30">
-			<bind_flag_if_eq subject="subject_flag" flag="hidden" ref_value="0" />
-		</lv_label>
+		<lv_label name="label" text="Visible while the box is ticked." align="center" y="30" hidden="{subject_flag == 0}" />
 	</view>
 </screen>
 ```

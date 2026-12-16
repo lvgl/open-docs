@@ -1,7 +1,7 @@
-```xml title="examples/widgets/label/lv_example_label_long_mode.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/label/lv_example_label_long_mode.xml"
+```xml title="examples/widgets/label/lv_example_label_long_mode.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/label/lv_example_label_long_mode.xml"
 <!--
  @title Label long modes
- @brief Show every long_mode behavior side by side.
+ @brief Compare every long_mode behavior.
 
  Five labels share the same width but use different long_mode values: wrap, dots, scroll,
  scroll_circular, and clip. Each label is colored differently and contains text that does

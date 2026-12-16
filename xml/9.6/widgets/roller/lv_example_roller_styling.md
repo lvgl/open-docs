@@ -1,4 +1,4 @@
-```xml title="examples/widgets/roller/lv_example_roller_styling.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/roller/lv_example_roller_styling.xml"
+```xml title="examples/widgets/roller/lv_example_roller_styling.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/roller/lv_example_roller_styling.xml"
 <!--
  @title Roller styling
  @brief Style the main listbox and the selected item; use `text_line_space` to set the selected band's height.
@@ -27,7 +27,7 @@
 			text_color="0x6b7280"
 			text_line_space="20"
 		/>
-		<!-- Selected: accent fill, bold white text -->
+		<!-- Selected: accent fill, larger white text -->
 		<style
 			name="style_roller_selected"
 			bg_color="0x6366f1"

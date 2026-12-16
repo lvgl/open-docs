@@ -1,9 +1,9 @@
-```xml title="examples/styles/lv_example_style_size_position.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/styles/lv_example_style_size_position.xml"
+```xml title="examples/styles/lv_example_style_size_position.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/styles/lv_example_style_size_position.xml"
 <!--
  @title Size and padding
  @brief Set a Widget's width and padding; its height follows the content.
 
- Both cards share one style but set a different `width` (140 vs 240) and
+ Both cards share one style but set a different `width` (140 vs 260) and
  `style_pad_all` (12 vs 28). `height="content"` lets each grow to exactly
  fit its label plus that padding, so the same style yields a tight chip
  and a roomy panel — size comes only from these properties.
@@ -20,7 +20,7 @@
 			bg_opa="100%"
 			bg_color="0xffffff"
 			border_width="0"
-			shadow_color="#accent"
+			shadow_color="{accent}"
 			shadow_width="22"
 			shadow_offset_y="6"
 			shadow_opa="55"

@@ -1,11 +1,11 @@
-```xml title="examples/widgets/table/lv_example_table_scroll.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/table/lv_example_table_scroll.xml"
+```xml title="examples/widgets/table/lv_example_table_scroll.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/table/lv_example_table_scroll.xml"
 <!--
  @title Table scrolling
  @brief A table whose content grid is taller than its explicit height becomes scrollable.
 
  The table itself handles scrolling — when its `height` is smaller than
  the height needed to draw all rows, the rest are reachable by dragging.
- With `height="LV_SIZE_CONTENT"` (the default), the table grows to fit
+ With `height="content"` (the default), the table grows to fit
  every row and the parent decides if it scrolls. Here we fix the height
  so the bottom rows are off-screen and the user has to scroll the table
  itself.

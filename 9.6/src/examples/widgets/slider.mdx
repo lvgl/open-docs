@@ -7,10 +7,10 @@ order: 125
 
 <LvglExampleBrief>Bind a button's `disabled` state to a subject driven by a slider's value.</LvglExampleBrief>
 
-The slider edits `subject_value` (0..100). The "Submit" button uses
-`bind_state_if_gt` to apply `disabled` whenever `subject_value > 80` — modelling
-a guard like "block submit when the value is out of range". Slide past 80 to
-watch the button grey out.
+The slider edits `subject_value` (0..100). The "Submit" button sets `disabled` to the
+expression `{subject_value GT 80}`, which is re-evaluated whenever the subject changes —
+modelling a guard like "block submit when the value is out of range". Slide past 80
+to watch the button grey out.
 
 <LvglExample name="lv_example_slider_bind_state" path="widgets/slider/lv_example_slider_bind_state" />
 
@@ -56,7 +56,7 @@ width.
 
 Normal fills from min_value to value. Symmetrical needs a range that crosses zero and
 fills outward from the middle, so positive and negative values pull the indicator in
-opposite directions. Range mode draws a band between left_value and value, useful for
+opposite directions. Range mode draws a band between start_value and value, useful for
 picking an interval rather than a single number.
 
 <LvglExample name="lv_example_slider_modes" path="widgets/slider/lv_example_slider_modes" />

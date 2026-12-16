@@ -1,10 +1,10 @@
-```xml title="examples/styles/lv_example_style_margin.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/styles/lv_example_style_margin.xml"
+```xml title="examples/styles/lv_example_style_margin.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/styles/lv_example_style_margin.xml"
 <!--
  @title Margin
  @brief Reserve space around one item on top of the layout's own gaps.
 
  The row sets `style_pad_column="8"` between chips. The middle chip adds
- `style_margin_left="24"` and `style_margin_right="24"`, so it sits
+ `style_margin_left="48"` and `style_margin_right="24"`, so it sits
  visibly further from its neighbors than the 8 px flex gap — margin
  reserves space around a Widget without changing the Widget's size.
 -->
@@ -20,7 +20,7 @@
 			name="style_chip_accent"
 			radius="10"
 			bg_opa="100%"
-			bg_color="#accent"
+			bg_color="{accent}"
 			pad_all="14"
 			text_color="0xffffff"
 		/>

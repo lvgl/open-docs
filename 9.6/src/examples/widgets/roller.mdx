@@ -9,8 +9,8 @@ Scrollable cylindrical selector for picking one option from a fixed list, config
 
 <LvglExampleBrief>Roller bound to a subject; a button jumps it programmatically.</LvglExampleBrief>
 
-The roller's `bind_value` is wired to `subject_index`. A "Wednesday" button uses
-`subject_set_int_event` to write `3` into the subject on click — the roller
+The roller's `bind_value` is wired to `subject_index`. A "Jump to Wed" button uses
+`<set_subject_event>` to write `2` into the subject on click — the roller
 picks up the change and animates to that option without any direct call into
 the roller widget.
 
@@ -75,6 +75,6 @@ the selected row gets visually taller without a separate height setting.
 `visible_row_count` determines the height of the roller in *items*, not
 pixels — the widget computes its own pixel height from the current font and
 line spacing. A short roller (3 rows) feels compact for a yes/no pick;
-a tall one (7 rows) shows more context but takes more screen real estate.
+a taller one (5 rows) shows more context but takes more screen real estate.
 
 <LvglExample name="lv_example_roller_visible_rows" path="widgets/roller/lv_example_roller_visible_rows" />

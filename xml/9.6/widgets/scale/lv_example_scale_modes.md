@@ -1,16 +1,16 @@
-```xml title="examples/widgets/scale/lv_example_scale_modes.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/scale/lv_example_scale_modes.xml"
+```xml title="examples/widgets/scale/lv_example_scale_modes.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/scale/lv_example_scale_modes.xml"
 <!--
- @title Scale linear modes
- @brief Horizontal and vertical scales, ticks on either side of the rail.
+ @title Scale modes
+ @brief Compare the horizontal, vertical, and round scale modes.
 
  Linear scales come in four flavours: `horizontal_top` / `horizontal_bottom`
  lay the rail across and put ticks above or below it; `vertical_left` /
- `vertical_right` rotate the same idea 90°. The four scales below share the
- same tick count and value range so the only visible difference is layout.
+ `vertical_right` rotate the same idea 90°. `round_inner` / `round_outer`
+ draw the ticks inside or outside of an arc. All six scales share the same tick count and value range so the only visible difference is layout.
 -->
 <screen>
 	<view>
-		<!-- 💡 Swap `mode` between the four `horizontal_*`/`vertical_*` values to compare layouts. -->
+		<!-- 💡 Swap `mode` between the `horizontal_*`, `vertical_*`, and `round_*` values to compare layouts. -->
 
 		<lv_scale
 			name="scale_1"

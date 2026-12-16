@@ -1,4 +1,4 @@
-```xml title="examples/layouts/grid/lv_example_grid_ignore_layout.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/layouts/grid/lv_example_grid_ignore_layout.xml"
+```xml title="examples/layouts/grid/lv_example_grid_ignore_layout.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/layouts/grid/lv_example_grid_ignore_layout.xml"
 <!--
  @title Grid ignore layout
  @brief Detach an item from grid placement.
@@ -15,9 +15,8 @@
 
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="8">
 		<!-- 💡 Toggle ignore_layout on the FREE tile to see how it leaves the grid flow and floats by its own align. -->
-		<!-- The red item has flag_ignore_layout="true", so grid ignores it.
+		<!-- The red item has ignore_layout="true", so grid ignores it.
 		     The other items keep normal grid placement. -->
-		<!-- Main grid container -->
 		<lv_obj name="container"
 			style_grid_column_dsc_array="54 54 54"
 			style_grid_row_dsc_array="42 42"

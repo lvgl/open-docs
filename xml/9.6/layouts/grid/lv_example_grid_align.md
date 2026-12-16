@@ -1,4 +1,4 @@
-```xml title="examples/layouts/grid/lv_example_grid_align.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/layouts/grid/lv_example_grid_align.xml"
+```xml title="examples/layouts/grid/lv_example_grid_align.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/layouts/grid/lv_example_grid_align.xml"
 <!--
  @title Grid alignment of tracks
  @brief Place column and row tracks within free space.
@@ -11,7 +11,6 @@
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="8">
 		<!-- 💡 Adjust style_grid_column_align and style_grid_row_align to compare how tracks are placed in free space. -->
 		<!-- Track sizes are smaller than container, so alignment is visible. -->
-		<!-- Grid container with explicit track alignment settings -->
 		<lv_obj name="container"
 			style_grid_column_dsc_array="56 56 56"
 			style_grid_row_dsc_array="36 36"

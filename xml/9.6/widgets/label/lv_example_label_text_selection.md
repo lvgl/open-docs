@@ -1,4 +1,4 @@
-```xml title="examples/widgets/label/lv_example_label_text_selection.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/label/lv_example_label_text_selection.xml"
+```xml title="examples/widgets/label/lv_example_label_text_selection.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/label/lv_example_label_text_selection.xml"
 <!--
  @title Label text selection range
  @brief Highlight a substring inside a label.
@@ -10,11 +10,12 @@
 <screen>
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="16">
 		<!-- 💡 Adjust text_selection_start/end to highlight different ranges in the same text. -->
-		<!-- Label with predefined selected text range -->
 		<lv_label name="label"
 			text="Selectable text range example"
 			text_selection_start="11"
 			text_selection_end="16"
+			style_bg_color-selected="0x9429ff"
+			style_text_color-selected="0xffffff"
 		/>
 	</view>
 </screen>

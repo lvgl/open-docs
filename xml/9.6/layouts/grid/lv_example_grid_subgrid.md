@@ -1,4 +1,4 @@
-```xml title="examples/layouts/grid/lv_example_grid_subgrid.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/layouts/grid/lv_example_grid_subgrid.xml"
+```xml title="examples/layouts/grid/lv_example_grid_subgrid.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/layouts/grid/lv_example_grid_subgrid.xml"
 <!--
  @title Grid sub-grid
  @brief Nest a grid inside a cell of a parent grid.
@@ -14,7 +14,6 @@
 	</styles>
 
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="8">
-		<!-- Screen title label -->
 		<!-- 💡 Adjust descriptors, spans, and colors to explore sub-grid behavior. -->
 		<!-- Parent grid container -->
 		<lv_obj name="container_1"
@@ -24,14 +23,13 @@
 			width="280"
 			height="content"
 		>
-			<!-- Parent grid item (column 0, row 0) -->
 			<!-- Label in the parent grid: left tile -->
 			<lv_label name="label_1" style_grid_cell_column_pos="0" style_grid_cell_row_pos="0" style_bg_color="0x1f77b4" text="P0,0">
 				<style name="style_tile" />
 			</lv_label>
 
 			<!-- Sub-grid container spanning 2 columns and 2 rows
-                 Do not set the grid descriptor to let them inherit the parent tracks -->
+			     Its descriptors are not set, so it inherits the parent tracks -->
 			<lv_obj name="container_2"
 				style_grid_cell_x_align="stretch"
 				style_grid_cell_column_pos="1"

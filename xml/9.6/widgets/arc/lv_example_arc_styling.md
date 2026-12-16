@@ -1,4 +1,4 @@
-```xml title="examples/widgets/arc/lv_example_arc_styling.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/arc/lv_example_arc_styling.xml"
+```xml title="examples/widgets/arc/lv_example_arc_styling.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/arc/lv_example_arc_styling.xml"
 <!--
  @title Arc styling
  @brief Style the background ring, the active indicator, and the knob.
@@ -10,7 +10,7 @@
 -->
 <screen>
 	<styles>
-		<!-- Background ring: thick, light, semi-transparent -->
+		<!-- Background: thick, semi-transparent ring on a white card -->
 		<style
 			name="style_arc_bg"
 			arc_color="0xced8e4"
@@ -25,7 +25,7 @@
 			shadow_offset_y="10"
 			shadow_width="21"
 		/>
-		<!-- Indicator ring: same thickness, accent color, rounded ends -->
+		<!-- Indicator ring: thinner, accent color, rounded ends -->
 		<style name="style_arc_indicator" arc_color="0x6366f1" arc_width="14" arc_rounded="true" pad_all="4" />
 		<!-- Knob: filled circle with halo -->
 		<style

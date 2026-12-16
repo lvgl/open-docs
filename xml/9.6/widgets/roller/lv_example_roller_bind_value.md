@@ -1,10 +1,10 @@
-```xml title="examples/widgets/roller/lv_example_roller_bind_value.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/roller/lv_example_roller_bind_value.xml"
+```xml title="examples/widgets/roller/lv_example_roller_bind_value.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/roller/lv_example_roller_bind_value.xml"
 <!--
  @title Roller bind value
  @brief Roller bound to a subject; a button jumps it programmatically.
 
- The roller's `bind_value` is wired to `subject_index`. A "Wednesday" button uses
- `subject_set_int_event` to write `3` into the subject on click — the roller
+ The roller's `bind_value` is wired to `subject_index`. A "Jump to Wed" button uses
+ `<set_subject_event>` to write `2` into the subject on click — the roller
  picks up the change and animates to that option without any direct call into
  the roller widget.
 -->
@@ -15,7 +15,7 @@
 
 		<lv_button name="button">
 			<lv_label name="label" align="center" text="Jump to Wed" />
-			<subject_set_int_event subject="subject_index" value="2" />
+			<set_subject_event subject="subject_index" value="2" />
 		</lv_button>
 	</view>
 </screen>

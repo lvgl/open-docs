@@ -1,4 +1,4 @@
-```xml title="examples/styles/lv_example_style_text.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/styles/lv_example_style_text.xml"
+```xml title="examples/styles/lv_example_style_text.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/styles/lv_example_style_text.xml"
 <!--
  @title Text styling
  @brief Color text, widen letter/line spacing, and underline it.
@@ -18,7 +18,7 @@
 		<!-- The styled type itself -->
 		<style
 			name="style_heading"
-			text_color="#accent"
+			text_color="{accent}"
 			text_letter_space="4"
 			text_line_space="14"
 			text_decor="underline"

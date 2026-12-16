@@ -1,10 +1,10 @@
-```xml title="examples/styles/lv_example_style_blur.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/styles/lv_example_style_blur.xml"
+```xml title="examples/styles/lv_example_style_blur.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/styles/lv_example_style_blur.xml"
 <!--
  @title Backdrop blur
  @brief Frost the text sitting behind a translucent card.
 
  A paragraph fills the screen and the glass card is centered over its
- middle. The card's `blur_backdrop="true"` with `blur_radius="14"` blurs
+ middle. The card's `blur_backdrop="true"` with `blur_radius="18"` blurs
  only what is behind it, and `bg_opa="40%"` keeps the card translucent so
  the blurred text shows through — sharp text around it, soft text under it.
 -->
@@ -37,7 +37,7 @@
 			align="center"
 			width="100%"
 			style_text_align="center"
-			text="Hey there, I&apos;m a little text in the background which is blurred. You might seem that some of parts are sharp, but other under the glass cannot be read. "
+			text="This text is in the background. The parts next to the card stay sharp, but the parts under the glass are blurred and cannot be read."
 		/>
 		<lv_button name="button" align="center" style_pad_all="16" y="55">
 			<lv_label name="label_2" text="Click me" />

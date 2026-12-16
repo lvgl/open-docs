@@ -1,4 +1,4 @@
-```xml title="examples/xml_project/globals.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/xml_project/globals.xml"
+```xml title="examples/xml_project/globals.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/xml_project/globals.xml"
 <globals>
     <api>
         <!-- Add <enumdefs> here -->
@@ -7,10 +7,6 @@
     <consts>
         <!-- Add <px>, <int>, <color> etc here -->
     </consts>
-
-    <styles>
-        <!-- Add <style> tags here -->
-    </styles>
 
     <subjects>
         <!-- Generic subjects used by the data-binding examples. Each binding
@@ -43,5 +39,9 @@
         <!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
         <bin name="font_example_large" src_path="fonts/Montserrat-Medium.ttf" size="32" bpp="4" as_file="false" />
     </fonts>
+
+    <styles>
+        <!-- Add <style> tags here -->
+    </styles>
 </globals>
 ```

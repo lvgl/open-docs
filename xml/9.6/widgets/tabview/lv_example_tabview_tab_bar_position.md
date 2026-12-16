@@ -1,20 +1,17 @@
-```xml title="examples/widgets/tabview/lv_example_tabview_tab_bar_position.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/tabview/lv_example_tabview_tab_bar_position.xml"
+```xml title="examples/widgets/tabview/lv_example_tabview_tab_bar_position.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/tabview/lv_example_tabview_tab_bar_position.xml"
 <!--
  @title Tab view tab bar position
  @brief Place the tab bar on any of the four sides.
 
- Four mini tab views lay out a 2×2 grid covering every `tab_bar_position` value:
- `top`, `bottom`, `left`, `right`. Each carries a distinct `style_bg_color` so
- the four widgets are easy to tell apart at a glance; only `tab_bar_position`
- changes the layout itself.
+ `tab_bar_position` can be `top` (the default), `bottom`, `left`, or `right`. Here the bar
+ sits on the right edge, and the colored background shows the area of the tab view.
 -->
 <screen>
 	<view>
 		<!-- 💡 Change tab_bar_position to top/bottom/left/right to move the tab bar. -->
-		<!-- Bar on the top edge -->
 
 		<!-- Bar on the right edge -->
-		<lv_tabview name="tabview_1" tab_bar_position="right" style_bg_color="0xce93d8" style_bg_opa="100%">
+		<lv_tabview name="tabview" tab_bar_position="right" style_bg_color="0xce93d8" style_bg_opa="100%">
 			<lv_tabview-tab text="A">
 				<lv_label name="label_1" align="center" text="Right tab bar" />
 			</lv_tabview-tab>

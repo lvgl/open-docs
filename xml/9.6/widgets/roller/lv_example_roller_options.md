@@ -1,4 +1,4 @@
-```xml title="examples/widgets/roller/lv_example_roller_options.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/roller/lv_example_roller_options.xml"
+```xml title="examples/widgets/roller/lv_example_roller_options.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/roller/lv_example_roller_options.xml"
 <!--
  @title Roller options and mode
  @brief Define the option list and choose between normal and infinite scrolling.
@@ -16,7 +16,7 @@
 		style_flex_cross_place="center"
 		style_flex_track_place="center"
 	>
-		<!-- 💡 Switch one of the rollers to `options-mode="normal"` to compare its end-of-list behaviour. -->
+		<!-- 💡 Scroll both rollers past the last entry to compare its end-of-list behaviour. -->
 
 		<!-- Normal: bounded scrolling -->
 		<lv_roller

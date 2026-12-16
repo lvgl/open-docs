@@ -1,4 +1,4 @@
-```xml title="examples/libs/qrcode/qrcode_basic/lv_example_qrcode_basic.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/libs/qrcode/qrcode_basic/lv_example_qrcode_basic.xml"
+```xml title="examples/libs/qrcode/qrcode_basic/lv_example_qrcode_basic.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/libs/qrcode/qrcode_basic/lv_example_qrcode_basic.xml"
 <!--
  @title QR code colors and quiet zone
  @brief Encode a URL with custom dark/light colors and a padded quiet zone.
@@ -16,9 +16,9 @@
 
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="16">
 		<!-- 💡 Swap dark_color/light_color for brand colors; keep enough contrast or scanners fail. -->
-		<lv_qrcode name="qrcode" size="150" dark_color="#qr_dark" light_color="#qr_light"
+		<lv_qrcode name="qrcode" size="150" dark_color="{qr_dark}" light_color="{qr_light}"
 			data="https://lvgl.io" quiet_zone="true"
-			style_border_color="#qr_dark" style_border_width="4" />
+			style_border_color="{qr_dark}" style_border_width="4" />
 	</view>
 </screen>
 ```

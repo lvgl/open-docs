@@ -1,9 +1,9 @@
-```xml title="examples/widgets/button/lv_example_button_states.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/button/lv_example_button_states.xml"
+```xml title="examples/widgets/button/lv_example_button_states.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/button/lv_example_button_states.xml"
 <!--
  @title Button states
- @brief Show normal, checked, and disabled buttons side by side.
+ @brief Show normal, checked, and disabled buttons in a column.
 
- Three buttons share the same shape but advertise different states via flags. The
+ Three buttons share the same shape but advertise different states via attributes. The
  second one is checkable and starts in the checked state, picking up the checked-style
  colors. The third uses the disabled state so it ignores input and renders faded.
 -->

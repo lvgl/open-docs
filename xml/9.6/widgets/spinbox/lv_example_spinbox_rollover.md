@@ -1,4 +1,4 @@
-```xml title="examples/widgets/spinbox/lv_example_spinbox_rollover.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/spinbox/lv_example_spinbox_rollover.xml"
+```xml title="examples/widgets/spinbox/lv_example_spinbox_rollover.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/spinbox/lv_example_spinbox_rollover.xml"
 <!--
  @title Spinbox rollover
  @brief Wrap the value around when it hits a bound instead of sticking.
@@ -11,7 +11,7 @@
 <screen>
 	<view>
 		<!-- 💡 Increment past 23; the value wraps to 0 because `rollover="true"`. -->
-		<lv_label text="Use the arrows to change the value" align="center" y="-50" />
+		<lv_label name="label" text="Use the arrow keys to change the value" align="center" y="-50" />
 		<lv_spinbox
 			name="spinbox"
 			width="160"

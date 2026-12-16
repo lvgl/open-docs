@@ -1,4 +1,4 @@
-```xml title="examples/widgets/bar/lv_example_bar_modes.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/bar/lv_example_bar_modes.xml"
+```xml title="examples/widgets/bar/lv_example_bar_modes.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/bar/lv_example_bar_modes.xml"
 <!--
  @title Bar modes
  @brief Compare normal, symmetrical, and range modes.
@@ -16,17 +16,17 @@
 		<!-- 💡 Switch mode and range values together: symmetrical needs negative+positive range, range mode uses start_value + value. -->
 		<!-- Normal mode -->
 		<lv_bar name="bar_1" width="90%" height="20" mode="normal" min_value="0" max_value="100" value="70">
-			<lv_label name="label_1" align="center" text="normal" style_text_color="#text_color" />
+			<lv_label name="label_1" align="center" text="normal" style_text_color="{text_color}" />
 		</lv_bar>
 
 		<!-- Symmetrical mode around zero -->
 		<lv_bar name="bar_2" width="90%" height="20" mode="symmetrical" min_value="-100" max_value="100" value="45">
-			<lv_label name="label_2" align="center" text="symmetrical" style_text_color="#text_color" />
+			<lv_label name="label_2" align="center" text="symmetrical" style_text_color="{text_color}" />
 		</lv_bar>
 
 		<!-- Range mode with start and end values -->
 		<lv_bar name="bar_3" width="90%" height="20" mode="range" min_value="0" max_value="100" start_value="25" value="80">
-			<lv_label name="label_3" align="center" text="range" style_text_color="#text_color" />
+			<lv_label name="label_3" align="center" text="range" style_text_color="{text_color}" />
 		</lv_bar>
 	</view>
 </screen>

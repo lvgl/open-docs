@@ -1,4 +1,4 @@
-```xml title="examples/widgets/spinner/lv_example_spinner_basic.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/spinner/lv_example_spinner_basic.xml"
+```xml title="examples/widgets/spinner/lv_example_spinner_basic.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/spinner/lv_example_spinner_basic.xml"
 <!--
  @title Spinner basics
  @brief A loading indicator that rotates a configurable arc segment.
@@ -6,8 +6,8 @@
  A spinner is a self-animating widget: nothing has to drive its value from
  outside. `anim_duration` is the number of milliseconds it takes to complete
  one full rotation (lower = faster). `arc_sweep` is the angular length of
- the moving segment in degrees — common values are 270° (a long C shape) or
- 90° (a short dash). Width and height set the diameter; the spinner sizes
+ the moving segment in degrees — here 270° (a long C shape) and
+ 180° (a half circle). Width and height set the diameter; the spinner sizes
  the arc to fill the widget.
 -->
 <screen>

@@ -1,11 +1,11 @@
-```xml title="examples/widgets/slider/lv_example_slider_modes.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/slider/lv_example_slider_modes.xml"
+```xml title="examples/widgets/slider/lv_example_slider_modes.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/slider/lv_example_slider_modes.xml"
 <!--
  @title Slider modes
  @brief Compare normal, symmetrical, and range modes.
 
  Normal fills from min_value to value. Symmetrical needs a range that crosses zero and
  fills outward from the middle, so positive and negative values pull the indicator in
- opposite directions. Range mode draws a band between left_value and value, useful for
+ opposite directions. Range mode draws a band between start_value and value, useful for
  picking an interval rather than a single number.
 -->
 <screen>
@@ -19,10 +19,10 @@
 		style_flex_track_place="center"
 		style_pad_row="16"
 	>
-		<!-- 💡 Switch mode and range values together: symmetrical needs negative+positive range, range mode uses left_value + value. -->
+		<!-- 💡 Switch mode and range values together: symmetrical needs negative+positive range, range mode uses start_value + value. -->
 		<!-- Normal mode -->
 		<lv_slider name="slider_1" width="90%" height="20" mode="normal" min_value="0" max_value="100" value="70">
-			<lv_label name="label_1" align="center" text="Normal" style_text_color="#text_color" />
+			<lv_label name="label_1" align="center" text="Normal" style_text_color="{text_color}" />
 		</lv_slider>
 
 		<!-- Symmetrical mode around zero -->
@@ -35,10 +35,10 @@
 			max_value="100"
 			value="45"
 		>
-			<lv_label name="label_2" align="center" text="Symmetrical" style_text_color="#text_color" />
+			<lv_label name="label_2" align="center" text="Symmetrical" style_text_color="{text_color}" />
 		</lv_slider>
 
-		<!-- Range mode with left and right values -->
+		<!-- Range mode with start and end values -->
 		<lv_slider
 			name="slider_3"
 			width="90%"
@@ -49,7 +49,7 @@
 			start_value="25"
 			value="80"
 		>
-			<lv_label name="label_3" align="center" text="Range" style_text_color="#text_color" />
+			<lv_label name="label_3" align="center" text="Range" style_text_color="{text_color}" />
 		</lv_slider>
 	</view>
 </screen>

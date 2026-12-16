@@ -1,4 +1,4 @@
-```xml title="examples/layouts/flex/lv_example_flex_grow.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/layouts/flex/lv_example_flex_grow.xml"
+```xml title="examples/layouts/flex/lv_example_flex_grow.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/layouts/flex/lv_example_flex_grow.xml"
 <!--
  @title Flex grow
  @brief Distribute leftover row space by weight.
@@ -10,11 +10,10 @@
 <screen>
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center">
 		<!-- 💡 Adjust the flex_grow values (e.g. 1, 3, 5) to see how free space is distributed. -->
-		<!-- A row with 3 items. The first have fixed widths.
+		<!-- A row with 3 items. The first has a fixed width.
 		     The middle and the right items grow to fill the remaining space.
 		     "A" gets 1 portion, "B" gets 2 portions of the free space.
-		     Try changing the style_flex_grow values to see the effect. -->
-		<!-- Demo row for grow behavior -->
+		     Try changing the flex_grow values to see the effect. -->
 		<lv_obj name="container" flex_flow="row" width="90%" height="content">
 			<!-- Fixed-width item on the left -->
 			<lv_button name="button_1" width="50" height="content">

@@ -1,4 +1,4 @@
-```xml title="examples/widgets/arc/lv_example_arc_img_indicator.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/arc/lv_example_arc_img_indicator.xml"
+```xml title="examples/widgets/arc/lv_example_arc_img_indicator.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/arc/lv_example_arc_img_indicator.xml"
 <!--
  @title Arc image indicator
  @brief Use bitmaps as the arc background and indicator — the arc shape is cut from each image.
@@ -6,8 +6,8 @@
  `arc_image_src` replaces the solid `arc_color` with pixels sampled from a bitmap,
  centred on the arc's centre point. Here the MAIN part uses a dark segmented-ring
  bitmap so the background track shows individual tiles, and the INDICATOR part uses
- a glowing-cyan version of the same ring so the filled portion lights up. Both images
- are 224×224 and match the 180×180 widget with `arc_width="23"`.
+ a glowing-cyan version of the same ring so the filled portion lights up. The
+ `arc_width` is large enough to show the full width of the ring.
 -->
 <screen>
 	<styles>
@@ -15,12 +15,12 @@
 		<style name="style_arc_bg" arc_image_src="img_arc_bg" arc_width="40" arc_rounded="false" />
 		<!-- Indicator ring: glowing cyan bitmap clipped to the swept angle -->
 		<style name="style_arc_indicator" arc_image_src="img_arc_indicator" arc_width="40" arc_rounded="false" />
-		<!-- Knob: Just hid it -->
+		<!-- Knob: hidden -->
 		<style name="style_arc_knob" opa="0" />
 	</styles>
 
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="0">
-		<!-- 💡 Change value to sweep the glowing cyan indicator across the dark segmented background. -->
+		<!-- 💡 Drag the arc to sweep the glowing cyan indicator across the dark segmented background. -->
 		<lv_arc name="arc"
 			width="200"
 			height="200"

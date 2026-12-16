@@ -1,4 +1,4 @@
-```xml title="examples/layouts/flex/lv_example_flex_rtl.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/layouts/flex/lv_example_flex_rtl.xml"
+```xml title="examples/layouts/flex/lv_example_flex_rtl.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/layouts/flex/lv_example_flex_rtl.xml"
 <!--
  @title Flex RTL
  @brief Reverse the main axis direction with style_base_dir.
@@ -15,7 +15,6 @@
 
 	<view flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center" style_flex_track_place="center" style_pad_row="10">
 		<!-- 💡 Switch style_base_dir between ltr and rtl to compare item ordering on the same row setup. -->
-		<!-- LTR row for comparison -->
 		<!-- Default left-to-right row -->
 		<lv_label name="label_1" text="LTR (default):" />
 		<lv_obj name="container_1" flex_flow="row" width="90%" height="content">
@@ -31,7 +30,6 @@
 		</lv_obj>
 
 		<!-- RTL row: style_base_dir="rtl" reverses the main axis direction -->
-		<!-- Right-to-left row with the same children -->
 		<lv_label name="label_5" text="RTL:" />
 		<lv_obj name="container_2" flex_flow="row" style_base_dir="rtl" width="90%" height="content">
 			<lv_label name="label_6" style_bg_color="0x3498db" text="First">

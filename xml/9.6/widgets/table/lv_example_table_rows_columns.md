@@ -1,4 +1,4 @@
-```xml title="examples/widgets/table/lv_example_table_rows_columns.xml" source="https://github.com/lvgl/lvgl/blob/38a0b38fe8b63007e0662eb03e4c9a722f32b6ff/examples/widgets/table/lv_example_table_rows_columns.xml"
+```xml title="examples/widgets/table/lv_example_table_rows_columns.xml" source="https://github.com/lvgl/lvgl/blob/fdbd409217d1e0b85984897813f9f0651c5ea1c4/examples/widgets/table/lv_example_table_rows_columns.xml"
 <!--
  @title Table rows and columns
  @brief Set the table dimensions explicitly so the grid is sized before cells are placed.
@@ -19,7 +19,7 @@
 			<lv_table-cell row="0" column="0" value="A" />
 			<lv_table-cell row="0" column="1" value="B" />
 			<lv_table-cell row="2" column="1" value="middle" />
-			<lv_table-cell row="8" column="0" value="8th" />
+			<lv_table-cell row="8" column="0" value="row 8" />
 			<lv_table-cell row="9" column="0" value="last row" />
 		</lv_table>
 	</view>
