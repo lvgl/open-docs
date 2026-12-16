@@ -71,7 +71,6 @@ api:
 | `arduino_sd_fs_drv` | <ApiLink name="lv_fs_drv_t" /> |  |
 | `frogfs_fs_drv` | <ApiLink name="lv_fs_drv_t" /> |  |
 | `ft_context` | <ApiLink name="_lv_freetype_context_t" display="struct _lv_freetype_context_t *" /> |  |
-| `font_fmt_rle` | <ApiLink name="lv_font_fmt_rle_t" /> |  |
 | `span_snippet_stack` | `struct _snippet_stack *` |  |
 | `profiler_context` | `struct _lv_profiler_builtin_ctx_t *` |  |
 | `sysmon_mem` | <ApiLink name="lv_sysmon_backend_data_t" /> |  |
@@ -91,7 +90,7 @@ api:
 
 ## Typedefs
 
-<ApiMember kind="typedef" name="lv_global_t" file="private/core/lv_global.h" line={263} url="https://github.com/lvgl/lvgl/tree/1106dc5b2ffeb86b0d599d66345ce5b35b3abd9c/src/core/lv_global.h#L263">
+<ApiMember kind="typedef" name="lv_global_t" file="private/core/lv_global.h" line={255} url="https://github.com/lvgl/lvgl/tree/feafb9e67cbff821583bbbc982e79341995a6d01/src/core/lv_global.h#L255">
 
 ### lv_global_t
 
@@ -104,7 +103,7 @@ typedef struct _lv_global_t lv_global_t
 
 ## Macros
 
-<ApiMember kind="macro" name="ZERO_MEM_SENTINEL" file="private/core/lv_global.h" line={43} url="https://github.com/lvgl/lvgl/tree/1106dc5b2ffeb86b0d599d66345ce5b35b3abd9c/src/core/lv_global.h#L43">
+<ApiMember kind="macro" name="ZERO_MEM_SENTINEL" file="private/core/lv_global.h" line={39} url="https://github.com/lvgl/lvgl/tree/feafb9e67cbff821583bbbc982e79341995a6d01/src/core/lv_global.h#L39">
 
 ### ZERO_MEM_SENTINEL
 
@@ -115,7 +114,7 @@ typedef struct _lv_global_t lv_global_t
 
 </ApiMember>
 
-<ApiMember kind="macro" name="LV_GLOBAL_DEFAULT" file="private/core/lv_global.h" line={280} url="https://github.com/lvgl/lvgl/tree/1106dc5b2ffeb86b0d599d66345ce5b35b3abd9c/src/core/lv_global.h#L280">
+<ApiMember kind="macro" name="LV_GLOBAL_DEFAULT" file="private/core/lv_global.h" line={272} url="https://github.com/lvgl/lvgl/tree/feafb9e67cbff821583bbbc982e79341995a6d01/src/core/lv_global.h#L272">
 
 ### LV_GLOBAL_DEFAULT
 
@@ -129,7 +128,7 @@ typedef struct _lv_global_t lv_global_t
 
 ## Variables
 
-<ApiMember kind="variable" name="lv_global" file="private/core/lv_global.h" line={279} url="https://github.com/lvgl/lvgl/tree/1106dc5b2ffeb86b0d599d66345ce5b35b3abd9c/src/core/lv_global.h#L279">
+<ApiMember kind="variable" name="lv_global" file="private/core/lv_global.h" line={271} url="https://github.com/lvgl/lvgl/tree/feafb9e67cbff821583bbbc982e79341995a6d01/src/core/lv_global.h#L271">
 
 ### lv_global
 
@@ -143,7 +142,7 @@ lv_global_t lv_global
 ## Dependencies
 
 <FileIncludes
-  includes={["lvgl_public.h", "lv_draw_sw.h", "lv_os_private.h", "lv_tlsf.h", "lv_font_fmt_txt_private.h", "lv_timer_private.h", "lv_anim_private.h", "lv_tick_private.h", "lv_draw_buf_private.h", "lv_draw_private.h", "lv_draw_sw_private.h", "lv_draw_sw_mask_private.h", "lv_tlsf_private.h", "lv_sysmon_private.h", "lv_test_private.h", "lv_layout_private.h"]}
+  includes={["lvgl_public.h", "lv_draw_sw.h", "lv_os_private.h", "lv_tlsf.h", "lv_timer_private.h", "lv_anim_private.h", "lv_tick_private.h", "lv_draw_buf_private.h", "lv_draw_private.h", "lv_draw_sw_private.h", "lv_draw_sw_mask_private.h", "lv_tlsf_private.h", "lv_sysmon_private.h", "lv_test_private.h", "lv_layout_private.h"]}
   includedBy={["lv_draw_eve_private.h", "lvgl_private.h"]}
   transitiveIncludes={["lv_cache.h", "lv_cache_class.h", "lv_cache_entry.h", "lv_cache_lru_ll.h", "lv_cache_lru_rb.h", "lv_cache_sc_da.h", "lv_draw_sw_blend.h", "lv_draw_sw_mask.h", "lv_image_cache.h", "lv_iter_private.h"]}
 />
