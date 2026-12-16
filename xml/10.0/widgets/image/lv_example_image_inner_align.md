@@ -1,4 +1,4 @@
-```xml title="examples/widgets/image/lv_example_image_inner_align.xml" source="https://github.com/lvgl/lvgl/blob/ed8523cb4e60f12a529f78fd8367e1ec7ec4cdcc/examples/widgets/image/lv_example_image_inner_align.xml"
+```xml title="examples/widgets/image/lv_example_image_inner_align.xml" source="https://github.com/lvgl/lvgl/blob/201af70692fa779a2b00c030414b1a06f4b8c803/examples/widgets/image/lv_example_image_inner_align.xml"
 <!--
  @title Image inner align
  @brief Choose where the image sits when the widget is larger than the image.
