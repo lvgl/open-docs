@@ -1,4 +1,4 @@
-```xml title="examples/styles/lv_example_style_image.xml" source="https://github.com/lvgl/lvgl/blob/535425e98ac7a274480040b77beb4d16345bc24a/examples/styles/lv_example_style_image.xml"
+```xml title="examples/styles/lv_example_style_image.xml" source="https://github.com/lvgl/lvgl/blob/ed8523cb4e60f12a529f78fd8367e1ec7ec4cdcc/examples/styles/lv_example_style_image.xml"
 <!--
  @title Image recolor
  @brief Tint and frame an image purely through style properties.
