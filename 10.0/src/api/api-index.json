@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-17T20:13:51.486Z",
-    "symbolCount": 9111
+    "generatedAt": "2026-12-18T13:07:20.456Z",
+    "symbolCount": 9117
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -28061,6 +28061,11 @@
       "anchor": "lv_chart_set_update_mode",
       "kind": "function"
     },
+    "lv_chart_set_curve_mode": {
+      "path": "api/public/widgets/lv_chart_h",
+      "anchor": "lv_chart_set_curve_mode",
+      "kind": "function"
+    },
     "lv_chart_set_div_line_count": {
       "path": "api/public/widgets/lv_chart_h",
       "anchor": "lv_chart_set_div_line_count",
@@ -28089,6 +28094,11 @@
     "lv_chart_get_update_mode": {
       "path": "api/public/widgets/lv_chart_h",
       "anchor": "lv_chart_get_update_mode",
+      "kind": "function"
+    },
+    "lv_chart_get_curve_mode": {
+      "path": "api/public/widgets/lv_chart_h",
+      "anchor": "lv_chart_get_curve_mode",
       "kind": "function"
     },
     "lv_chart_get_hor_div_line_count": {
@@ -28301,6 +28311,21 @@
       "anchor": "lv_chart_update_mode_t",
       "kind": "enumvalue"
     },
+    "lv_chart_curve_mode_t": {
+      "path": "api/public/widgets/lv_chart_h",
+      "anchor": "lv_chart_curve_mode_t",
+      "kind": "enum"
+    },
+    "LV_CHART_CURVE_MODE_SMOOTH": {
+      "path": "api/public/widgets/lv_chart_h",
+      "anchor": "lv_chart_curve_mode_t",
+      "kind": "enumvalue"
+    },
+    "LV_CHART_CURVE_MODE_MONOTONE": {
+      "path": "api/public/widgets/lv_chart_h",
+      "anchor": "lv_chart_curve_mode_t",
+      "kind": "enumvalue"
+    },
     "lv_chart_axis_t": {
       "path": "api/public/widgets/lv_chart_h",
       "anchor": "lv_chart_axis_t",
@@ -28357,6 +28382,11 @@
       "kind": "enumvalue"
     },
     "LV_PROPERTY_CHART_VER_DIV_LINE_COUNT": {
+      "path": "api/public/widgets/lv_chart_h",
+      "anchor": "_lv_property_chart_id_t",
+      "kind": "enumvalue"
+    },
+    "LV_PROPERTY_CHART_CURVE_MODE": {
       "path": "api/public/widgets/lv_chart_h",
       "anchor": "_lv_property_chart_id_t",
       "kind": "enumvalue"
