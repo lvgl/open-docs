@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-20T07:55:51.616Z",
-    "symbolCount": 9117
+    "generatedAt": "2026-12-20T21:32:03.451Z",
+    "symbolCount": 9118
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -25744,6 +25744,11 @@
     "LV_NORETURN": {
       "path": "api/public/lv_types_h",
       "anchor": "LV_NORETURN",
+      "kind": "macro"
+    },
+    "LV_NOINLINE": {
+      "path": "api/public/lv_types_h",
+      "anchor": "LV_NOINLINE",
       "kind": "macro"
     },
     "LV_UNREACHABLE": {
