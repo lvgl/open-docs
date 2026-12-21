@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-20T21:32:03.451Z",
-    "symbolCount": 9118
+    "generatedAt": "2026-12-21T13:51:29.194Z",
+    "symbolCount": 9120
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -34726,6 +34726,11 @@
       "anchor": "lv_nanovg_path_append_rect",
       "kind": "function"
     },
+    "lv_nanovg_path_append_vector_path": {
+      "path": "api/private/draw/nanovg/lv_nanovg_utils_h",
+      "anchor": "lv_nanovg_path_append_vector_path",
+      "kind": "function"
+    },
     "lv_nanovg_path_append_area": {
       "path": "api/private/draw/nanovg/lv_nanovg_utils_h",
       "anchor": "lv_nanovg_path_append_area",
@@ -34760,6 +34765,11 @@
       "path": "api/private/draw/nanovg/lv_nanovg_utils_h",
       "anchor": "lv_nanovg_reshape_global_image",
       "kind": "function"
+    },
+    "LV_NANOVG_WINDING_KEEP": {
+      "path": "api/private/draw/nanovg/lv_nanovg_utils_h",
+      "anchor": "LV_NANOVG_WINDING_KEEP",
+      "kind": "macro"
     },
     "lv_draw_nema_gfx.h": {
       "path": "api/private/draw/nema_gfx/lv_draw_nema_gfx_h",
