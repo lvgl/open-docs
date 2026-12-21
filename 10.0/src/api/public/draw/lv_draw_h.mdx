@@ -2,21 +2,21 @@
 title: lv_draw.h
 description: API reference for lv_draw.h
 api:
-  functions: [lv_draw_init, lv_draw_deinit, lv_draw_create_unit, lv_draw_wait_for_finish, lv_draw_get_unit_count, lv_draw_unit_send_event, lv_layer_init, lv_layer_reset, lv_draw_layer_create, lv_draw_layer_get_alpha_cf, lv_draw_layer_init, lv_draw_layer_go_to_xy, lv_draw_dsc_get_type, lv_draw_layer_create_drop_shadow, lv_draw_layer_finish_drop_shadow, lv_draw_layer_dealloc_buf, lv_draw_layer_deinit, lv_draw_layer_delete, lv_draw_unit_get_next, lv_draw_unit_get_name, lv_draw_unit_get_draw_count, lv_draw_get_dropped_count, lv_draw_reset_counters]
+  functions: [lv_draw_init, lv_draw_deinit, lv_draw_create_unit, lv_draw_wait_for_finish, lv_draw_get_unit_count, lv_draw_unit_send_event, lv_layer_init, lv_layer_reset, lv_draw_layer_create, lv_draw_layer_get_alpha_cf, lv_draw_layer_init, lv_draw_layer_go_to_xy, lv_draw_dsc_get_type, lv_draw_layer_create_drop_shadow, lv_draw_layer_finish_drop_shadow, lv_draw_layer_dealloc_buf, lv_draw_layer_deinit, lv_draw_layer_delete, lv_draw_get_dropped_count, lv_draw_reset_counters]
   enums: [lv_draw_dsc_type_t]
   structs: [_lv_layer_t, lv_draw_dsc_t]
 ---
 
 <RelatedHeaders name="lv_draw_private.h" isPrivate={false} />
 
-<ApiSummary functions={23} enums={1} structs={2} />
+<ApiSummary functions={20} enums={1} structs={2} />
 
 ## Functions
 
-<ApiTabs items={["Getters (7)","Other (16)"]}>
-<ApiTab value="Getters (7)">
+<ApiTabs items={["Getters (4)","Other (16)"]}>
+<ApiTab value="Getters (4)">
 
-<ApiMember kind="function" name="lv_draw_get_unit_count" file="public/draw/lv_draw.h" line={195} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L195">
+<ApiMember kind="function" name="lv_draw_get_unit_count" file="public/draw/lv_draw.h" line={195} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L195">
 
 ### lv_draw_get_unit_count
 
@@ -29,11 +29,11 @@ uint32_t lv_draw_get_unit_count(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_get_alpha_cf" file="public/draw/lv_draw.h" line={235} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L235">
+<ApiMember kind="function" name="lv_draw_layer_get_alpha_cf" file="public/draw/lv_draw.h" line={237} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L237">
 
 ### lv_draw_layer_get_alpha_cf
 
-Get the color format for a new layer that needs alpha, drawn on `parent_layer`. It's the format the draw unit drawing into the layer prefers: `LV_COLOR_FORMAT_ARGB8888`, or `LV_COLOR_FORMAT_ARGB8888_PREMULTIPLIED` for GPUs that blend in premultiplied alpha.
+Get the color format for a new layer that needs alpha, drawn on `parent_layer`. It's the format the draw unit of `parent_layer`'s display prefers: `LV_COLOR_FORMAT_ARGB8888`, or `LV_COLOR_FORMAT_ARGB8888_PREMULTIPLIED` for GPUs that blend in premultiplied alpha.
 
 ```c
 lv_color_format_t lv_draw_layer_get_alpha_cf(lv_layer_t *parent_layer)
@@ -50,7 +50,7 @@ lv_color_format_t lv_draw_layer_get_alpha_cf(lv_layer_t *parent_layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_dsc_get_type" file="public/draw/lv_draw.h" line={264} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L264">
+<ApiMember kind="function" name="lv_draw_dsc_get_type" file="public/draw/lv_draw.h" line={268} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L268">
 
 ### lv_draw_dsc_get_type
 
@@ -71,73 +71,7 @@ lv_draw_dsc_type_t lv_draw_dsc_get_type(const lv_draw_dsc_t *dsc)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_unit_get_next" file="public/draw/lv_draw.h" line={298} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L298">
-
-### lv_draw_unit_get_next
-
-Get the next draw unit.
-
-```c
-lv_draw_unit_t * lv_draw_unit_get_next(lv_draw_unit_t *unit)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `unit` | <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> | a draw unit, or NULL to get the first one, which is the main unit **May** be `NULL`. |
-
-**Returns:** <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> — the draw unit after `unit`, or NULL after the last one
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_unit_get_name" file="public/draw/lv_draw.h" line={305} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L305">
-
-### lv_draw_unit_get_name
-
-Get the name of a draw unit, e.g. "SW".
-
-```c
-const char * lv_draw_unit_get_name(const lv_draw_unit_t *unit)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `unit` | <ApiLink name="lv_draw_unit_t" display="const lv_draw_unit_t *" /> | pointer to a draw unit |
-
-**Returns:** `const char *` — the name of the draw unit
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_unit_get_draw_count" file="public/draw/lv_draw.h" line={317} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L317">
-
-### lv_draw_unit_get_draw_count
-
-Get how many descriptors of a type a draw unit has drawn since the last reset, including those it drew as the fallback of another unit.
-
-Always 0 if LV_USE_DRAW_COUNTERS is disabled
-
-```c
-uint32_t lv_draw_unit_get_draw_count(const lv_draw_unit_t *unit, lv_draw_dsc_type_t type)
-```
-
-<span className="sr-only">Parameters</span>
-
-| Name | Type | Description |
-|------|------|-------------|
-| `unit` | <ApiLink name="lv_draw_unit_t" display="const lv_draw_unit_t *" /> | pointer to a draw unit |
-| `type` | <ApiLink name="lv_draw_dsc_type_t" /> | the draw descriptor type |
-
-**Returns:** `uint32_t` — the number of descriptors drawn
-
-
-</ApiMember>
-
-<ApiMember kind="function" name="lv_draw_get_dropped_count" file="public/draw/lv_draw.h" line={327} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L327">
+<ApiMember kind="function" name="lv_draw_get_dropped_count" file="public/draw/lv_draw.h" line={305} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L305">
 
 ### lv_draw_get_dropped_count
 
@@ -163,7 +97,7 @@ uint32_t lv_draw_get_dropped_count(lv_draw_dsc_type_t type)
 </ApiTab>
 <ApiTab value="Other (16)">
 
-<ApiMember kind="function" name="lv_draw_init" file="public/draw/lv_draw.h" line={172} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L172">
+<ApiMember kind="function" name="lv_draw_init" file="public/draw/lv_draw.h" line={172} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L172">
 
 ### lv_draw_init
 
@@ -176,7 +110,7 @@ void lv_draw_init(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_deinit" file="public/draw/lv_draw.h" line={177} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L177">
+<ApiMember kind="function" name="lv_draw_deinit" file="public/draw/lv_draw.h" line={177} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L177">
 
 ### lv_draw_deinit
 
@@ -189,7 +123,7 @@ void lv_draw_deinit(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_create_unit" file="public/draw/lv_draw.h" line={185} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L185">
+<ApiMember kind="function" name="lv_draw_create_unit" file="public/draw/lv_draw.h" line={185} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L185">
 
 ### lv_draw_create_unit
 
@@ -208,7 +142,7 @@ void * lv_draw_create_unit(size_t size)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_wait_for_finish" file="public/draw/lv_draw.h" line={190} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L190">
+<ApiMember kind="function" name="lv_draw_wait_for_finish" file="public/draw/lv_draw.h" line={190} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L190">
 
 ### lv_draw_wait_for_finish
 
@@ -221,7 +155,7 @@ void lv_draw_wait_for_finish(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_unit_send_event" file="public/draw/lv_draw.h" line={205} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L205">
+<ApiMember kind="function" name="lv_draw_unit_send_event" file="public/draw/lv_draw.h" line={205} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L205">
 
 ### lv_draw_unit_send_event
 
@@ -242,7 +176,7 @@ void lv_draw_unit_send_event(const char *name, lv_event_code_t code, void *param
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_layer_init" file="public/draw/lv_draw.h" line={211} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L211">
+<ApiMember kind="function" name="lv_layer_init" file="public/draw/lv_draw.h" line={211} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L211">
 
 ### lv_layer_init
 
@@ -261,7 +195,7 @@ void lv_layer_init(lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_layer_reset" file="public/draw/lv_draw.h" line={217} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L217">
+<ApiMember kind="function" name="lv_layer_reset" file="public/draw/lv_draw.h" line={217} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L217">
 
 ### lv_layer_reset
 
@@ -280,7 +214,7 @@ void lv_layer_reset(lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_create" file="public/draw/lv_draw.h" line={226} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L226">
+<ApiMember kind="function" name="lv_draw_layer_create" file="public/draw/lv_draw.h" line={228} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L228">
 
 ### lv_draw_layer_create
 
@@ -294,7 +228,7 @@ lv_layer_t * lv_draw_layer_create(lv_layer_t *parent_layer, lv_color_format_t co
 
 | Name | Type | Description |
 |------|------|-------------|
-| `parent_layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | the parent layer to which the layer will be merged when it's rendered **May** be `NULL`. |
+| `parent_layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | the parent layer to which the layer will be merged when it's rendered. The draw unit of the parent's display draws the layer. The buffer of the layer comes from the interface of that draw unit. |
 | `color_format` | <ApiLink name="lv_color_format_t" /> | the color format of the layer |
 | `area` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> | the areas of the layer (absolute coordinates) |
 
@@ -303,7 +237,7 @@ lv_layer_t * lv_draw_layer_create(lv_layer_t *parent_layer, lv_color_format_t co
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_init" file="public/draw/lv_draw.h" line={246} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L246">
+<ApiMember kind="function" name="lv_draw_layer_init" file="public/draw/lv_draw.h" line={250} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L250">
 
 ### lv_draw_layer_init
 
@@ -318,7 +252,7 @@ lv_result_t lv_draw_layer_init(lv_layer_t *layer, lv_layer_t *parent_layer, lv_c
 | Name | Type | Description |
 |------|------|-------------|
 | `layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | pointer the layer to initialize (its lifetime needs to be managed by the user) |
-| `parent_layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | the parent layer to which the layer will be merged when it's rendered **May** be `NULL`. |
+| `parent_layer` | <ApiLink name="lv_layer_t" display="lv_layer_t *" /> | the parent layer to which the layer will be merged when it's rendered. The draw unit of the parent's display draws the layer. The buffer of the layer comes from the interface of that draw unit. |
 | `color_format` | <ApiLink name="lv_color_format_t" /> | the color format of the layer |
 | `area` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> | the areas of the layer (absolute coordinates) |
 
@@ -327,7 +261,7 @@ lv_result_t lv_draw_layer_init(lv_layer_t *layer, lv_layer_t *parent_layer, lv_c
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_go_to_xy" file="public/draw/lv_draw.h" line={257} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L257">
+<ApiMember kind="function" name="lv_draw_layer_go_to_xy" file="public/draw/lv_draw.h" line={261} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L261">
 
 ### lv_draw_layer_go_to_xy
 
@@ -350,7 +284,7 @@ void * lv_draw_layer_go_to_xy(lv_layer_t *layer, int32_t x, int32_t y)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_create_drop_shadow" file="public/draw/lv_draw.h" line={268} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L268">
+<ApiMember kind="function" name="lv_draw_layer_create_drop_shadow" file="public/draw/lv_draw.h" line={272} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L272">
 
 ### lv_draw_layer_create_drop_shadow
 
@@ -369,7 +303,7 @@ lv_layer_t * lv_draw_layer_create_drop_shadow(lv_layer_t *parent_layer, const lv
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_finish_drop_shadow" file="public/draw/lv_draw.h" line={271} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L271">
+<ApiMember kind="function" name="lv_draw_layer_finish_drop_shadow" file="public/draw/lv_draw.h" line={275} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L275">
 
 ### lv_draw_layer_finish_drop_shadow
 
@@ -387,7 +321,7 @@ void lv_draw_layer_finish_drop_shadow(lv_layer_t *drop_shadow_layer, const lv_dr
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_dealloc_buf" file="public/draw/lv_draw.h" line={279} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L279">
+<ApiMember kind="function" name="lv_draw_layer_dealloc_buf" file="public/draw/lv_draw.h" line={283} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L283">
 
 ### lv_draw_layer_dealloc_buf
 
@@ -406,7 +340,7 @@ void lv_draw_layer_dealloc_buf(lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_deinit" file="public/draw/lv_draw.h" line={285} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L285">
+<ApiMember kind="function" name="lv_draw_layer_deinit" file="public/draw/lv_draw.h" line={289} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L289">
 
 ### lv_draw_layer_deinit
 
@@ -425,7 +359,7 @@ void lv_draw_layer_deinit(lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_delete" file="public/draw/lv_draw.h" line={291} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L291">
+<ApiMember kind="function" name="lv_draw_layer_delete" file="public/draw/lv_draw.h" line={295} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L295">
 
 ### lv_draw_layer_delete
 
@@ -444,7 +378,7 @@ void lv_draw_layer_delete(lv_layer_t *layer)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_reset_counters" file="public/draw/lv_draw.h" line={332} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L332">
+<ApiMember kind="function" name="lv_draw_reset_counters" file="public/draw/lv_draw.h" line={310} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L310">
 
 ### lv_draw_reset_counters
 
@@ -461,7 +395,7 @@ void lv_draw_reset_counters(void)
 </ApiTabs>
 ## Enums
 
-<ApiMember kind="enum" name="lv_draw_dsc_type_t" file="public/draw/lv_draw.h" line={43} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/draw/lv_draw.h#L43">
+<ApiMember kind="enum" name="lv_draw_dsc_type_t" file="public/draw/lv_draw.h" line={43} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw.h#L43">
 
 ### lv_draw_dsc_type_t
 
@@ -491,8 +425,8 @@ Modified by NXP in 2024
 
 <TypeUsedBy name="lv_draw_dsc_type_t" count={3}>
 
-- `lv_draw_unit_get_draw_count` — param `type`
 - `lv_draw_get_dropped_count` — param `type`
+- `lv_draw_unit_get_draw_count` — param `type`
 - `lv_draw_dsc_submit` — param `type`
 
 </TypeUsedBy>
@@ -573,6 +507,6 @@ Modified by NXP in 2024
 
 <FileIncludes
   includes={["lv_conf_internal.h", "lv_types.h", "lv_style.h", "lv_text.h", "lv_profiler.h", "lv_matrix.h", "lv_event.h", "lv_draw_buf.h"]}
-  includedBy={["lv_api_map_v9_6.h", "lv_draw_3d.h", "lv_draw_arc.h", "lv_draw_blur.h", "lv_draw_image.h", "lv_draw_label.h", "lv_draw_line.h", "lv_draw_mask.h", "lv_draw_rect.h", "lvgl.h", "lv_image.h", "lv_label.h"]}
+  includedBy={["lv_api_map_v9_6.h", "lv_draw_3d.h", "lv_draw_arc.h", "lv_draw_blur.h", "lv_draw_image.h", "lv_draw_label.h", "lv_draw_line.h", "lv_draw_mask.h", "lv_draw_rect.h", "lv_draw_unit.h", "lvgl.h", "lv_image.h", "lv_label.h"]}
   transitiveIncludes={["lv_anim.h", "lv_area.h", "lv_assert.h", "lv_bidi.h", "lv_color.h", "lv_color_op.h", "lv_ext_data.h", "lv_flex.h", "lv_font.h", "lv_grad.h", "lv_grid.h", "lv_image_dsc.h", "lv_layout.h", "lv_log.h", "lv_math.h", "lv_mem.h", "lv_palette.h", "lv_profiler_builtin.h", "lv_sprintf.h", "lv_string.h", "lv_style_gen.h", "lv_symbol_def.h"]}
 />

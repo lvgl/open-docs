@@ -12,7 +12,7 @@ api:
 
 ## Functions
 
-<ApiMember kind="function" name="lv_image_decoder_init" file="private/image/lv_image_decoder_private.h" line={132} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/src/image/lv_image_decoder_private.h#L132">
+<ApiMember kind="function" name="lv_image_decoder_init" file="private/image/lv_image_decoder_private.h" line={139} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/src/image/lv_image_decoder_private.h#L139">
 
 ### lv_image_decoder_init
 
@@ -32,7 +32,7 @@ void lv_image_decoder_init(uint32_t image_cache_size, uint32_t image_header_coun
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_image_decoder_deinit" file="private/image/lv_image_decoder_private.h" line={137} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/src/image/lv_image_decoder_private.h#L137">
+<ApiMember kind="function" name="lv_image_decoder_deinit" file="private/image/lv_image_decoder_private.h" line={144} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/src/image/lv_image_decoder_private.h#L144">
 
 ### lv_image_decoder_deinit
 
@@ -45,22 +45,27 @@ void lv_image_decoder_deinit(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_image_decoder_add_to_cache" file="private/image/lv_image_decoder_private.h" line={139} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/src/image/lv_image_decoder_private.h#L139">
+<ApiMember kind="function" name="lv_image_decoder_add_to_cache" file="private/image/lv_image_decoder_private.h" line={156} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/src/image/lv_image_decoder_private.h#L156">
 
 ### lv_image_decoder_add_to_cache
 
+Add a decoded image to the image cache. Later opens of the same source with the same interface find the entry.
+
 ```c
-lv_cache_entry_t * lv_image_decoder_add_to_cache(lv_image_decoder_t *decoder, lv_image_cache_data_t *search_key, const lv_draw_buf_t *decoded, void *user_data)
+lv_cache_entry_t * lv_image_decoder_add_to_cache(lv_image_decoder_t *decoder, lv_image_cache_data_t *search_key, const lv_draw_buf_interface_t *ifc, const lv_draw_buf_t *decoded, void *user_data)
 ```
 
 <span className="sr-only">Parameters</span>
 
-| Name | Type |
-|------|------|
-| `decoder` | <ApiLink name="lv_image_decoder_t" display="lv_image_decoder_t *" /> |
-| `search_key` | <ApiLink name="lv_image_cache_data_t" display="lv_image_cache_data_t *" /> |
-| `decoded` | <ApiLink name="lv_draw_buf_t" display="const lv_draw_buf_t *" /> |
-| `user_data` | `void *` |
+| Name | Type | Description |
+|------|------|-------------|
+| `decoder` | <ApiLink name="lv_image_decoder_t" display="lv_image_decoder_t *" /> | the decoder that decoded the image |
+| `search_key` | <ApiLink name="lv_image_cache_data_t" display="lv_image_cache_data_t *" /> | the key: `src`, `src_type` and `slot.size` must be set |
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | the interface the image was opened with (the `ifc` of the open callback) |
+| `decoded` | <ApiLink name="lv_draw_buf_t" display="const lv_draw_buf_t *" /> | the decoded image. The cache frees it. |
+| `user_data` | `void *` | the decoder's data, kept in the entry |
+
+**Returns:** <ApiLink name="lv_cache_entry_t" display="lv_cache_entry_t *" /> — the cache entry, or NULL on error
 
 
 </ApiMember>
@@ -112,6 +117,7 @@ Default args: all field are zero or false.
 | `slot` | <ApiLink name="lv_cache_slot_size_t" /> |  |
 | `src` | `const void *` |  |
 | `src_type` | <ApiLink name="lv_image_src_t" /> |  |
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | The interface the image was opened with. Each interface has its own entry for the same source. <ApiLink name="lv_image_decoder_add_to_cache" display="lv_image_decoder_add_to_cache()" /> sets it. |
 | `decoded` | <ApiLink name="lv_draw_buf_t" display="const lv_draw_buf_t *" /> |  |
 | `decoder` | <ApiLink name="lv_image_decoder_t" display="const lv_image_decoder_t *" /> |  |
 | `user_data` | `void *` |  |
@@ -147,6 +153,7 @@ Describe an image decoding session. Stores data about the decoding
 | `src` | `const void *` | The image source. A file path like "S:my_img.png" or pointer to an <ApiLink name="lv_image_dsc_t" /> variable |
 | `src_type` | <ApiLink name="lv_image_src_t" /> | Type of the source: file or variable. Can be set in `open` function if required |
 | `file` | <ApiLink name="lv_fs_file_t" /> |  |
+| `draw_buf_ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | The interface to create the decoded buffers with. Set by <ApiLink name="lv_image_decoder_open" display="lv_image_decoder_open()" /> |
 | `header` | <ApiLink name="lv_image_header_t" /> | Info about the opened image: color format, size, etc. MUST be set in `open` function |
 | `decoded` | <ApiLink name="lv_draw_buf_t" display="const lv_draw_buf_t *" /> | Pointer to a draw buffer where the image's data (pixels) are stored in a decoded, plain format. MUST be set in `open` or `get_area_cb`function |
 | `palette` | <ApiLink name="lv_color32_t" display="const lv_color32_t *" /> |  |

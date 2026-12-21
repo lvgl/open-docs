@@ -2,38 +2,18 @@
 title: lv_draw_sw_private.h
 description: API reference for lv_draw_sw_private.h
 api:
-  functions: [lv_draw_sw_image_core, lv_draw_sw_get_draw_unit]
+  functions: [lv_draw_sw_image_core]
   structs: [_lv_draw_sw_unit_t]
+  variables: [lv_draw_sw_draw_cbs]
 ---
 
 <RelatedHeaders name="lv_draw_sw.h" isPrivate={true} />
 
-<ApiSummary functions={2} structs={1} />
+<ApiSummary functions={1} structs={1} variables={1} />
 
 ## Functions
 
-<ApiTabs items={["Getters (1)","Other (1)"]}>
-<ApiTab value="Getters (1)">
-
-<ApiMember kind="function" name="lv_draw_sw_get_draw_unit" file="private/draw/sw/lv_draw_sw_private.h" line={76} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/src/draw/sw/lv_draw_sw_private.h#L76">
-
-### lv_draw_sw_get_draw_unit
-
-Get the software draw unit
-
-```c
-lv_draw_unit_t * lv_draw_sw_get_draw_unit(void)
-```
-
-**Returns:** <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> — the software draw unit, or NULL if it's disabled or not created yet
-
-
-</ApiMember>
-
-</ApiTab>
-<ApiTab value="Other (1)">
-
-<ApiMember kind="function" name="lv_draw_sw_image_core" file="private/draw/sw/lv_draw_sw_private.h" line={61} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/src/draw/sw/lv_draw_sw_private.h#L61">
+<ApiMember kind="function" name="lv_draw_sw_image_core" file="private/draw/sw/lv_draw_sw_private.h" line={64} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/src/draw/sw/lv_draw_sw_private.h#L64">
 
 ### lv_draw_sw_image_core
 
@@ -58,8 +38,6 @@ void lv_draw_sw_image_core(lv_layer_t *layer, const lv_draw_image_dsc_t *draw_ds
 
 </ApiMember>
 
-</ApiTab>
-</ApiTabs>
 ## Structs
 
 <ApiMember kind="struct" name="_lv_draw_sw_unit_t">
@@ -69,6 +47,21 @@ void lv_draw_sw_image_core(lv_layer_t *layer, const lv_draw_image_dsc_t *draw_ds
 | Member | Type | Description |
 |--------|------|-------------|
 | `base_unit` | <ApiLink name="lv_draw_unit_t" /> |  |
+
+
+</ApiMember>
+
+## Variables
+
+<ApiMember kind="variable" name="lv_draw_sw_draw_cbs" file="private/draw/sw/lv_draw_sw_private.h" line={51} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/src/draw/sw/lv_draw_sw_private.h#L51">
+
+### lv_draw_sw_draw_cbs
+
+```c
+const lv_draw_unit_draw_cbs_t lv_draw_sw_draw_cbs
+```
+
+The software unit's draw callbacks
 
 
 </ApiMember>

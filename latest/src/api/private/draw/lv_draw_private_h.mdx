@@ -2,17 +2,38 @@
 title: lv_draw_private.h
 description: API reference for lv_draw_private.h
 api:
-  functions: [lv_draw_dsc_submit, lv_draw_layer_init_with_buf]
+  functions: [lv_draw_get_main_unit, lv_draw_dsc_submit, lv_draw_layer_init_with_buf]
   structs: [_lv_draw_mask_t, lv_draw_unit_draw_cbs_t, _lv_draw_unit_t, lv_draw_global_info_t]
 ---
 
 <RelatedHeaders name="lv_draw.h" isPrivate={true} />
 
-<ApiSummary functions={2} structs={4} />
+<ApiSummary functions={3} structs={4} />
 
 ## Functions
 
-<ApiMember kind="function" name="lv_draw_dsc_submit" file="private/draw/lv_draw_private.h" line={183} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/src/draw/lv_draw_private.h#L183">
+<ApiTabs items={["Getters (1)","Other (2)"]}>
+<ApiTab value="Getters (1)">
+
+<ApiMember kind="function" name="lv_draw_get_main_unit" file="private/draw/lv_draw_private.h" line={169} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/src/draw/lv_draw_private.h#L169">
+
+### lv_draw_get_main_unit
+
+Get the main draw unit: the unit created last.
+
+```c
+lv_draw_unit_t * lv_draw_get_main_unit(void)
+```
+
+**Returns:** <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> — the main draw unit, NULL if no draw unit is registered
+
+
+</ApiMember>
+
+</ApiTab>
+<ApiTab value="Other (2)">
+
+<ApiMember kind="function" name="lv_draw_dsc_submit" file="private/draw/lv_draw_private.h" line={190} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/src/draw/lv_draw_private.h#L190">
 
 ### lv_draw_dsc_submit
 
@@ -42,7 +63,7 @@ void lv_draw_dsc_submit(lv_draw_dsc_t *dsc, lv_draw_dsc_type_t type, lv_layer_t 
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_draw_layer_init_with_buf" file="private/draw/lv_draw_private.h" line={193} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/src/draw/lv_draw_private.h#L193">
+<ApiMember kind="function" name="lv_draw_layer_init_with_buf" file="private/draw/lv_draw_private.h" line={200} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/src/draw/lv_draw_private.h#L200">
 
 ### lv_draw_layer_init_with_buf
 
@@ -65,6 +86,8 @@ void lv_draw_layer_init_with_buf(lv_layer_t *layer, lv_layer_t *parent_layer, lv
 
 </ApiMember>
 
+</ApiTab>
+</ApiTabs>
 ## Structs
 
 <ApiMember kind="struct" name="_lv_draw_mask_t">
@@ -130,7 +153,7 @@ The draw callbacks of a draw unit, one per draw descriptor type. NULL for the ty
 | `draw_cbs` | <ApiLink name="lv_draw_unit_draw_cbs_t" display="const lv_draw_unit_draw_cbs_t *" /> | The draw callbacks of the unit. Usually a `static const` table. |
 | `fallback` | <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> | The unit to try when this one can't draw a descriptor. NULL: the descriptor isn't drawn. Set by the unit itself, e.g. to <ApiLink name="lv_draw_sw_get_draw_unit" display="lv_draw_sw_get_draw_unit()" />. |
 | `layer_alpha_cf` | <ApiLink name="lv_color_format_t" /> | The color format of the layers with alpha that LVGL creates for this unit to draw into (see <ApiLink name="lv_draw_layer_get_alpha_cf" display="lv_draw_layer_get_alpha_cf()" />). 0 (`LV_COLOR_FORMAT_UNKNOWN`) means `LV_COLOR_FORMAT_ARGB8888`. |
-| `buf_ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | The interface of the buffers the unit can draw into and read from. Set by the unit itself. The main unit's is the default interface (see <ApiLink name="lv_draw_buf_get_default_interface" display="lv_draw_buf_get_default_interface()" />). NULL: the unit draws into CPU memory (<ApiLink name="lv_draw_buf_get_cpu_interface" display="lv_draw_buf_get_cpu_interface()" />). |
+| `buf_ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | The interface of the buffers the unit can draw into and read from. Set by the unit itself. The buffers and the layers of a display come from the interface of the draw unit of that display (see <ApiLink name="lv_display_get_draw_buf_interface" display="lv_display_get_draw_buf_interface()" />). NULL: the unit draws into CPU memory (<ApiLink name="lv_draw_buf_get_cpu_interface" display="lv_draw_buf_get_cpu_interface()" />). |
 | `wait_for_finish_cb` | `int32_t(*)(lv_draw_unit_t *draw_unit)` | Wait until the unit has finished everything it has queued (e.g. a GPU command list), so that the CPU can read or flush the buffers it drew to. NULL if the unit draws before its draw callbacks return. |
 | `delete_cb` | `int32_t(*)(lv_draw_unit_t *draw_unit)` | Called to delete draw unit. |
 | `event_cb` | `void(*)(lv_event_t *event)` | Called when an event is sent to the draw unit. |

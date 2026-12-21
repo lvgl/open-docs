@@ -12,12 +12,12 @@ api:
 <ApiTabs items={["Getters (1)","Other (4)"]}>
 <ApiTab value="Getters (1)">
 
-<ApiMember kind="function" name="lv_bin_decoder_get_area" file="public/image/lv_bin_decoder.h" line={44} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/image/lv_bin_decoder.h#L44">
+<ApiMember kind="function" name="lv_bin_decoder_get_area" file="public/image/lv_bin_decoder.h" line={44} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/image/lv_bin_decoder.h#L44">
 
 ### lv_bin_decoder_get_area
 
 ```c
-lv_result_t lv_bin_decoder_get_area(lv_image_decoder_t *decoder, lv_image_decoder_dsc_t *dsc, const lv_area_t *full_area, lv_area_t *decoded_area)
+lv_result_t lv_bin_decoder_get_area(lv_image_decoder_t *decoder, lv_image_decoder_dsc_t *dsc, const lv_draw_buf_interface_t *ifc, const lv_area_t *full_area, lv_area_t *decoded_area)
 ```
 
 <span className="sr-only">Parameters</span>
@@ -26,6 +26,7 @@ lv_result_t lv_bin_decoder_get_area(lv_image_decoder_t *decoder, lv_image_decode
 |------|------|
 | `decoder` | <ApiLink name="lv_image_decoder_t" display="lv_image_decoder_t *" /> |
 | `dsc` | <ApiLink name="lv_image_decoder_dsc_t" display="lv_image_decoder_dsc_t *" /> |
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> |
 | `full_area` | <ApiLink name="lv_area_t" display="const lv_area_t *" /> |
 | `decoded_area` | <ApiLink name="lv_area_t" display="lv_area_t *" /> |
 
@@ -35,7 +36,7 @@ lv_result_t lv_bin_decoder_get_area(lv_image_decoder_t *decoder, lv_image_decode
 </ApiTab>
 <ApiTab value="Other (4)">
 
-<ApiMember kind="function" name="lv_bin_decoder_init" file="public/image/lv_bin_decoder.h" line={33} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/image/lv_bin_decoder.h#L33">
+<ApiMember kind="function" name="lv_bin_decoder_init" file="public/image/lv_bin_decoder.h" line={33} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/image/lv_bin_decoder.h#L33">
 
 ### lv_bin_decoder_init
 
@@ -48,7 +49,7 @@ void lv_bin_decoder_init(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_bin_decoder_info" file="public/image/lv_bin_decoder.h" line={42} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/image/lv_bin_decoder.h#L42">
+<ApiMember kind="function" name="lv_bin_decoder_info" file="public/image/lv_bin_decoder.h" line={42} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/image/lv_bin_decoder.h#L42">
 
 ### lv_bin_decoder_info
 
@@ -71,14 +72,14 @@ lv_result_t lv_bin_decoder_info(lv_image_decoder_t *decoder, lv_image_decoder_ds
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_bin_decoder_open" file="public/image/lv_bin_decoder.h" line={53} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/image/lv_bin_decoder.h#L53">
+<ApiMember kind="function" name="lv_bin_decoder_open" file="public/image/lv_bin_decoder.h" line={55} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/image/lv_bin_decoder.h#L55">
 
 ### lv_bin_decoder_open
 
 Open a lvgl binary image
 
 ```c
-lv_result_t lv_bin_decoder_open(lv_image_decoder_t *decoder, lv_image_decoder_dsc_t *dsc)
+lv_result_t lv_bin_decoder_open(lv_image_decoder_t *decoder, lv_image_decoder_dsc_t *dsc, const lv_draw_buf_interface_t *ifc)
 ```
 
 <span className="sr-only">Parameters</span>
@@ -87,13 +88,14 @@ lv_result_t lv_bin_decoder_open(lv_image_decoder_t *decoder, lv_image_decoder_ds
 |------|------|-------------|
 | `decoder` | <ApiLink name="lv_image_decoder_t" display="lv_image_decoder_t *" /> | the decoder where this function belongs |
 | `dsc` | <ApiLink name="lv_image_decoder_dsc_t" display="lv_image_decoder_dsc_t *" /> | pointer to decoder descriptor. `src`, `style` are already initialized in it. |
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | the interface to create the decoded image with |
 
 **Returns:** <ApiLink name="lv_result_t" /> — LV_RESULT_OK: the info is successfully stored in `header`; LV_RESULT_INVALID: unknown format or other error.
 
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_bin_decoder_close" file="public/image/lv_bin_decoder.h" line={60} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/image/lv_bin_decoder.h#L60">
+<ApiMember kind="function" name="lv_bin_decoder_close" file="public/image/lv_bin_decoder.h" line={63} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/image/lv_bin_decoder.h#L63">
 
 ### lv_bin_decoder_close
 

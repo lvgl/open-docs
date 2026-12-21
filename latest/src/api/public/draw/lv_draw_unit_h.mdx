@@ -1,0 +1,129 @@
+---
+title: lv_draw_unit.h
+description: API reference for lv_draw_unit.h
+api:
+  functions: [lv_draw_unit_get_next, lv_draw_unit_get_name, lv_draw_unit_get_draw_count, lv_draw_sw_get_draw_unit, lv_draw_nanovg_get_draw_unit, lv_draw_opengles_get_draw_unit]
+---
+
+<ApiSummary functions={6} />
+
+## Functions
+
+<ApiMember kind="function" name="lv_draw_unit_get_next" file="public/draw/lv_draw_unit.h" line={36} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw_unit.h#L36">
+
+### lv_draw_unit_get_next
+
+Get the next draw unit.
+
+```c
+lv_draw_unit_t * lv_draw_unit_get_next(lv_draw_unit_t *unit)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `unit` | <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> | a draw unit, or NULL to get the first one, which is the main unit **May** be `NULL`. |
+
+**Returns:** <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> — the draw unit after `unit`, or NULL after the last one
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_unit_get_name" file="public/draw/lv_draw_unit.h" line={43} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw_unit.h#L43">
+
+### lv_draw_unit_get_name
+
+Get the name of a draw unit, e.g. "SW".
+
+```c
+const char * lv_draw_unit_get_name(const lv_draw_unit_t *unit)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `unit` | <ApiLink name="lv_draw_unit_t" display="const lv_draw_unit_t *" /> | pointer to a draw unit |
+
+**Returns:** `const char *` — the name of the draw unit
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_unit_get_draw_count" file="public/draw/lv_draw_unit.h" line={55} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw_unit.h#L55">
+
+### lv_draw_unit_get_draw_count
+
+Get how many descriptors of a type a draw unit has drawn since the last reset, including those it drew as the fallback of another unit.
+
+Always 0 if LV_USE_DRAW_COUNTERS is disabled
+
+```c
+uint32_t lv_draw_unit_get_draw_count(const lv_draw_unit_t *unit, lv_draw_dsc_type_t type)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `unit` | <ApiLink name="lv_draw_unit_t" display="const lv_draw_unit_t *" /> | pointer to a draw unit |
+| `type` | <ApiLink name="lv_draw_dsc_type_t" /> | the draw descriptor type |
+
+**Returns:** `uint32_t` — the number of descriptors drawn
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_sw_get_draw_unit" file="public/draw/lv_draw_unit.h" line={61} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw_unit.h#L61">
+
+### lv_draw_sw_get_draw_unit
+
+Get the software draw unit.
+
+```c
+lv_draw_unit_t * lv_draw_sw_get_draw_unit(void)
+```
+
+**Returns:** <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> — the software draw unit, or NULL if it is disabled or LVGL did not create it yet
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_nanovg_get_draw_unit" file="public/draw/lv_draw_unit.h" line={67} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw_unit.h#L67">
+
+### lv_draw_nanovg_get_draw_unit
+
+Get the NanoVG draw unit.
+
+```c
+lv_draw_unit_t * lv_draw_nanovg_get_draw_unit(void)
+```
+
+**Returns:** <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> — the NanoVG draw unit, or NULL if it is disabled or LVGL did not create it yet
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_draw_opengles_get_draw_unit" file="public/draw/lv_draw_unit.h" line={73} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/draw/lv_draw_unit.h#L73">
+
+### lv_draw_opengles_get_draw_unit
+
+Get the OpenGL ES draw unit.
+
+```c
+lv_draw_unit_t * lv_draw_opengles_get_draw_unit(void)
+```
+
+**Returns:** <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> — the OpenGL ES draw unit, or NULL if it is disabled or LVGL did not create it yet
+
+
+</ApiMember>
+
+## Dependencies
+
+<FileIncludes
+  includes={["lv_types.h", "lv_draw.h"]}
+  includedBy={["lvgl.h"]}
+  transitiveIncludes={["lv_anim.h", "lv_area.h", "lv_assert.h", "lv_bidi.h", "lv_color.h", "lv_color_op.h", "lv_conf_internal.h", "lv_draw_buf.h", "lv_event.h", "lv_ext_data.h", "lv_flex.h", "lv_font.h", "lv_grad.h", "lv_grid.h", "lv_image_dsc.h", "lv_layout.h", "lv_log.h", "lv_math.h", "lv_matrix.h", "lv_mem.h", "lv_palette.h", "lv_profiler.h", "lv_profiler_builtin.h", "lv_sprintf.h", "lv_string.h", "lv_style.h", "lv_style_gen.h", "lv_symbol_def.h", "lv_text.h"]}
+/>

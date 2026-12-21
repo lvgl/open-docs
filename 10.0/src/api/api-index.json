@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-21T13:51:29.194Z",
-    "symbolCount": 9120
+    "generatedAt": "2026-12-21T17:26:05.127Z",
+    "symbolCount": 9129
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -14521,6 +14521,21 @@
       "anchor": "lv_display_create_draw_buffers",
       "kind": "function"
     },
+    "lv_display_set_draw_unit": {
+      "path": "api/public/display/lv_display_h",
+      "anchor": "lv_display_set_draw_unit",
+      "kind": "function"
+    },
+    "lv_display_get_draw_unit": {
+      "path": "api/public/display/lv_display_h",
+      "anchor": "lv_display_get_draw_unit",
+      "kind": "function"
+    },
+    "lv_display_get_draw_buf_interface": {
+      "path": "api/public/display/lv_display_h",
+      "anchor": "lv_display_get_draw_buf_interface",
+      "kind": "function"
+    },
     "lv_display_set_render_mode": {
       "path": "api/public/display/lv_display_h",
       "anchor": "lv_display_set_render_mode",
@@ -15676,21 +15691,6 @@
       "anchor": "lv_draw_layer_delete",
       "kind": "function"
     },
-    "lv_draw_unit_get_next": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_unit_get_next",
-      "kind": "function"
-    },
-    "lv_draw_unit_get_name": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_unit_get_name",
-      "kind": "function"
-    },
-    "lv_draw_unit_get_draw_count": {
-      "path": "api/public/draw/lv_draw_h",
-      "anchor": "lv_draw_unit_get_draw_count",
-      "kind": "function"
-    },
     "lv_draw_get_dropped_count": {
       "path": "api/public/draw/lv_draw_h",
       "anchor": "lv_draw_get_dropped_count",
@@ -15881,11 +15881,6 @@
       "anchor": "",
       "kind": "header"
     },
-    "lv_draw_buf_width_to_stride": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_width_to_stride",
-      "kind": "function"
-    },
     "lv_draw_buf_clear": {
       "path": "api/public/draw/lv_draw_buf_h",
       "anchor": "lv_draw_buf_clear",
@@ -15899,11 +15894,6 @@
     "lv_draw_buf_destroy": {
       "path": "api/public/draw/lv_draw_buf_h",
       "anchor": "lv_draw_buf_destroy",
-      "kind": "function"
-    },
-    "lv_draw_buf_get_default_interface": {
-      "path": "api/public/draw/lv_draw_buf_h",
-      "anchor": "lv_draw_buf_get_default_interface",
       "kind": "function"
     },
     "lv_draw_buf_get_cpu_interface": {
@@ -16355,6 +16345,41 @@
       "path": "api/public/draw/lv_draw_triangle_h",
       "anchor": "lv_draw_triangle_dsc_t",
       "kind": "struct"
+    },
+    "lv_draw_unit.h": {
+      "path": "api/public/draw/lv_draw_unit_h",
+      "anchor": "",
+      "kind": "header"
+    },
+    "lv_draw_unit_get_next": {
+      "path": "api/public/draw/lv_draw_unit_h",
+      "anchor": "lv_draw_unit_get_next",
+      "kind": "function"
+    },
+    "lv_draw_unit_get_name": {
+      "path": "api/public/draw/lv_draw_unit_h",
+      "anchor": "lv_draw_unit_get_name",
+      "kind": "function"
+    },
+    "lv_draw_unit_get_draw_count": {
+      "path": "api/public/draw/lv_draw_unit_h",
+      "anchor": "lv_draw_unit_get_draw_count",
+      "kind": "function"
+    },
+    "lv_draw_sw_get_draw_unit": {
+      "path": "api/public/draw/lv_draw_unit_h",
+      "anchor": "lv_draw_sw_get_draw_unit",
+      "kind": "function"
+    },
+    "lv_draw_nanovg_get_draw_unit": {
+      "path": "api/public/draw/lv_draw_unit_h",
+      "anchor": "lv_draw_nanovg_get_draw_unit",
+      "kind": "function"
+    },
+    "lv_draw_opengles_get_draw_unit": {
+      "path": "api/public/draw/lv_draw_unit_h",
+      "anchor": "lv_draw_opengles_get_draw_unit",
+      "kind": "function"
     },
     "lv_draw_utils.h": {
       "path": "api/public/draw/lv_draw_utils_h",
@@ -34271,6 +34296,11 @@
       "anchor": "",
       "kind": "header"
     },
+    "lv_draw_get_main_unit": {
+      "path": "api/private/draw/lv_draw_private_h",
+      "anchor": "lv_draw_get_main_unit",
+      "kind": "function"
+    },
     "lv_draw_dsc_submit": {
       "path": "api/private/draw/lv_draw_private_h",
       "anchor": "lv_draw_dsc_submit",
@@ -34535,6 +34565,11 @@
       "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
       "anchor": "NANOVG_GLES2_IMPLEMENTATION",
       "kind": "macro"
+    },
+    "lv_draw_nanovg_draw_cbs": {
+      "path": "api/private/draw/nanovg/lv_draw_nanovg_private_h",
+      "anchor": "lv_draw_nanovg_draw_cbs",
+      "kind": "variable"
     },
     "lv_nanovg_fbo_cache.h": {
       "path": "api/private/draw/nanovg/lv_nanovg_fbo_cache_h",
@@ -35155,6 +35190,11 @@
       "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
       "anchor": "lv_draw_opengles_buf_t",
       "kind": "struct"
+    },
+    "lv_draw_opengles_draw_cbs": {
+      "path": "api/private/draw/opengles/lv_draw_opengles_private_h",
+      "anchor": "lv_draw_opengles_draw_cbs",
+      "kind": "variable"
     },
     "lv_draw_dave2d.h": {
       "path": "api/private/draw/renesas/dave2d/lv_draw_dave2d_h",
@@ -36741,15 +36781,15 @@
       "anchor": "lv_draw_sw_image_core",
       "kind": "function"
     },
-    "lv_draw_sw_get_draw_unit": {
-      "path": "api/private/draw/sw/lv_draw_sw_private_h",
-      "anchor": "lv_draw_sw_get_draw_unit",
-      "kind": "function"
-    },
     "_lv_draw_sw_unit_t": {
       "path": "api/private/draw/sw/lv_draw_sw_private_h",
       "anchor": "_lv_draw_sw_unit_t",
       "kind": "struct"
+    },
+    "lv_draw_sw_draw_cbs": {
+      "path": "api/private/draw/sw/lv_draw_sw_private_h",
+      "anchor": "lv_draw_sw_draw_cbs",
+      "kind": "variable"
     },
     "lv_draw_vg_lite.h": {
       "path": "api/private/draw/vg_lite/lv_draw_vg_lite_h",
@@ -40245,6 +40285,11 @@
       "path": "api/private/drivers/opengles/lv_opengles_private_h",
       "anchor": "",
       "kind": "header"
+    },
+    "lv_opengles_display_set_draw_unit": {
+      "path": "api/private/drivers/opengles/lv_opengles_private_h",
+      "anchor": "lv_opengles_display_set_draw_unit",
+      "kind": "function"
     },
     "lv_opengles_render_params_init": {
       "path": "api/private/drivers/opengles/lv_opengles_private_h",

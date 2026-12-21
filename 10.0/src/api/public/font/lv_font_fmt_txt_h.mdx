@@ -15,14 +15,14 @@ api:
 
 ## Functions
 
-<ApiMember kind="function" name="lv_font_get_bitmap_fmt_txt" file="public/font/lv_font_fmt_txt.h" line={231} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/font/lv_font_fmt_txt.h#L231">
+<ApiMember kind="function" name="lv_font_get_bitmap_fmt_txt" file="public/font/lv_font_fmt_txt.h" line={232} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/font/lv_font_fmt_txt.h#L232">
 
 ### lv_font_get_bitmap_fmt_txt
 
 Used as `get_glyph_bitmap` callback in lvgl's native font format if the font is uncompressed.
 
 ```c
-const void * lv_font_get_bitmap_fmt_txt(lv_font_glyph_dsc_t *g_dsc, lv_draw_buf_t *draw_buf)
+const void * lv_font_get_bitmap_fmt_txt(lv_font_glyph_dsc_t *g_dsc, lv_draw_buf_t *draw_buf, const lv_draw_buf_interface_t *ifc)
 ```
 
 <span className="sr-only">Parameters</span>
@@ -31,13 +31,14 @@ const void * lv_font_get_bitmap_fmt_txt(lv_font_glyph_dsc_t *g_dsc, lv_draw_buf_
 |------|------|-------------|
 | `g_dsc` | <ApiLink name="lv_font_glyph_dsc_t" display="lv_font_glyph_dsc_t *" /> | the glyph descriptor including which font to use, which supply the glyph_index and format. |
 | `draw_buf` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | a draw buffer that can be used to store the bitmap of the glyph. **May** be `NULL`. It's OK not to use it. |
+| `ifc` | <ApiLink name="lv_draw_buf_interface_t" display="const lv_draw_buf_interface_t *" /> | the interface to create the glyph's draw buffer with. Not used. |
 
 **Returns:** `const void *` — pointer to an A8 bitmap (not necessarily bitmap_out) or NULL if `unicode_letter` not found
 
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_font_get_glyph_dsc_fmt_txt" file="public/font/lv_font_fmt_txt.h" line={242} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/font/lv_font_fmt_txt.h#L242">
+<ApiMember kind="function" name="lv_font_get_glyph_dsc_fmt_txt" file="public/font/lv_font_fmt_txt.h" line={244} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/font/lv_font_fmt_txt.h#L244">
 
 ### lv_font_get_glyph_dsc_fmt_txt
 
@@ -63,7 +64,7 @@ bool lv_font_get_glyph_dsc_fmt_txt(const lv_font_t *font, lv_font_glyph_dsc_t *d
 
 ## Enums
 
-<ApiMember kind="enum" name="lv_font_fmt_txt_cmap_type_t" file="public/font/lv_font_fmt_txt.h" line={49} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/font/lv_font_fmt_txt.h#L49">
+<ApiMember kind="enum" name="lv_font_fmt_txt_cmap_type_t" file="public/font/lv_font_fmt_txt.h" line={49} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/font/lv_font_fmt_txt.h#L49">
 
 ### lv_font_fmt_txt_cmap_type_t
 
@@ -79,7 +80,7 @@ Format of font character map.
 
 </ApiMember>
 
-<ApiMember kind="enum" name="lv_font_fmt_txt_bitmap_format_t" file="public/font/lv_font_fmt_txt.h" line={146} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/font/lv_font_fmt_txt.h#L146">
+<ApiMember kind="enum" name="lv_font_fmt_txt_bitmap_format_t" file="public/font/lv_font_fmt_txt.h" line={146} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/font/lv_font_fmt_txt.h#L146">
 
 ### lv_font_fmt_txt_bitmap_format_t
 
@@ -210,7 +211,7 @@ Describe store for additional data for fonts
 
 ## Typedefs
 
-<ApiMember kind="typedef" name="lv_font_fmt_txt_glyph_loader_t" file="public/font/lv_font_fmt_txt.h" line={27} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/font/lv_font_fmt_txt.h#L27">
+<ApiMember kind="typedef" name="lv_font_fmt_txt_glyph_loader_t" file="public/font/lv_font_fmt_txt.h" line={27} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/font/lv_font_fmt_txt.h#L27">
 
 ### lv_font_fmt_txt_glyph_loader_t
 
@@ -223,7 +224,7 @@ typedef struct _lv_font_fmt_txt_glyph_loader_t lv_font_fmt_txt_glyph_loader_t
 
 ## Variables
 
-<ApiMember kind="variable" name="lv_builtin_font_class" file="public/font/lv_font_fmt_txt.h" line={218} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/include/lvgl/font/lv_font_fmt_txt.h#L218">
+<ApiMember kind="variable" name="lv_builtin_font_class" file="public/font/lv_font_fmt_txt.h" line={218} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/include/lvgl/font/lv_font_fmt_txt.h#L218">
 
 ### lv_builtin_font_class
 

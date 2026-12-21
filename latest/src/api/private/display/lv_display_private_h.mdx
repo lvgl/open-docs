@@ -29,6 +29,7 @@ api:
 | `buf_1` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> |  |
 | `buf_2` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> |  |
 | `buf_3` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> |  |
+| `draw_unit` | <ApiLink name="lv_draw_unit_t" display="lv_draw_unit_t *" /> | Draws the display's layers. NULL: the main draw unit. Must outlive the display |
 | `buf_act` | <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> | Internal, used by the library |
 | `buf_size` | `uint32_t` | Bytes each draw buffer holds, from its shape when it was set: rendering reshapes the buffers |
 | `flush_mapping` | <ApiLink name="lv_draw_buf_mapping_t" /> |  |
@@ -94,7 +95,7 @@ api:
 
 ## Macros
 
-<ApiMember kind="macro" name="LV_INV_BUF_SIZE" file="private/display/lv_display_private.h" line={27} url="https://github.com/lvgl/lvgl/tree/4356d7bb0a441d3b9e2fb91c8abc73bab7edb0fd/src/display/lv_display_private.h#L27">
+<ApiMember kind="macro" name="LV_INV_BUF_SIZE" file="private/display/lv_display_private.h" line={27} url="https://github.com/lvgl/lvgl/tree/3c5c764b6cefdfa7767fd796f5064a4deccd13ea/src/display/lv_display_private.h#L27">
 
 ### LV_INV_BUF_SIZE
 
