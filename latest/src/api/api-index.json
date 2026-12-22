@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-22T14:17:12.238Z",
-    "symbolCount": 9129
+    "generatedAt": "2026-12-22T15:23:23.756Z",
+    "symbolCount": 9131
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -23651,6 +23651,11 @@
       "anchor": "lv_fs_mode_t",
       "kind": "enumvalue"
     },
+    "LV_FS_MODE_CREATE": {
+      "path": "api/public/fs/lv_fs_h",
+      "anchor": "lv_fs_mode_t",
+      "kind": "enumvalue"
+    },
     "lv_fs_whence_t": {
       "path": "api/public/fs/lv_fs_h",
       "anchor": "lv_fs_whence_t",
@@ -34299,6 +34304,11 @@
     "lv_draw_get_main_unit": {
       "path": "api/private/draw/lv_draw_private_h",
       "anchor": "lv_draw_get_main_unit",
+      "kind": "function"
+    },
+    "lv_draw_get_unit_head": {
+      "path": "api/private/draw/lv_draw_private_h",
+      "anchor": "lv_draw_get_unit_head",
       "kind": "function"
     },
     "lv_draw_dsc_submit": {
