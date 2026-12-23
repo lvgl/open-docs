@@ -1,4 +1,4 @@
-```xml title="examples/layouts/flex/lv_example_flex_new_track.xml" source="https://github.com/lvgl/lvgl/blob/dd20a42fc5bf02865f2a0f6384a608c8e6f19f8b/examples/layouts/flex/lv_example_flex_new_track.xml"
+```xml title="examples/layouts/flex/lv_example_flex_new_track.xml" source="https://github.com/lvgl/lvgl/blob/f7582445bf1e27fac0374615930dbee93c78a92a/examples/layouts/flex/lv_example_flex_new_track.xml"
 <!--
  @title Flex new track
  @brief Force an item to start a new wrap row.
