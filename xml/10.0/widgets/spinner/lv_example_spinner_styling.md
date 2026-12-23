@@ -1,4 +1,4 @@
-```xml title="examples/widgets/spinner/lv_example_spinner_styling.xml" source="https://github.com/lvgl/lvgl/blob/598ed9acbe0d45311ed2ad09f509726de5497fd9/examples/widgets/spinner/lv_example_spinner_styling.xml"
+```xml title="examples/widgets/spinner/lv_example_spinner_styling.xml" source="https://github.com/lvgl/lvgl/blob/dd20a42fc5bf02865f2a0f6384a608c8e6f19f8b/examples/widgets/spinner/lv_example_spinner_styling.xml"
 <!--
  @title Spinner styling
  @brief Style the background ring and the moving arc separately.
