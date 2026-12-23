@@ -2,8 +2,8 @@
   "meta": {
     "generator": "doxymark",
     "version": "1.0.0",
-    "generatedAt": "2026-12-22T15:32:28.959Z",
-    "symbolCount": 9131
+    "generatedAt": "2026-12-23T07:05:50.729Z",
+    "symbolCount": 9132
   },
   "symbols": {
     "lv_3dmath.h": {
@@ -23834,6 +23834,11 @@
     "lv_bin_decoder_close": {
       "path": "api/public/image/lv_bin_decoder_h",
       "anchor": "lv_bin_decoder_close",
+      "kind": "function"
+    },
+    "lv_bin_decoder_decompress": {
+      "path": "api/public/image/lv_bin_decoder_h",
+      "anchor": "lv_bin_decoder_decompress",
       "kind": "function"
     },
     "lv_bmp.h": {

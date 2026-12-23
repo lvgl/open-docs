@@ -2,17 +2,17 @@
 title: lv_bin_decoder.h
 description: API reference for lv_bin_decoder.h
 api:
-  functions: [lv_bin_decoder_init, lv_bin_decoder_info, lv_bin_decoder_get_area, lv_bin_decoder_open, lv_bin_decoder_close]
+  functions: [lv_bin_decoder_init, lv_bin_decoder_info, lv_bin_decoder_get_area, lv_bin_decoder_open, lv_bin_decoder_close, lv_bin_decoder_decompress]
 ---
 
-<ApiSummary functions={5} />
+<ApiSummary functions={6} />
 
 ## Functions
 
-<ApiTabs items={["Getters (1)","Other (4)"]}>
+<ApiTabs items={["Getters (1)","Other (5)"]}>
 <ApiTab value="Getters (1)">
 
-<ApiMember kind="function" name="lv_bin_decoder_get_area" file="public/image/lv_bin_decoder.h" line={44} url="https://github.com/lvgl/lvgl/tree/da0028428d8e15cd69bdd3530c6f56217c4d0e43/include/lvgl/image/lv_bin_decoder.h#L44">
+<ApiMember kind="function" name="lv_bin_decoder_get_area" file="public/image/lv_bin_decoder.h" line={44} url="https://github.com/lvgl/lvgl/tree/598ed9acbe0d45311ed2ad09f509726de5497fd9/include/lvgl/image/lv_bin_decoder.h#L44">
 
 ### lv_bin_decoder_get_area
 
@@ -34,9 +34,9 @@ lv_result_t lv_bin_decoder_get_area(lv_image_decoder_t *decoder, lv_image_decode
 </ApiMember>
 
 </ApiTab>
-<ApiTab value="Other (4)">
+<ApiTab value="Other (5)">
 
-<ApiMember kind="function" name="lv_bin_decoder_init" file="public/image/lv_bin_decoder.h" line={33} url="https://github.com/lvgl/lvgl/tree/da0028428d8e15cd69bdd3530c6f56217c4d0e43/include/lvgl/image/lv_bin_decoder.h#L33">
+<ApiMember kind="function" name="lv_bin_decoder_init" file="public/image/lv_bin_decoder.h" line={33} url="https://github.com/lvgl/lvgl/tree/598ed9acbe0d45311ed2ad09f509726de5497fd9/include/lvgl/image/lv_bin_decoder.h#L33">
 
 ### lv_bin_decoder_init
 
@@ -49,7 +49,7 @@ void lv_bin_decoder_init(void)
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_bin_decoder_info" file="public/image/lv_bin_decoder.h" line={42} url="https://github.com/lvgl/lvgl/tree/da0028428d8e15cd69bdd3530c6f56217c4d0e43/include/lvgl/image/lv_bin_decoder.h#L42">
+<ApiMember kind="function" name="lv_bin_decoder_info" file="public/image/lv_bin_decoder.h" line={42} url="https://github.com/lvgl/lvgl/tree/598ed9acbe0d45311ed2ad09f509726de5497fd9/include/lvgl/image/lv_bin_decoder.h#L42">
 
 ### lv_bin_decoder_info
 
@@ -72,7 +72,7 @@ lv_result_t lv_bin_decoder_info(lv_image_decoder_t *decoder, lv_image_decoder_ds
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_bin_decoder_open" file="public/image/lv_bin_decoder.h" line={55} url="https://github.com/lvgl/lvgl/tree/da0028428d8e15cd69bdd3530c6f56217c4d0e43/include/lvgl/image/lv_bin_decoder.h#L55">
+<ApiMember kind="function" name="lv_bin_decoder_open" file="public/image/lv_bin_decoder.h" line={55} url="https://github.com/lvgl/lvgl/tree/598ed9acbe0d45311ed2ad09f509726de5497fd9/include/lvgl/image/lv_bin_decoder.h#L55">
 
 ### lv_bin_decoder_open
 
@@ -95,7 +95,7 @@ lv_result_t lv_bin_decoder_open(lv_image_decoder_t *decoder, lv_image_decoder_ds
 
 </ApiMember>
 
-<ApiMember kind="function" name="lv_bin_decoder_close" file="public/image/lv_bin_decoder.h" line={63} url="https://github.com/lvgl/lvgl/tree/da0028428d8e15cd69bdd3530c6f56217c4d0e43/include/lvgl/image/lv_bin_decoder.h#L63">
+<ApiMember kind="function" name="lv_bin_decoder_close" file="public/image/lv_bin_decoder.h" line={63} url="https://github.com/lvgl/lvgl/tree/598ed9acbe0d45311ed2ad09f509726de5497fd9/include/lvgl/image/lv_bin_decoder.h#L63">
 
 ### lv_bin_decoder_close
 
@@ -111,6 +111,29 @@ void lv_bin_decoder_close(lv_image_decoder_t *decoder, lv_image_decoder_dsc_t *d
 |------|------|-------------|
 | `decoder` | <ApiLink name="lv_image_decoder_t" display="lv_image_decoder_t *" /> | pointer to the decoder the function associated with |
 | `dsc` | <ApiLink name="lv_image_decoder_dsc_t" display="lv_image_decoder_dsc_t *" /> | pointer to decoder descriptor |
+
+
+</ApiMember>
+
+<ApiMember kind="function" name="lv_bin_decoder_decompress" file="public/image/lv_bin_decoder.h" line={73} url="https://github.com/lvgl/lvgl/tree/598ed9acbe0d45311ed2ad09f509726de5497fd9/include/lvgl/image/lv_bin_decoder.h#L73">
+
+### lv_bin_decoder_decompress
+
+Decompress an RLE/LZ4 compressed bin image into a new draw buf. The data layout is the same as the uncompressed image (palette first for indexed formats).
+
+```c
+lv_draw_buf_t * lv_bin_decoder_decompress(const void *src, lv_image_src_t src_type, const lv_image_header_t *header)
+```
+
+<span className="sr-only">Parameters</span>
+
+| Name | Type | Description |
+|------|------|-------------|
+| `src` | `const void *` | pointer to an <ApiLink name="lv_image_dsc_t" /> variable, an `lv_draw_buf_t`, or a file path |
+| `src_type` | <ApiLink name="lv_image_src_t" /> | type of `src` |
+| `header` | <ApiLink name="lv_image_header_t" display="const lv_image_header_t *" /> | the image header as stored in the source, with `LV_IMAGE_FLAGS_COMPRESSED` and a valid `stride` |
+
+**Returns:** <ApiLink name="lv_draw_buf_t" display="lv_draw_buf_t *" /> — the decompressed draw buf to be freed by `lv_draw_buf_destroy`, or NULL on failure
 
 
 </ApiMember>
